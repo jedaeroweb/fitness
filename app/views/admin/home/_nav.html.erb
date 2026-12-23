@@ -1,9 +1,4 @@
-<div class="row">
-  <nav class="col-12 sub-nav">
-    <ul class="nav nav-pills">
-      <li class="nav-item"><%= link_to t(:user, scope: [:activerecord, :models]), admin_root_path %></li>
-      <li class="nav-item"><%= link_to t(:check_in, scope: [:activerecord, :models]), admin_check_ins_path %></li>
-      <li class="nav-item"><%= link_to t(:search, scope: [:activerecord, :models]), admin_searches_path %></li>
-    </ul>
-  </nav>
-</div>
+<%= section_tab t(:user, scope: [:activerecord, :models]), admin_root_path, 'home', 'users' %>
+<%= section_tab t(:group, scope: [:activerecord, :models]), admin_groups_path, 'groups' if can?(:read, Group) %>
+<%= section_tab t(:check_in, scope: [:activerecord, :models]), admin_check_ins_path, 'check_ins' %>
+<%= section_tab t(:search, scope: [:activerecord, :models]), admin_searches_path, 'searches' %>

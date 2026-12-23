@@ -9,7 +9,7 @@
   dc_point_value = 0
 %>
 <article id="order_account" class="col-12 col-xl-6 col-xxl-7">
-  <h3>수강가격정보</h3>
+  <h3><%= t('enrolls.price_info') %></h3>
   <div class="card">
     <div class="card-body">
       <div class="row">
@@ -22,7 +22,7 @@
           </label>
 
           <p>
-            <span id="display_original_price"> origin price</span>
+            <span id="display_original_price"> <%= t(:original_price) %></span>
           </p>
         </div>
         <div class="col-12 col-xl-6 form-group">
@@ -68,7 +68,7 @@
              <% unless default_price_check %> style="display:none"
              <% end %>>
 
-  <span id="o_sell_price"> sell_price
+  <span id="o_sell_price"> <%= t(:sell_price) %>
           </p>
         </div>
         <div class="col-12 col-lg-6 form-group">
@@ -81,7 +81,7 @@
 
           </div>
           <p id="display_payment_layer">
-            <span id="display_payment"> price </span>
+            <span id="display_payment"> <%= t(:price) %> </span>
           </p>
         </div>
 
@@ -91,13 +91,13 @@
         <div class="col-12 col-lg-6 form-group mix"
              <% unless default_payment_method == 4 %> style="display:none"
              <% end %>>
-          <label for="o_credit" class="payment_label">credit</label>
+          <label for="o_credit" class="payment_label"><%= t(:credit) %></label>
 
         </div>
         <div class="col-12 col-lg-6 form-group mix"
              <% unless default_payment_method == 4 %> style="display:none"
              <% end %>>
-          <label for="o_cash" class="payment_label">cash</label>
+          <label for="o_cash" class="payment_label"><%= t(:cash) %></label>
 
         </div>
         <% if params[:controller] == 'admin/enrolls' %>
@@ -115,7 +115,7 @@
                 <label><%= t(:commission) %>(<%= t(:currency) %>)
                   <input id="commission_default" type="checkbox" name="commission_default" value="1"
                          <% unless commission_settting %> checked="checked"
-                         <% end %>> <%= t(:defualt) %>
+                         <% end %>> <%= t(:use_default) %>
                   <span id="commission_default_percentage"></span></label>
                 <div id="o_commission_layer"
                      <% unless commission_settting %> style="display:none"

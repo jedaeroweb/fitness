@@ -9,7 +9,7 @@ class Admin::AccountsController < Admin::AdminController
     condition = { branch_id: session[:branch_id], enable: true }
 
     @account_count = Account.where(condition).count
-    @accounts = Account.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @accounts = Account.where(condition).includes(:user, :account_category, :products, :payments).page(params[:page]).per(params[:per_page]).order('id desc')
   end
 
   # GET /Users/1
@@ -33,7 +33,7 @@ class Admin::AccountsController < Admin::AdminController
 
     respond_to do |format|
       if @account.save
-        format.html { redirect_to @account, notice: 'Gg was successfully created.' }
+        format.html { redirect_to @account, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @account }
       else
         format.html { render :new }
@@ -47,7 +47,7 @@ class Admin::AccountsController < Admin::AdminController
   def update
     respond_to do |format|
       if @account.update(account_params)
-        format.html { redirect_to @account, notice: 'User was successfully updated.' }
+        format.html { redirect_to @account, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @account }
       else
         format.html { render :edit }
@@ -61,7 +61,7 @@ class Admin::AccountsController < Admin::AdminController
   def destroy
     @account.destroy
     respond_to do |format|
-      format.html { redirect_to admin_accounts_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_accounts_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

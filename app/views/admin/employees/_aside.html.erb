@@ -1,8 +1,7 @@
 <aside class="col-12 col-xl-4 col-xxl-3">
   <%= render :partial => 'admin/admins/profile' %>
+  <%= render 'admin/admins/search' %>
+  <%= render 'admin/people/list_header', model: Admin, title: t('people.employees'), count: @admin_count, url: admin_employees_path, new_path: new_admin_employee_path, add_label: t('people.add_employee') %>
   <%= render :partial => 'admin/admins/list' %>
-  <%= paginate @admins %>
-  <div class="d-grid gap-2">
-    <%=link_to t(:add),new_admin_admin_path,class: 'btn btn-primary' %>
-  </div>
+  <%= paginate @admins, params: { list_page: nil } %>
 </aside>

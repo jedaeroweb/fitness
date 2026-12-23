@@ -42,7 +42,7 @@ class Admin::OrderContentsController < Admin::AdminController
 
     @order_content.destroy
     respond_to do |format|
-      format.html { redirect_to admin_order_path(order_id), notice: 'order_content was successfully destroyed.' }
+      format.html { redirect_to admin_order_path(order_id), notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

@@ -34,7 +34,7 @@ class EnrollsController < ApplicationController
 
     respond_to do |format|
       if @enroll.save
-        format.html { redirect_to @enroll, notice: 'Gg was successfully created.' }
+        format.html { redirect_to @enroll, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @enroll }
       else
         format.html { render :new }
@@ -48,7 +48,7 @@ class EnrollsController < ApplicationController
   def update
     respond_to do |format|
       if @enroll.update(enroll_params)
-        format.html { redirect_to @enroll, notice: 'User was successfully updated.' }
+        format.html { redirect_to @enroll, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @enroll }
       else
         format.html { render :edit }
@@ -62,7 +62,7 @@ class EnrollsController < ApplicationController
   def destroy
     @enroll.destroy
     respond_to do |format|
-      format.html { redirect_to enrolls_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to enrolls_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

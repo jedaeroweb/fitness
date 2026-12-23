@@ -17,7 +17,7 @@ class Admin::UserPicturesController < Admin::AdminController
     respond_to do |format|
       if @user.user_picture.save
         format.turbo_stream
-        format.html { redirect_to admin_user_path(@user), notice: "사진이 업로드되었습니다." }
+        format.html { redirect_to admin_user_path(@user), notice: t('people.photo_uploaded') }
       else
         format.html { render :new }
       end
@@ -34,10 +34,10 @@ class Admin::UserPicturesController < Admin::AdminController
       render turbo_stream: turbo_stream.replace(
         "user_profile_photo_#{user.id}",
         partial: "admin/users/profile_photo",
-        locals: { user: user }
+        locals: { user: user, deletable: true }
       )
     else
-      render json: { result: "error", message: "저장 실패" }
+      render json: { result: "error", message: t('people.photo_failed') }
     end
   end
 
@@ -47,13 +47,17 @@ class Admin::UserPicturesController < Admin::AdminController
   def show
   end
 
-  # DELETE /users/1
-  # DELETE /users/1.json
+  # DELETE /user_pictures/1
   def destroy
-    @user_picture.destroy
+    @user = @user_picture.user
+    @user_picture.destroy!
+    @user.reload
+
     respond_to do |format|
-      format.html { redirect_to admin_user_pictures_url, notice: 'user picture  was successfully destroyed.' }
-      format.json { head :no_content }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace("user_profile_photo_#{@user.id}", partial: 'admin/users/profile_photo', locals: { user: @user, deletable: true })
+      end
+      format.html { redirect_to admin_user_path(@user), status: :see_other, notice: t('people.photo_deleted') }
     end
   end
 
@@ -61,7 +65,7 @@ class Admin::UserPicturesController < Admin::AdminController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_user_picture
-    @user_picture = UserPicture.find(params[:id])
+    @user_picture = UserPicture.joins(:user).where(users: { branch_id: session[:branch_id] }).readonly(false).find(params[:id])
   end
 
   # Only allow a list of trusted parameters through.

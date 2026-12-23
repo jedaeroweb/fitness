@@ -35,7 +35,7 @@ class Admin::VisitRoutesController < Admin::AdminController
         format.html { redirect_to [:admin, @visit_route], notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @visit_route }
       else
-        format.html { render action: 'new' }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @visit_route.errors, status: :unprocessable_entity }
       end
     end
@@ -46,10 +46,10 @@ class Admin::VisitRoutesController < Admin::AdminController
   def update
     respond_to do |format|
       if @visit_route.update(visit_route_params)
-        format.html { redirect_to admin_visit_route_path(@visit_route), notice: 'User was successfully updated.' }
+        format.html { redirect_to admin_visit_route_path(@visit_route), notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @visit_route }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @visit_route.errors, status: :unprocessable_entity }
       end
     end
@@ -60,7 +60,7 @@ class Admin::VisitRoutesController < Admin::AdminController
   def destroy
     @visit_route.destroy
     respond_to do |format|
-      format.html { redirect_to admin_visit_routes_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_visit_routes_url, status: :see_other, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

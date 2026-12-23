@@ -1,43 +1,45 @@
-<input type="hidden" id="user-select-count" value="<%=@user_count %>" />
-<table id="user-select-list" class="table table-hover"<% unless @users %> style="display:none"<% end %> data-user-select-target="userList">
+<table id="user-select-list" class="table table-hover">
   <colgroup>
     <col style="width:100px;" />
-    <col />
     <col />
     <col />
   </colgroup>
   <thead>
   <tr class="thead-default">
     <th>
-      <% if params['multiple'] %>
-      <input type="checkbox" id="user_select_check_all" class="me-2">
-        <% end %>
-        <%=t(:check) %></th>
-    <th><%=t(:name) %></th>
-    <th><%=t(:phone) %></th>
+      <% if params[:multiple].present? %>
+        <input type="checkbox" class="me-2" data-user-select-target="checkAll" data-action="change->user-select#toggleAll">
+      <% end %>
+      <%= t(:check) %>
+    </th>
+    <th><%= t(:name) %></th>
+    <th><%= t(:phone) %></th>
   </tr>
   </thead>
   <tbody>
-  <% unless @user_count.zero? %>
+  <% if @user_count.zero? %>
+    <tr>
+      <td colspan="3"><%= t(:no_data) %></td>
+    </tr>
+  <% else %>
+    <% token_user_ids = UserDevice.where(user_id: @users.map(&:id), enable: true).distinct.pluck(:user_id) %>
     <% @users.each do |user| %>
-      <tr>
+      <tr style="cursor:pointer" data-action="click->user-select#rowClick">
         <td>
-          <% if params['multiple'] %>
-            <input type="checkbox" name="id[]" value="<%=user.id %>">
-            <% else %>
-            <input type="radio" name="id[]" value="<%=user.id %>">
-          <% end %>
-            </td>
-        <td class="name"><%=user.name %></td>
-        <td class="phone"><%=user.phone %></td>
+          <input type="<%= params[:multiple].present? ? 'checkbox' : 'radio' %>" name="id[]" value="<%= user.id %>"
+                 data-user-select-target="item"
+                 data-name="<%= user.name %>"
+                 data-phone="<%= user.phone %>"
+                 data-has-token="<%= token_user_ids.include?(user.id) %>"
+                 data-action="change->user-select#toggle">
+        </td>
+        <td class="name"><%= user.name %></td>
+        <td class="phone"><%= user.phone %></td>
       </tr>
     <% end %>
-  <% else %>
-    <tr>
-      <td><%=t(:no_data) %></td>
-    </tr>
   <% end %>
   </tbody>
 </table>
-<div class="sl_pagination">
+<div class="sl_pagination" data-action="click->user-select#paginate">
+  <%= paginate @users if @users %>
 </div>

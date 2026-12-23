@@ -1,111 +1,100 @@
-class Admin::EnrollsController < Admin::OrdersController
-  before_action :set_enroll, only: [:show, :edit, :update, :destroy]
-  before_action :build_enroll_form, only: [:new, :create]
-  before_action :load_user_from_params, only: [:new, :create]
+class Admin::EnrollsController < Admin::AdminController
+  include Admin::MemberPicker
 
-  # GET /Users
-  # GET /Users.json
+  before_action :set_enroll, only: [:edit, :update]
+  before_action :set_members, only: [:new, :create]
+  before_action :set_options, only: [:new, :create, :edit, :update]
+
+  # GET /enrolls
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
-
-    condition = { :orders => { branch_id: session[:branch_id], enable: true } }
-
-    @enroll_count = Enroll.joins(:order).where(condition).count
-    @enrolls = Enroll.joins(:order).where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    set_categories
+    scope = @category ? branch_enrolls.in_category(@category == 'none' ? nil : @category) : branch_enrolls
+    @enrolls = scope.preload(:enroll_trainer, order: [:user, { order_products: :product }]).order(id: :desc).page(params[:page]).per(10)
+    @enroll_count = @enrolls.total_count
   end
 
-  # GET /Users/1
-  # GET /Users/1.json
-  def show
-  end
-
-  # GET /Users/new
+  # GET /enrolls/new?user_id=1&course_id=1&trainer_id=1
   def new
-    @enroll = Enroll.new
-    build_enroll_form
+    course = @courses.find { |c| c.id == params[:course_id].to_i }
+    user = branch_users.find_by(id: params[:user_id])
+    picked_trainer = @trainers.find { |trainer| trainer.id == params[:trainer_id].to_i }
+    trainer = picked_trainer || @trainers.find { |t| t.id == user&.user_trainer&.admin_id }
+    @enroll = Enroll.new(user_id: user&.id, course_id: course&.id, quantity: course&.default_period || 1, period_type_id: course&.period_type_id || 1, start_date: Date.current, transaction_date: Date.current,
+                         trainer_id: trainer&.id)
+    @enroll.end_date = @enroll.period_end
+    @enroll.price = course ? course.product.price * course.default_quantity : 0
+    # 주소로 정해진 과목과 강사는 폼에서 <select> 대신 글자로 보여준다.
+    @picked = { course: (helpers.course_label(course) if course), trainer: picked_trainer&.name }
   end
 
-  # GET /Users/1/edit
+  # GET /enrolls/1/edit
   def edit
+    @enroll.load_sale
   end
 
-  # POST /Users
-  # POST /Users.json
+  # POST /enrolls
   def create
     @enroll = Enroll.new(enroll_params)
-    @enroll.order.branch_id=session[:branch_id]
-    @enroll.order.last_transaction_date=@enroll.order.accounts[0].transaction_date
-    @enroll.order.accounts[0].branch_id=session[:branch_id]
-    @enroll.order.accounts[0].user_id=@enroll.order.user_id
-    @enroll.order.accounts[0].account_category_id=1
 
-    respond_to do |format|
-      if @enroll.save
-        format.html { redirect_to @enroll, notice: 'Gg was successfully created.' }
-        format.json { render :show, status: :created, location: @enroll }
-      else
-        Rails.logger.debug @enroll.errors.full_messages
-        Rails.logger.debug @enroll.errors.to_hash
-
-        build_enroll_form
-
-        format.html { render :new }
-        format.json { render json: @enroll.errors, status: :unprocessable_entity }
-      end
+    if @enroll.save_sale(session[:branch_id])
+      redirect_to member_path || admin_enrolls_path(category: shown_category), notice: t('enrolls.messages.enrolled')
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
-  # PATCH/PUT /Users/1
-  # PATCH/PUT /Users/1.json
+  # PATCH/PUT /enrolls/1
   def update
-    respond_to do |format|
-      if @enroll.update(enroll_params)
-        format.html { redirect_to @enroll, notice: 'User was successfully updated.' }
-        format.json { render :show, status: :ok, location: @enroll }
-      else
-        format.html { render :edit }
-        format.json { render json: @enroll.errors, status: :unprocessable_entity }
-      end
-    end
-  end
+    @enroll.load_sale.assign_attributes(enroll_params.except(:user_id, :course_id))
 
-  # DELETE /Users/1
-  # DELETE /Users/1.json
-  def destroy
-    @enroll.destroy
-    respond_to do |format|
-      format.html { redirect_to admin_enrolls_url, notice: 'User was successfully destroyed.' }
-      format.json { head :no_content }
+    if @enroll.save_sale(session[:branch_id])
+      redirect_to member_path || admin_enrolls_path, notice: t(:message_success_update)
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
   private
 
-  def build_enroll_form
-    @enroll.build_order unless @enroll.order
-    @enroll.order.order_products.build if @enroll.order.order_products.empty?
-    @enroll.order.accounts.build if @enroll.order.accounts.empty?
-    @enroll.order.build_order_content unless @enroll.order.order_content
-    @enroll.build_enroll_trainer unless @enroll.enroll_trainer
+  # 회원 쪽 화면에서 왔으면(member) 그 회원의 수강으로 돌아간다. 아니면 nil 이고 수강 목록으로 간다.
+  def member_path
+    admin_home_enrolls_path(@enroll.order.user_id) if params[:member].present? && @enroll.order.user_id
   end
 
-  def load_user_from_params
-    if params[:user_id].present?
-      @user = User.find_by(id: params[:user_id], enable: true)
-      @user_count = @user.present? ? 1 : 0
-    else
-      @user_count = 0
-    end
+  # 수강 목록을 한 분류만 보고 있었으면, 방금 신청한 수강이 보이게 그 과목의 분류로 옮긴다.
+  def shown_category
+    set_categories
+    @enroll.course.product.product_category_id || 'none' if @category
   end
 
-  # Use callbacks to share common setup or constraints between actions.
+  def branch_enrolls
+    Enroll.for_branch(session[:branch_id])
+  end
+
+  # 과목 분류 탭: 과목이나 수강 기록이 있는 분류만 보여준다. 고른 분류는 쿠키에 적어 두고 다음에도 쓴다.
+  def set_categories
+    @category_counts = Enroll.category_counts(branch_enrolls)
+    ids = @category_counts.keys | Course.for_branch(session[:branch_id]).pluck('products.product_category_id')
+    @categories = ProductCategory.where(id: ids.compact, branch_id: session[:branch_id]).order(:order_no, :id).to_a
+
+    choices = @categories.map { |category| category.id.to_s }
+    choices << 'none' if @category_counts.key?(nil)
+    cookies.permanent[:enroll_category] = { value: params[:category], same_site: :lax } if params[:category].in?(['all', *choices])
+    @category = cookies[:enroll_category].presence_in(choices)
+  end
+
   def set_enroll
-    @enroll = Enroll.find(params[:id])
+    @enroll = branch_enrolls.readonly(false).find(params[:id])
+  end
+
+  def set_options
+    @courses = Course.joins(:product).preload(:product).where(enable: true, products: { branch_id: session[:branch_id], enable: true }).order(:order_no, :id).to_a
+    @trainers = Admin.where(branch_id: session[:branch_id], is_trainer: true, enable: true).order(:name).to_a
   end
 
   # Only allow a list of trusted parameters through.
   def enroll_params
-    params.require(:enroll).permit(:quantity, :start_date, :end_date, order_attributes: [:user_id, order_products_attributes: [:product_id], accounts_attributes: [:transaction_date], order_content_attributes: [:content]], enroll_trainer_attributes: [:admin_id])
-
+    params.require(:enroll).permit(:user_id, :course_id, :trainer_id, :quantity, :start_date, :end_date, :price, :payment_method,
+                                   :mix_cash, :mix_card, :transaction_date, :content)
   end
 end

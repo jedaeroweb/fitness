@@ -33,7 +33,7 @@ class Admin::AnalysisController < Admin::AdminController
 
     respond_to do |format|
       if @analysis.save
-        format.html { redirect_to @analysis, notice: 'Gg was successfully created.' }
+        format.html { redirect_to @analysis, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @analysis }
       else
         format.html { render :new }
@@ -47,7 +47,7 @@ class Admin::AnalysisController < Admin::AdminController
   def update
     respond_to do |format|
       if @analysis.update(analysis_params)
-        format.html { redirect_to @analysis, notice: 'User was successfully updated.' }
+        format.html { redirect_to @analysis, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @analysis }
       else
         format.html { render :edit }
@@ -61,7 +61,7 @@ class Admin::AnalysisController < Admin::AdminController
   def destroy
     @analysis.destroy
     respond_to do |format|
-      format.html { redirect_to admin_accounts_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_accounts_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

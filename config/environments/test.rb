@@ -39,6 +39,9 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
+  # 비밀번호 재설정 메일의 링크 주소
+  config.action_mailer.default_url_options = { host: 'www.example.com' }
+
   # Tell Action Mailer not to deliver emails to the real world.
   # The :test delivery method accumulates sent emails in the
   # ActionMailer::Base.deliveries array.

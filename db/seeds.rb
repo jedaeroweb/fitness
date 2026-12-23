@@ -22,15 +22,21 @@ Payment.create!(:id => 8, :title => '무통장입금')
 PeriodType.create!(:id => 1, :title => 'month')
 PeriodType.create!(:id => 2, :title => 'week')
 PeriodType.create!(:id => 3, :title => 'day')
+PeriodType.create!(:id => 4, :title => 'count')
 
 MessageSendType.create!(:id => 1, :title => 'SMS')
 MessageSendType.create!(:id => 2, :title => 'Push')
 MessageSendType.create!(:id => 3, :title => 'Available Push Or SMS')
 
-Company.create!(id: 1, title: '제대로웹')
-Company.create!(id: 2, title: '헬스클럽')
-Company.create!(id: 3, title: '피트니스')
-Company.create!(id: 4, title: '필라테스')
+ServiceLevel.create!(:id => 1, :title => 'free')
+ServiceLevel.create!(:id => 2, :title => 'special', :price=>30000)
+ServiceLevel.create!(:id => 3, :title => 'premium', :price=>50000)
+
+
+Company.create!(id: 1, title: '제대로웹', service_level_id: 3)
+Company.create!(id: 2, title: '헬스클럽', service_level_id: 2)
+Company.create!(id: 3, title: '피트니스', service_level_id: 1)
+Company.create!(id: 4, title: '필라테스', service_level_id: 3)
 
 Branch.create!(id: 1, company_id: 1, title: '클럽미정', sample: 1, branch_setting_attributes: { use_unique_number: true, branch_setting_payments_attributes: [{ payment_id: 1 }, { payment_id: 2 }]})
 Branch.create!(id: 2, company_id: 2, title: '헬스클럽1', sample: 1, branch_setting_attributes: { use_unique_number: true, branch_setting_payments_attributes: [{ payment_id: 1 }, { payment_id: 2 }]})
@@ -93,9 +99,9 @@ Product.create!(id: 8, branch_id: 1, product_category_id: 3, title: '락커 6달
 Product.create!(id: 9, branch_id: 1, product_category_id: 3, title: '락커 1년', price: 20000, enable: true)
 
 Course.create!(id: 1, product_id: 1)
-Course.create!(id: 2, product_id: 2)
-Course.create!(id: 3, product_id: 3)
-Course.create!(id: 4, product_id: 4)
+Course.create!(id: 2, product_id: 2, lesson_period: 3)
+Course.create!(id: 3, product_id: 3, lesson_period: 6)
+Course.create!(id: 4, product_id: 4, lesson_period: 12)
 Course.create!(id: 5, product_id: 5)
 
 Locker.create!(id: 1, product_id: 6)
@@ -122,11 +128,9 @@ User.create!(id: 10, branch_id: 3, email: 'user10@jedaeroweb.co.kr', password: '
 User.create!(id: 11, branch_id: 3, email: 'user11@jedaeroweb.co.kr', password: 'a12345', password_confirmation: 'a12345', name: '사용자4', phone: '333-4444', registration_date: '2020-11-23')
 User.create!(id: 12, branch_id: 3, email: 'user12@jedaeroweb.co.kr', password: 'a12345', password_confirmation: 'a12345', name: '사용자4', phone: '444-5555', registration_date: '2020-11-23')
 
-Admin.create!(:id => 1, :branch_id => 1, :name => '잠자는-사자', role_admin_attributes: { role_id: 3 })
+Admin.create!(:id => 1, :branch_id => 1, :name => '잠자는-사자', role_admin_attributes: { role_id: 1 })
 Admin.create!(:id => 2, :branch_id => 1, :name => '트레이너', :is_trainer => 1, role_admin_attributes: { role_id: 3 })
 Admin.create!(:id => 3, :branch_id => 1, :name => 'FC', :is_fc => 1, role_admin_attributes: { role_id: 3 })
-
-RoleAdmin.create!(role_id: 1, admin_id: 1)
 
 UserGroup.create!(user_id: 1, group_id: 1)
 UserGroup.create!(user_id: 2, group_id: 3)
@@ -165,3 +169,22 @@ Exercise.create!(id: 2, branch_id: 1,exercise_category_id:1,:title=>'교환/반�
   content: "1. 교환/반품이 가능한 경우"})
 Exercise.create!(id: 3, branch_id: 1,exercise_category_id:1,:title=>'교환/반품 규정',exercise_content_attributes: {
   content: "1. 교환/반품이 가능한 경우"})
+
+# 화면 테스트용 직원 30명, 회원 30명과 사진, 그 회원들의 수강/락커/상담/출입 기록
+unless Rails.env.production?
+  load Rails.root.join('db/seeds/people.rb')
+  load Rails.root.join('db/seeds/activities.rb')
+
+  # 지점 이동 테스트용: 회사마다 두 번째 지점과 그 지점의 회원 한 명
+  [[5, 1, '제대로웹 2호점'], [6, 2, '헬스클럽2'], [7, 3, '피트니스 2호점'], [8, 4, '필라테스 2호점']].each do |id, company_id, title|
+    Branch.create!(id: id, company_id: company_id, title: title, phone: "0200000#{id.to_s.rjust(3, '0')}",
+                   branch_setting_attributes: { use_unique_number: true, branch_setting_payments_attributes: [{ payment_id: 1 }, { payment_id: 2 }] })
+    User.create!(branch_id: id, name: "#{title} 회원", phone: "0100000200#{id}")
+  end
+
+  # 직원이 없는 회사의 최고관리자. boss2@example.com, boss3@example.com, boss4@example.com / 비밀번호 a12345
+  [[2, '헬스클럽 대표'], [3, '피트니스 대표'], [4, '필라테스 대표']].each do |branch_id, name|
+    user = User.create!(branch_id: branch_id, name: name, email: "boss#{branch_id}@example.com", password: 'a12345', phone: "0100000300#{branch_id}")
+    UserAdmin.create!(user: user, admin: Admin.create!(branch_id: branch_id, name: name, role_admin_attributes: { role_id: 1 }))
+  end
+end

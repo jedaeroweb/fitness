@@ -1,7 +1,7 @@
 <% if params[:popup].present? %>
   <div class="modal-header">
     <h3 class="modal-title"><%= t(:photo_shoot) %></h3>
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
   </div>
   <div class="modal-body">
 <% else %>
@@ -9,7 +9,7 @@
     <div class="row">
       <div class="col-12">
 <% end %>
-<div data-controller="camera" style="text-align:center">
+<div data-controller="camera" data-camera-unavailable-value="<%= t(:camera_unavailable) %>" style="text-align:center">
   <div style="display:none">
     <video data-camera-target="video" autoplay></video>
   </div>
@@ -30,21 +30,21 @@
     <button data-action="camera#snap"
             data-camera-target="snapButton"
             class="btn btn-secondary">
-      사진 찍기
+      <%= t(:photo_shoot) %>
     </button>
 
     <button data-action="camera#save"
             data-camera-target="saveButton"
             class="btn btn-secondary"
             disabled>
-      저장
+      <%= t(:save) %>
     </button>
 
     <button data-action="camera#resume"
             data-camera-target="resumeButton"
             class="btn btn-secondary"
             disabled>
-      다시
+      <%= t(:reset) %>
     </button>
   </div>
 

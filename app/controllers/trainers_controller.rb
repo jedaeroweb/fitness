@@ -4,7 +4,9 @@ class TrainersController < ApplicationController
 
   # GET /Products
   # GET /Products.json
+  # 로그인한 회원에게 같은 지점의 트레이너만 보여준다.
   def index
+    @trainers = user_signed_in? ? Admin.where(branch_id: current_user.branch_id, is_trainer: true, enable: true).preload(:admin_picture).order(:name) : Admin.none
   end
 
   # GET /Products/1

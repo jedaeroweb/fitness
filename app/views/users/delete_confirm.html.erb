@@ -3,7 +3,7 @@
     <%= form_for(@user, :html => {:method => :delete}) do |f| %>
       <div class="card">
         <div class="card-header">
-          <h2>사용자 삭제</h2>
+          <h2><%= t(:delete_user) %></h2>
         </div>
         <div class="card-body">
           <div class="form-group">
@@ -13,7 +13,7 @@
         </div>
       </div>
       <div class="form-group">
-        <%= f.submit '비밀번호 찾기',:class=>'btn btn-lg btn-block btn-primary' %>
+        <%= f.submit t('auth.passwords.forgot'),:class=>'btn btn-lg btn-block btn-primary' %>
       </div>
     <% end %>
   </div>

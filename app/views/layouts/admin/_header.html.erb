@@ -1,41 +1,36 @@
-<header class="row">
-  <div class="col-12">
-    <% if ['admin/users','admin/check_ins','admin/searches','admin/home'].include?(params[:controller]) %>
-      <%= render 'admin/home/nav' %>
-    <% end %>
-    <% if ['admin/orders','admin/enrolls','admin/locker_rentals','admin/sports_wear_rentals'].include?(params[:controller]) %>
-      <%= render 'admin/orders/nav' %>
-    <% end %>
-    <% if ['admin/products','admin/product_categories','admin/courses','admin/lockers','admin/sports_wears'].include?(params[:controller]) %>
-      <%= render 'admin/products/nav' %>
-    <% end %>
-    <% if ['admin/messages','admin/prepared_messages'].include?(params[:controller]) %>
-      <%= render 'admin/messages/nav' %>
-    <% end %>
-    <% if ['admin/employee','admin/notices'].include?(params[:controller]) %>
-      <%= render 'admin/settings/nav' %>
-    <% end %>
-    <ul id="top-menu">
-      <% if admin_signed_in? %>
-        <li id="admin-info">
-            <% if current_admin.admin_picture.present? %>
-              <%= image_tag(current_admin.admin_picture.picture.small_thumb.url, { :height => 50, :width => 50 }) %>
-            <% end %>
-            <span class="text-dark"><%= current_admin.name %></span>
-        </li>
-        <li>
-          <%= link_to destroy_user_session_path, :id => "p_logout", :method => :delete do %>
-            <i class="material-icons" style="font-size:35px;vertical-align:middle">highlight_off</i><span><%= t(:logout) %></span>
-          <% end %>
-        </li>
-      <% else %>
-        <li>
-          <%= link_to new_user_session_path do %>
-            <i class="material-icons">login</i><span><%= t(:login) %></span>
-          <% end %>
-        </li>
+<% section = { %w[home users groups check_ins searches] => 'home', %w[orders enrolls locker_rentals sports_wear_rentals] => 'orders',
+               %w[courses lockers sports_wears products] => 'products', %w[messages prepared_messages] => 'messages' }.find { |controllers, _| controllers.include?(controller_name) }&.last %>
+<header id="admin-header">
+  <button type="button" class="header-button d-xl-none" data-bs-toggle="offcanvas" data-bs-target="#main-menu" aria-controls="main-menu" aria-label="<%= t('admin_menu.open') %>">
+    <i class="material-icons" aria-hidden="true">menu</i>
+  </button>
+  <% if section %>
+    <nav class="section-tabs" aria-label="<%= current_menu_title %>">
+      <ul><%= render "admin/#{section}/nav" %></ul>
+    </nav>
+  <% else %>
+    <strong class="header-title"><%= current_menu_title %></strong>
+  <% end %>
+  <div class="header-tools">
+    <% if admin_signed_in? %>
+      <% picture = current_admin.admin_picture %>
+      <% info = capture do %>
+        <% if picture %>
+          <%= image_tag picture.picture.small_thumb.url, alt: '' %>
+        <% else %>
+          <span class="header-initial" aria-hidden="true"><%= current_admin.name.first %></span>
+        <% end %>
+        <span class="d-none d-md-block"><strong><%= current_admin.name %></strong><small><%= current_admin.role&.title %></small></span>
       <% end %>
-    </ul>
+      <%# 다른 지점으로 옮겨 가 있으면 자기 정보가 그 지점의 직원 목록에 없다. %>
+      <%= can?(:read, Admin) && current_admin.branch_id == session[:branch_id] ? link_to(info, admin_employee_path(current_admin), id: 'admin-info', title: current_admin.name) : tag.span(info, id: 'admin-info') %>
+      <%= link_to destroy_user_session_path, id: 'p_logout', method: :delete, class: 'header-button', title: t(:logout), 'aria-label': t(:logout) do %>
+        <i class="material-icons" aria-hidden="true">logout</i><span class="d-none d-lg-inline"><%= t(:logout) %></span>
+      <% end %>
+    <% else %>
+      <%= link_to new_user_session_path, class: 'header-button' do %>
+        <i class="material-icons" aria-hidden="true">login</i><span><%= t(:login) %></span>
+      <% end %>
+    <% end %>
   </div>
 </header>
-

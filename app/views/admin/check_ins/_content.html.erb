@@ -1,18 +1,65 @@
-<div class="col-12 col-lg-9">
-  <div class="row">
-    <h2 class="col-12">title</h2>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <article class="card">
-        <h3 class="card-header">title</h3>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-12">
-            </div>
-          </div>
-        </div>
-      </article>
+<% if @check_in.nil? %>
+  <div class="card my-3">
+    <div class="card-body text-center py-5">
+      <i class="material-icons text-body-secondary" style="font-size:3rem" aria-hidden="true">sensor_door</i>
+      <p class="h5 mt-2"><%= t('check_ins.empty_day') %></p>
+      <% if can?(:create, CheckIn) %>
+        <p class="text-body-secondary mb-0"><%= t('check_ins.empty_hint') %></p>
+      <% end %>
     </div>
   </div>
-</div>
+<% else %>
+  <article id="check_in_member" class="card my-3">
+    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <h3 class="fs-5 mb-0"><%= l(@check_in.in_time, format: :check_in) %> <span class="fw-normal"><%= t('check_ins.entered') %></span></h3>
+      <% if can?(:destroy, @check_in) %>
+        <%= button_to t('check_ins.delete'), admin_check_in_path(@check_in), method: :delete, params: { from: 'daily' }, class: 'btn btn-sm btn-outline-danger',
+                      form: { data: { turbo_confirm: t('check_ins.delete_confirm') } } %>
+      <% end %>
+    </div>
+    <div class="card-body">
+      <% if @member.nil? %>
+        <p class="text-body-secondary mb-0"><%= t('counsels.deleted_user') %></p>
+      <% else %>
+        <div class="row g-4">
+          <div class="col-12 col-sm-4 col-xxl-3">
+            <div class="check-in-photo"><%= render 'admin/users/profile_photo', user: @member %></div>
+          </div>
+          <div class="col-12 col-sm-8 col-xxl-9">
+            <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
+              <strong class="fs-3" id="check_in_member_name"><%= @member.name %></strong>
+              <span class="text-body-secondary"><%= person_summary(@member) %></span>
+              <% if @current_branch.use_groups? && @member.group %><span class="badge text-bg-secondary fw-normal"><%= @member.group.title %></span><% end %>
+            </div>
+            <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-3">
+              <% { t(:phone) => add_hyphen(@member.phone.presence),
+                   User.human_attribute_name(:birthday) => (get_dt_format(@member.birthday) if @member.birthday),
+                   User.human_attribute_name(:email) => @member.email.presence,
+                   t('check_ins.total') => t('check_ins.times', count: number_with_delimiter(@total_count)),
+                   t('check_ins.previous') => (@previous_time ? l(@previous_time, format: :check_in) : t('check_ins.first_time')),
+                   t(:admin_id, scope: 'activerecord.attributes.user_fc') => @member.user_fc&.admin&.name,
+                   t(:admin_id, scope: 'activerecord.attributes.user_trainer') => @member.user_trainer&.admin&.name }.each do |label, value| %>
+                <div class="col">
+                  <dt class="small fw-normal text-body-secondary"><%= label %></dt>
+                  <dd class="mb-0 text-break"><%= value || t(:not_inserted) %></dd>
+                </div>
+              <% end %>
+            </dl>
+            <% if @member.enable? %>
+              <div class="d-flex flex-wrap gap-2">
+                <%= link_to t('check_ins.show_member'), admin_user_path(@member), class: 'btn btn-sm btn-secondary' %>
+                <%= link_to t('check_ins.show_history'), admin_home_check_ins_path(@member, month: @check_in.in_time.strftime('%Y-%m')), class: 'btn btn-sm btn-secondary' %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </article>
+  <% if @member %>
+    <div class="row g-3">
+      <div class="col-12 col-xxl-8"><%= render 'enrolls' %></div>
+      <div class="col-12 col-xxl-4"><%= render 'rentals' %></div>
+    </div>
+  <% end %>
+<% end %>

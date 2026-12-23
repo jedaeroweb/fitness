@@ -1,11 +1,38 @@
-<main id="home">
-  <nav>
-    <ul class="row">
-      <li class="col-12 col-md-6 col-lg-4"><%=link_to trainers_path,{class: 'media p-3 rounded-3 h-100'}  do %>
-          <span class="material-icons"> accessibility_new</span>
-          <%=t(:trainer) %>
-        <% end %>
-
-      </li>
-    </ul>
-  </nav>
+<h1><%= t('front.hello', name: current_user.name) %></h1>
+<div class="row g-3">
+  <section class="col-12 col-md-6">
+    <div class="panel h-100">
+      <h2><i class="material-icons" aria-hidden="true">fitness_center</i><%= t('front.enrolls') %></h2>
+      <% if @enrolls.empty? %>
+        <p class="muted mb-0"><%= t('front.no_enroll') %></p>
+      <% else %>
+        <%= render 'pts/list', enrolls: @enrolls %>
+        <%= link_to t('front.view_all'), pts_path %>
+      <% end %>
+    </div>
+  </section>
+  <section class="col-12 col-md-6">
+    <div class="panel h-100">
+      <h2><i class="material-icons" aria-hidden="true">lock</i><%= t('front.lockers') %></h2>
+      <% if @locker_rentals.empty? %>
+        <p class="muted mb-0"><%= t('front.no_locker') %></p>
+      <% else %>
+        <ul class="item-list">
+          <% @locker_rentals.each do |rental| %>
+            <li>
+              <strong><%= rental.locker.title %> <%= rental.no.to_i.zero? ? t('check_ins.locker_no_unset') : t('check_ins.locker_no', no: rental.no) %></strong>
+              <span class="muted"><%= get_dt_format rental.start_date %> ~ <%= get_dt_format rental.end_date %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  </section>
+</div>
+<h2><%= t('front.shortcuts') %></h2>
+<nav class="tiles" aria-label="<%= t('front.shortcuts') %>">
+  <% [['accessibility_new', t(:trainer), trainers_path], ['directions_run', t('front.exercises'), exercises_path],
+      ['chat', Message.model_name.human, messages_path], ['person', t('front.my_info'), edit_user_registration_path]].each do |icon, name, path| %>
+    <%= link_to path, class: 'panel' do %><i class="material-icons" aria-hidden="true"><%= icon %></i><%= name %><% end %>
+  <% end %>
+</nav>

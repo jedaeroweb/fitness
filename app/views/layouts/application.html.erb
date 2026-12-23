@@ -1,33 +1,26 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>" data-bs-theme="auto">
+<html lang="<%= I18n.locale %>">
 <head>
-  <meta charset="utf-8" />
-  <title><%=t(:service_name)%></title>
-  <meta name="description" content="<%=t(:service_name)%>" />
-  <meta name="author" content="Sleeping-Lion" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+  <meta charset="utf-8">
+  <title><%= [content_for(:title), t(:service_name)].compact_blank.join(' - ') %></title>
+  <meta name="description" content="<%= t(:service_name) %>">
+  <meta name="author" content="Sleeping-Lion">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <%= render 'layouts/theme_script' %>
   <%= stylesheet_link_tag "front", "data-turbo-track": "reload" %>
-  <link rel="icon" href="/favicon.ico">
+  <%= render 'layouts/icons' %>
   <%= csrf_meta_tags %>
-  <%= csp_meta_tag -%>
+  <%= csp_meta_tag %>
 </head>
 <body>
-<%= render :partial => 'layouts/header' %>
-<div id="mom">
-  <main id="main" class="container">
-    <div class="sub-main">
-      <% unless session[:premium] %>
-        <div class="row">
-          <%= render :partial => 'layouts/ad' %>
-        </div>
-      <% end %>
-      <%= render :partial => 'layouts/notice', :locals=>{ :notice=>notice,:alert=>alert} %>
-      <%= yield %>
-    </div>
-  </main>
-</div>
-<%= render :partial => 'layouts/footer' %>
-<div class="modal fade" id="myModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-  <%= javascript_importmap_tags %>
+<%= render 'layouts/header' %>
+<main id="main" class="container">
+  <%= render 'layouts/notice', notice: notice, alert: alert %>
+  <%= yield %>
+  <%= render 'layouts/ad' unless session[:premium] %>
+</main>
+<%= render 'layouts/footer' %>
+<div class="modal fade" id="myModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true"></div>
+<%= javascript_importmap_tags %>
 </body>
 </html>

@@ -14,7 +14,7 @@
   <% end %>
 
   <% if @user.photo? %>
-    <%= link_to image_tag(@user.photo.medium_thumb.url, :alt => @user.name), @user.photo.large_thumb.url, :class => 'simple_image media-object', :title => @user.name, :itemprop => "image" %>
+    <%= link_to image_tag(@user.photo.medium_thumb.url, :alt => @user.name), @user.photo.large_thumb.url, :class => 'media-object', :title => @user.name, :itemprop => "image" %>
   <% end %>
 
   <div class="comment_form">

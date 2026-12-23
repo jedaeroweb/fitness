@@ -1,38 +1,36 @@
-<footer>
+<% languages = Admin::FooterHelper::SITE_LANGUAGES; current = I18n.locale.to_s %>
+<footer class="site-footer">
   <div class="container">
-    <div class="row">
-      <address class="col-12 col-lg-9">
-        <a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedearoweb) %></a>
-        &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.</address>
-      <div class="col-12 col-lg-3 dropdown d-flex justify-content-center">
-        <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
-                           role: "button",
-                           'data-bs-toggle': "dropdown",
-                           'aria-expanded': "false" } do %>
-          <span><%=t(:theme) %></span>
-          <span class="current-theme-icon"></span>
-        <% end %>
-        <ul class="dropdown-menu">
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light">
-              <span class="icon">☀️</span>
-              <%=t(:light) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark">
-              <span class="icon">🌙</span>
-              <%=t(:dark) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto">
-              <span class="icon">🌓</span>
-              <%=t(:auto) %>
-            </button>
-          </li>
+    <div class="footer-controls">
+      <button type="button" class="footer-control theme-toggle" data-theme-toggle title="<%= t('footer.theme_toggle') %>" aria-label="<%= t('footer.theme_toggle') %>">
+        <%= footer_icon(:sun, size: 20, css: 'icon-sun') %>
+        <%= footer_icon(:moon, size: 20, css: 'icon-moon') %>
+      </button>
+      <div class="language-switcher dropup">
+        <button type="button" class="footer-control" data-bs-toggle="dropdown" aria-expanded="false" title="<%= t('footer.language_select') %>">
+          <%= footer_icon(:languages) %>
+          <%= language_flag(current) %>
+          <%= languages[current] %>
+        </button>
+        <ul class="dropdown-menu language-menu">
+          <% languages.each do |code, label| %>
+            <li>
+              <%= link_to switch_locale_path(code), class: 'dropdown-item', hreflang: code, lang: code, 'aria-current': ('true' if code == current), data: { turbo: false } do %>
+                <%= language_flag(code) %>
+                <%= label %>
+                <%= footer_icon(:check, size: 16, css: 'icon-check') if code == current %>
+              <% end %>
+            </li>
+          <% end %>
         </ul>
       </div>
+    </div>
+    <div class="footer-info">
+      <address>
+        <%= link_to t('footer.company'), 'https://www.jedaeroweb.co.kr', target: '_blank', rel: 'noopener noreferrer' %>
+        <span class="separator" aria-hidden="true">|</span>
+        <%= t('footer.copyright') %>
+      </address>
     </div>
   </div>
 </footer>

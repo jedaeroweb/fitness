@@ -1,7 +1,9 @@
-<section id="entrances">
+<section id="check_ins">
+  <h2 class="di-title"><%= t('check_ins.daily') %></h2>
   <div class="row">
-    <%= render :partial => 'aside' %>
-    <%= render :partial => 'content' %>
+    <%= render 'aside' %>
+    <div class="col-12 col-xl-8 col-xxl-9 user_sub">
+      <%= render 'content' %>
+    </div>
   </div>
 </section>
-<script> var active_dates = []; </script>

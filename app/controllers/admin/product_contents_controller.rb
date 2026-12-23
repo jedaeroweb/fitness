@@ -43,7 +43,7 @@ class Admin::ProductContentsController < Admin::AdminController
   def update
     respond_to do |format|
       if @product_content.update(product_content_params)
-        format.html { redirect_to admin_product_conten_path(@product_content), notice: 'User was successfully updated.' }
+        format.html { redirect_to admin_product_conten_path(@product_content), notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @product_content }
       else
         format.html { render :edit }
@@ -59,7 +59,7 @@ class Admin::ProductContentsController < Admin::AdminController
 
     @product_content.destroy
     respond_to do |format|
-      format.html { redirect_to admin_product_path(product_id), notice: 'product_content was successfully destroyed.' }
+      format.html { redirect_to admin_product_path(product_id), notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

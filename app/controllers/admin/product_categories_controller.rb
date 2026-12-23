@@ -33,7 +33,7 @@ class Admin::ProductCategoriesController < Admin::AdminController
 
     respond_to do |format|
       if @product_category.save
-        format.html { redirect_to @product_category, notice: 'Gg was successfully created.' }
+        format.html { redirect_to @product_category, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @product_category }
       else
         format.html { render :new }
@@ -47,7 +47,7 @@ class Admin::ProductCategoriesController < Admin::AdminController
   def update
     respond_to do |format|
       if @product_category.update(product_category_params)
-        format.html { redirect_to @product_category, notice: 'User was successfully updated.' }
+        format.html { redirect_to @product_category, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @product_category }
       else
         format.html { render :edit }
@@ -61,7 +61,7 @@ class Admin::ProductCategoriesController < Admin::AdminController
   def destroy
     @product_category.destroy
     respond_to do |format|
-      format.html { redirect_to admin_product_categories_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_product_categories_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

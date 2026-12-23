@@ -1,78 +1,58 @@
-<div class="col-12 col-xl-9">
-  <%= form_with(model: [:admin, enroll], data: { turbo: false }) do |form| %>
-    <% if enroll.errors.any? %>
-      <div id="error_explanation" class="alert alert-danger">
-        <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-        <h2><%= pluralize(enroll.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
-        <ul>
-          <% enroll.errors.full_messages.each do |msg| %>
-            <li>
-              <%= msg %>
-            </li>
+<%= form_with(model: [:admin, enroll], data: { controller: 'payment' }) do |form| %>
+  <%= form.hidden_field :user_id, value: user&.id, data: { sale_form_target: 'userId' } if enroll.new_record? %>
+  <%= hidden_field_tag :member, 1, id: nil if params[:member].present? %>
+  <%= render 'admin/sales/errors', sale: enroll %>
+  <article class="mb-3">
+    <h3><%= t('enrolls.course_info') %></h3>
+    <div class="card course_info">
+      <div class="card-body">
+        <%= form.label :course_id %>
+        <% if enroll.new_record? %>
+          <%= render layout: 'admin/sales/picked_field', locals: { text: @picked&.dig(:course), label: Enroll.human_attribute_name(:course_id) } do %>
+            <%= form.select :course_id, course_options(@courses, enroll.course_id), { include_blank: t(:select_course) }, required: true, class: 'form-control', data: { action: 'sale-form#chooseProduct' } %>
           <% end %>
-        </ul>
+        <% else %>
+          <p class="mb-0"><%= enroll.order.products.map(&:title).join(', ') %></p>
+        <% end %>
       </div>
-    <% end %>
-    <article class="row">
-      <div class="col-12">
-        <h3 class="col-12"><%= t(:course_info) %></h3>
-        <div class="card course_info">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-12 form-group">
-
-                <%= form.fields_for :order do |o| %>
-                  <%
-
-                       if @user.present?
-                         user_id=@user.id
-                       end
-                  %>
-                  <%= o.hidden_field :user_id,:value=>user_id %>
-                <%= o.fields_for :order_products do |op| %>
-                <%= op.label :product_id %>
-                <%= op.select :product_id, options_from_collection_for_select(Course.joins(:product).select('products.*,courses.*').where(:enable => true).all, 'product_id', 'title'),{:include_blank => t('select_course')}, { :class => "form-control" } %>
-                <% end  %>
-                <% end %>
-              </div>
+    </div>
+  </article>
+  <div class="row">
+    <article class="col-12 col-xl-6 col-xxl-5 mb-3">
+      <h3><%= t('enrolls.enroll_info') %></h3>
+      <div class="card">
+        <div class="card-body"><div class="row">
+          <div class="col-12 form-group">
+            <%= form.label :quantity %>
+            <div class="input-group">
+              <% step = enroll.new_record? ? enroll.course&.lesson_period || 1 : 1 %>
+              <%= form.number_field :quantity, min: step, step: step, max: 200, required: true, class: 'form-control', data: { sale_form_target: 'quantity', action: 'change->sale-form#changePeriod' } %>
+              <span class="input-group-text" data-sale-form-target="unit"><%= t("enrolls.units.#{enroll.period_unit}") %></span>
             </div>
           </div>
-        </div>
+          <div class="col-12 form-group">
+            <%= form.label :trainer_id %>
+            <% trainers = @trainers | [enroll.enroll_trainer&.admin].compact %>
+            <%= render layout: 'admin/sales/picked_field', locals: { text: @picked&.dig(:trainer), label: Enroll.human_attribute_name(:trainer_id) } do %>
+              <%= form.collection_select :trainer_id, trainers, :id, :name, { include_blank: t(:select_enroll_trainer) }, class: 'form-control' %>
+            <% end %>
+          </div>
+          <div class="col-12 form-group">
+            <%= form.label :start_date %>
+            <%= form.date_field :start_date, required: true, class: 'form-control', data: { sale_form_target: 'startDate', action: 'change->sale-form#changePeriod' } %>
+          </div>
+          <div class="col-12 form-group">
+            <%= form.label :end_date %>
+            <%= form.date_field :end_date, required: true, class: 'form-control', data: { sale_form_target: 'endDate' } %>
+          </div>
+        </div></div>
       </div>
     </article>
-    <div class="row mt-3">
-      <article class="col-12 col-xl-6 col-xxl-5">
-        <h3><%= t(:enroll_info) %></h3>
-        <div class="card">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-12 form-group">
-                <%= form.label :quantity %>
-                <%= form.number_field :quantity, {:class => "form-control",min:1,max:100} %>
-              </div>
-              <div class="col-12 form-group">
-                <%= form.fields_for :enroll_trainer do |et| %>
-                <%= et.label :admin_id %>
-                  <%= et.select :admin_id, options_from_collection_for_select(Admin.where(branch_id: current_user.branch_id, is_trainer: true, enable: true).all, 'id', 'name'),{:include_blank => t('select_enroll_trainer') }, { :class => "form-control" } %>
-                <% end %>
-              </div>
-              <div class="col-12 form-group">
-                <%= form.label :start_date %>
-                <%= form.date_field :start_date, :class => "form-control" %>
-              </div>
-              <div class="col-12 form-group">
-                <%= form.label :end_date %>
-                <%= form.date_field :end_date, :class => "form-control" %>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <%= render :partial => 'layouts/form_account', locals: {f: form}  %>
-    </div>
-    <%= render :partial => 'admin/order_contents/form_content', locals: {f: form} %>
-    <div class="form-submit mt-3">
-      <%= form.submit :class => 'btn btn-primary btn-block btn-lg' %>
-    </div>
-  <% end %>
-</div>
+    <%= render 'admin/sales/price_fields', form: form, sale: enroll, title: t('enrolls.price_info'), unit_price: unit_price %>
+  </div>
+  <%= render 'admin/sales/memo', form: form, sale: enroll %>
+  <div class="form-submit mt-3">
+    <%= form.submit t(enroll.new_record? ? 'enrolls.enroll' : :edit), class: 'btn btn-primary btn-block btn-lg', disabled: user.nil? && enroll.new_record?, data: { sale_form_target: 'submit' } %>
+    <%= link_to t(:link_list), user && params[:member].present? ? admin_home_enrolls_path(user) : admin_enrolls_path, class: 'btn btn-secondary btn-lg' %>
+  </div>
+<% end %>

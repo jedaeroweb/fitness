@@ -1,45 +1,67 @@
-<%= form_with(model: [:admin, counsel]) do |form| %>
-  <% if counsel.errors.any? %>
-    <div id="error_explanation" class="alert alert-danger">
-      <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-      <h2><%= pluralize(counsel.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
-      <ul>
-        <% counsel.errors.full_messages.each do |msg| %>
-          <li>
-            <%= msg %>
-          </li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-  <div class="card">
-    <div class="card-body">
-      <div class="row">
-
-        <div id="select_user_layer" class="col-12 form-group">
-          <label><%= t(:select_user) %></label>
-          <div class="users_input">
-            <input type="hidden" name="user[]" value="">
+<%= form_with(model: [:admin, counsel], id: 'counsel_form') do |form| %>
+  <%= hidden_field_tag :page, params[:page], id: nil if params[:page].present? %>
+  <%= form.hidden_field :user_id, value: user&.id, data: { counsel_form_target: 'userId' } %>
+  <%= render 'admin/sales/errors', sale: counsel %>
+  <div class="row">
+    <article class="col-12 col-xl-6 mb-3">
+      <h3><%= t('counsels.info') %></h3>
+      <div class="card">
+        <div class="card-body"><div class="row">
+          <div class="col-6 form-group">
+            <%= form.label :counsel_type %>
+            <%= form.select :counsel_type, counsel_type_options, {}, class: 'form-control' %>
           </div>
-          <div style="margin-top:10px"  data-controller="modal">
-            <%= link_to t(:select_user), admin_user_select_path(:type => @message_type,'popup': true), { 'id' => 'user_select', :class => 'btn btn-secondary btn-modal', 'data-action'=>"click->modal#open" } %>&nbsp;&nbsp;
+          <div class="col-6 form-group">
+            <%= form.label :question_course %>
+            <%= form.select :question_course, counsel_question_course_options, {}, class: 'form-control' %>
           </div>
-        </div>
-
-        <div class="col-12 form-group">
-          <%= form.label :title %>
-          <%= form.text_field :title, :class => 'form-control', :required => 'required' %>
-        </div>
-        <%= form.fields_for :counsel_content do |c| %>
           <div class="col-12 form-group">
-            <%= c.label :content %>
-            <%= c.text_area :content, :class => 'form-control' %>
+            <%= form.label :registered_date %>
+            <%= render 'admin/sales/picked_date', form: form, field: :registered_date %>
           </div>
-        <% end %>
+          <div class="col-12 form-group">
+            <%= form.label :complete, t('counsels.columns.result') %>
+            <%= form.select :complete, options_for_select(counsel_complete_options, counsel.complete? ? '1' : '0'), {}, class: 'form-control' %>
+          </div>
+        </div></div>
       </div>
-    </div>
+    </article>
+    <article class="col-12 col-xl-6 mb-3">
+      <h3><%= t('counsels.staff_info') %></h3>
+      <div class="card">
+        <div class="card-body"><div class="row">
+          <div class="col-12 form-group">
+            <%= form.label :admin_id %>
+            <%= form.collection_select :admin_id, counselors, :id, :name, { include_blank: t(:select) }, class: 'form-control' %>
+          </div>
+          <% if managers.any? %>
+            <div class="col-12 form-group">
+              <%= form.label :manager_id %>
+              <%= form.collection_select :manager_id, managers, :id, :name, { include_blank: t(:select) }, class: 'form-control' %>
+            </div>
+          <% end %>
+        </div></div>
+      </div>
+    </article>
   </div>
+  <article class="card">
+    <div class="card-body">
+      <%= form.fields_for :counsel_content do |c| %>
+        <%= c.label :content, t('counsels.columns.content') %>
+        <%= c.text_area :content, class: 'form-control', rows: 5, required: true %>
+      <% end %>
+    </div>
+  </article>
+  <% if counsel.persisted? %>
+    <article class="card mt-3">
+      <div class="card-body">
+        <%= form.label :change_content %>
+        <%= form.text_area :change_content, class: 'form-control', rows: 3, required: change_content_required? %>
+      </div>
+    </article>
+  <% end %>
   <div class="form-submit mt-3">
-    <%= form.submit :class => 'btn btn-primary btn-block btn-lg' %>
+    <%= form.submit t('counsels.submit'), class: 'btn btn-primary btn-block btn-lg', disabled: !ready, data: { counsel_form_target: 'submit' } %>
+    <%= link_to t(:link_list), admin_counsels_path(page: params[:page].presence), class: 'btn btn-secondary btn-lg' %>
   </div>
 <% end %>

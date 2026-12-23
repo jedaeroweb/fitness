@@ -1,4 +1,13 @@
 ko:
+  new_counsel: "상담 등록"
+  edit_counsel: "상담 수정"
+  selected_user: "선택된 사용자"
+  message_success_delete: "성공적으로 삭제되었습니다."
+  errors_prohibited_save: "%{count}개의 문제로 진행할 수 없습니다."
+  no_selected_user: "선택된 사용자가 없습니다."
+  failed_to_load_list: "목록을 불러오지 못했습니다."
+  phone_empty: "전화번호 없음"
+  token_empty: "토큰 없음"
   service_name: "Jedaeroweb Fitness"
 
   korean: '한국어'
@@ -107,6 +116,7 @@ ko:
   sell_price: '판매가'
   payment: '결제'
   user_info: '사용자 정보'
+  user_summary_info: '사용자 요약정보'
   admin_info: '직원 정보'
   course_info : '과목 정보'
   enroll_info : '수강 정보'
@@ -132,7 +142,7 @@ ko:
   no_data: '해당 데이터가 없습니다.'
   not_insert: '미입력'
   there_are_n_accounts: "정산이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_counsels: "상담이 <strong class=\"mark\">%{count}개</strong> 있습니다"
+  there_are_n_counsels: "총 <strong class=\"mark\">%{count}개</strong>의 상담이 있습니다"
   there_are_n_orders: "주문이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_products: "상품이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_product_categories: "상품분류가 <strong class=\"mark\">%{count}개</strong> 있습니다"
@@ -167,6 +177,32 @@ ko:
   locker_rental_list: '락커 대여 목록'
   sports_wear_rental_list: '운동복 대여 목록'
   message_list: '메세지 목록'
+  message_type_sms: 'SMS'
+  message_type_push: '스마트폰 푸시'
+  message_send_all: '전체전송'
+  message_sms_fee: 'SMS 요금'
+  message_etc_users: '외 %{count}명'
+  message_send: '보내기'
+  message_receiver_select: '회원 선택'
+  message_result: '발송 결과'
+  message_picture: '이미지 첨부(MMS)'
+  message_picture_remove: '이미지 제거'
+  message_picture_invalid: '이미지 파일을 읽을 수 없습니다.'
+  no_selected_prepared_message: '선택된 메세지가 없습니다.'
+  message_result_count: '성공 %{success}건 / 실패 %{error}건'
+  message_test_mode: '테스트 모드'
+  message_test_mode_notice: '테스트 모드입니다. 실제로 발송되지 않습니다.'
+  message_sender_phone: '발신번호'
+  message_sent: '%{count}명에게 메세지를 보냈습니다.'
+  message_sent_test: '테스트 모드로 %{count}명 발송을 확인했습니다. 실제로 발송되지 않았습니다.'
+  message_sending: '%{count}명에게 메세지를 보내는 중입니다. 결과는 잠시 후 이 화면에서 확인하세요.'
+  message_send_failed: '발송하지 못한 메세지가 있습니다: %{reason}'
+  message_no_receiver: '발송 가능한 받을사람이 없습니다.'
+  message_sms_not_configured: '문자 API 키(ALIGO_USER_ID, ALIGO_API_KEY)가 설정되지 않았습니다.'
+  message_push_not_configured: '푸시 인증파일(FCM_CREDENTIALS_FILE)이 설정되지 않았습니다.'
+  message_branch_phone_empty: '지점 전화번호(발신번호)가 없습니다.'
+  message_too_long: '내용은 %{count}바이트까지 보낼 수 있습니다.'
+  message_point_short: '문자 포인트가 부족합니다. (필요 %{needed} / 보유 %{point})'
   prepared_message_list: '준비된 메세지 목록'
   notice_list: '공지사항 목록'
   branch_list: '지점 목록'
@@ -221,52 +257,6 @@ ko:
   link_new: '새로작성'
   link_show: '상세보기'
 
-  devise:
-    confirmations:
-      confirmed: 가입을 축하드립니다. 지금부터 로그인 가능합니다.
-      send_instructions: 가입 승인 절차에 관한 안내 메일을 곧 받아 보실 수 있습니다.
-      send_paranoid_instructions: 메일주소가 이미 등록되어 있으면, 잠시 후에 계정을 등록 하는 방법이 담긴 메일을 받을 수 있습니다.
-    failure:
-      already_authenticated: 이미 로그인되어 있습니다.
-      inactive: 계정이 아직 활성화되지 않았습니다.
-      invalid: 아이디나 비밀번호가 맞지않습니다.
-      last_attempt:
-      locked: 계정이 잠겨있습니다.
-      not_found_in_database: 아이디나 비밀번호가 맞지않습니다.
-      timeout: 로그아웃 되었습니다. 계속 하려면 다시 로그인 해야 합니다.
-      unauthenticated: 먼저 로그인후 진행해주세요
-      unconfirmed: 계속하기 전에 계정확인(이메일)을 해야 합니다.
-    mailer:
-      confirmation_instructions:
-        subject: 계정확인(이메일)하는 방법
-      reset_password_instructions:
-        subject: 비밀번호 재설정하는 방법
-      unlock_instructions:
-        subject: 잠금해제하는 방법
-    omniauth_callbacks:
-      failure: '%{reason}과 같은 이유로 %{kind}로부터 인증받지 못했습니다.'
-      success: '%{kind} 계정에서 인증되었습니다.'
-    passwords:
-      no_token: 페스워드 리셋 이메일을 거치지않고 이 페이지에 접근 할 수 없습니다. 페스워드 리셋 이메일에서 오셨다면, 주소가 온전한지 확인해 주세요.
-      send_instructions: 잠시 후에 비밀번호를 재설정할 수 있는 메일을 받을 수 있습니다.
-      send_paranoid_instructions: 정상적으로 등록된 이메일 주소인 경우, 몇 분 안에 비밀번호 복구 링크주소를 이메일로 받으시게 됩니다.
-      updated: 비밀번호를 변경했습니다. 로그인 되었습니다.
-      updated_not_active: 비밀번호가 성공적으로 변경되었습니다.
-    registrations:
-      destroyed: 잘가세요! 계정이 성공적으로 제거 되었습니다. 다시 볼 수 있기를 바랍니다.
-      signed_up: 안녕하세요! 성공적으로 로그인되었습니다.
-      signed_up_but_inactive: 가입이 성공적으로 되었지만 아직 활성화 되지 않았기 때문에 로그인할 수는 없습니다.
-      signed_up_but_locked: 가입이 성공적으로 되었지만, 계정이 잠겨있어 로그인할 수는 없습니다.
-      signed_up_but_unconfirmed: 당신의 이메일로 인증링크가 포함된 메시지를 보냈습니다. 계정활성화를 위해 메일을 확인하세요.
-      update_needs_confirmation: '성공적으로 계정이 갱신되었습니다. 그러나 새 이메일 주소를 확인하여야 합니다. 변경된 메일을 확인하시고 확인 버튼을 눌러야 합니다. '
-      updated: 당신의 계정을 성공적으로 업데이트 하였습니다.
-    sessions:
-      signed_in: 성공적으로 로그인이 되었습니다.
-      signed_out: 정상적으로 로그아웃 되었습니다.
-    unlocks:
-      send_instructions: 잠시 후에 어떻게 계정을 해제(사용가능하게)할 수 있는지 설명된 이메일을 받을 수 있습니다.
-      send_paranoid_instructions: 계정을 가지고 계시면, 잠시 후에 어떻게 계정을 해제(사용가능하게)할 수 있는지 설명된 이메일을 받을 수 있습니다.
-      unlocked: 계정이 성공적으로 해제되었습니다. 이제, 로그인 할 수 있습니다.
 
   views:
     pagination:
@@ -505,6 +495,8 @@ ko:
         title: '회사명'
       branch:
         title: '지점명'
+        phone: '전화번호(문자 발신번호)'
+        use_group: '그룹 사용'
       role:
         title: '권한'
       roles_admin:
@@ -538,6 +530,8 @@ ko:
         created_at: '생성일시'
       counsel:
         title: '제목'
+        registered_date: '상담일'
+        complete: '완료'
         updated_at: '수정일시'
         created_at: '생성일시'
       counsel_content:
@@ -603,7 +597,7 @@ ko:
         updated_at: '수정일시'
         created_at: '생성일시'
       enroll:
-        quantity: '수량'
+        quantity: '기간'
         start_date: '시작일'
         end_date: '종료일'
       enroll_trainer:
@@ -611,14 +605,14 @@ ko:
       check_in :
         in_time : '출입시간'
       locker_rental:
-        no: '번호'
+        'no': '번호'
         quantity: '수량'
         start_date: '시작일'
         end_date: '종료일'
       user:
         name: '이름'
         card_no: '카드번호'
-        email: 'E-Mail'
+        email: '이메일'
         phone: '전화번호'
         birthday: '생일'
         users_fc: '담당FC'

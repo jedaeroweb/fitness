@@ -1,11 +1,11 @@
 <section id="main_user">
-  <h2 class="text-hide">KB망하게 하기 서명 목록</h2>
+  <h2 class="text-hide"><%= t(:signature_list) %></h2>
   <% unless @users.empty? %>
     <% @users.each do |user| %>
       <article class="users media shadow-sm rounded" itemscope itemtype="http://schema.org/Person">
         <div class="media-left">
           <% if user.photo? %>
-            <%= link_to image_tag(user.photo.small_thumb.url, :alt => user.name), user.photo.large_thumb.url, :class => 'simple_image media-object mr-3', :title => user.name, :itemprop => "image" %>
+            <%= link_to image_tag(user.photo.small_thumb.url, :alt => user.name), user.photo.large_thumb.url, :class => 'media-object mr-3', :title => user.name, :itemprop => "image" %>
           <% else %>
             <div  class="media-object mr-3" >
             <span class="material-icons">person</span>
@@ -36,11 +36,11 @@
     <p><%= t(:no_data) %></p>
   <% end %>
   <% if current_page?(root_path) %>
-    <%= link_to t(:link_more), users_path, :class => 'more none_more', :title => '망하게하기 서명 더보기' %>
+    <%= link_to t(:link_more), users_path, :class => 'more none_more', :title => t(:more_signatures) %>
   <% end %>
 </section>
 <div id="sign_up">
-  <span class="badge bg-secondary"><%= @user_count %></span>명이 서명하였습니다.
+  <%= t(:signature_count_html, count: @user_count) %>
     <%= link_to sign_path do %>
       <b><%= t(:sign) %></b>
   <% end %>

@@ -1,30 +1,51 @@
-<section id="show-message">
-  <div class="row">
-    <h2 class="col-12"><%=t(:show_message) %></h2>
-  </div>
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals=>{:errors=>@message.errors, :notice=>notice,:alert=>alert} %>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <h3 class="card-header"><%=@message.title %></h3>
+<section id="show-message" class="catalog">
+  <%= link_to admin_messages_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:message_list) %><% end %>
+  <div class="row g-3">
+    <div class="col-12 col-lg-7 col-xxl-8">
+      <article class="card info-card">
+        <div class="card-header">
+          <h2><i class="material-icons" aria-hidden="true">chat</i><%= t(:show_message) %></h2>
+          <% if can?(:destroy, @message) %>
+            <span class="card-tools"><%= card_tool 'delete', t(:delete), admin_message_path(@message), class: 'danger', data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } %></span>
+          <% end %>
+        </div>
         <div class="card-body">
-          <div>
-            <label><%= t(:content, scope: [:activerecord, :attributes, :message_content]) %></label>
-            <p><%=@message.message_content.content %></p>
-          </div>
+          <dl class="info-list">
+            <%= info_item t(:send_type, scope: [:activerecord, :attributes, :message]), message_type_badge(@message) %>
+            <%= info_item t(:user_id, scope: [:activerecord, :attributes, :message_receiver]), message_receiver_names(@message, 30) %>
+            <%= info_item t('admin_messages.sender'), @message.message_sender&.admin&.name %>
+            <%= info_item t('home_messages.sent_at'), l(@message.created_at, format: :short) %>
+            <%= info_item t(:message_sms_fee), message_fee(@message) %>
+          </dl>
+        </div>
+      </article>
+      <article class="card info-card">
+        <div class="card-header"><h2><i class="material-icons" aria-hidden="true">fact_check</i><%= t(:message_result) %></h2></div>
+        <% if @message.message_results.empty? %>
+          <div class="card-body text-body-secondary"><%= t('admin_messages.waiting') %></div>
+        <% else %>
+          <ul id="message_results" class="list-group list-group-flush">
+            <% @message.message_results.each do |result| %>
+              <li class="list-group-item bg-transparent d-flex flex-wrap align-items-center gap-2">
+                <i class="material-icons <%= result.success? ? 'text-success' : 'text-danger' %>" aria-hidden="true"><%= result.success? ? 'check_circle' : 'error_outline' %></i>
+                <strong><%= result.msg_type %></strong>
+                <span><%= t(:message_result_count, success: result.success_cnt, error: result.error_cnt) %></span>
+                <small class="text-body-secondary text-break"><%= result.result_message %></small>
+                <% if result.test_mode? %><span class="badge text-bg-warning ms-auto"><%= t(:message_test_mode) %></span><% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </article>
+    </div>
+    <div class="col-12 col-lg-5 col-xxl-4">
+      <div class="message-phone">
+        <div class="message-bubble">
+          <strong><%= @message.title %></strong>
+          <% if @message.message_picture %><%= image_tag @message.message_picture.picture.url, alt: t(:message_picture) %><% end %>
+          <p><%= @message.message_content.content %></p>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="row mt-3">
-    <div class="col-12 col-xl-6">
-      <%=link_to t(:link_list),admin_messages_path,class:'btn btn-secondary' %>
-    </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%=link_to t(:edit),edit_admin_message_path(@message),class:'btn btn-secondary' %>
-      <%=link_to t(:delete),admin_messages_path(@message),  data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) },class:'btn btn-danger' %>
     </div>
   </div>
 </section>

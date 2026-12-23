@@ -1,61 +1,32 @@
-<aside id="main-menu" class="col-12 col-xl-2 col-xxl-1">
-  <h1 class="col-12"><%= link_to t(:service_name), admin_root_path %></h1>
+<%# 넓은 화면에서는 왼쪽에 고정하고, 좁은 화면에서는 메뉴 버튼으로 연다. %>
+<aside id="main-menu" class="offcanvas-xl offcanvas-start" tabindex="-1" aria-label="<%= t('admin_menu.main') %>" data-controller="main-menu" data-action="turbo:before-cache@document->main-menu#reset">
+  <div class="menu-brand">
+    <%= link_to admin_root_path do %>
+      <% company = @current_branch&.company %>
+      <% if company&.company_picture %>
+        <%= image_tag company.company_picture.picture.small_thumb.url, alt: '', class: 'menu-logo' %>
+      <% end %>
+      <span class="menu-company"><%= company&.title || t(:service_name) %></span>
+    <% end %>
+    <button type="button" class="btn-close d-xl-none" data-bs-dismiss="offcanvas" data-bs-target="#main-menu" aria-label="<%= t(:close) %>"></button>
+  </div>
   <nav>
-    <ul class="nav">
-      <li class="nav-item
-            <% if ['admin/users','admin/check_ins','admin/searches','admin/home'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_users_path, :class => "nav-link" do %>
-          <i class="material-icons">people</i><span><%= t(:user, scope: [:activerecord, :models]) %></span>
+    <ul class="menu-list">
+      <% main_menu_items.each do |name, icon, path, controllers| %>
+        <% active = controllers.include?(controller_name) %>
+        <li class="nav-item <%= 'active' if active %>">
+          <%= link_to path, class: 'nav-link', 'aria-current': ('page' if active) do %>
+            <i class="material-icons" aria-hidden="true"><%= icon %></i><span><%= name %></span>
+          <% end %>
+        </li>
+      <% end %>
+      <% if admin_signed_in? %>
+        <%= render 'layouts/admin/admin_menu', id: 'admin-menu', title: t('admin_menu.title'), icon: 'build', items: admin_menu_items %>
+        <% if setting_menu_items.any? %>
+          <%= render 'layouts/admin/admin_menu', id: 'setting-menu', title: t('admin_menu.settings'), icon: 'settings', items: setting_menu_items %>
         <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/locker_rentals'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_locker_rentals_path, :class => "nav-link" do %>
-          <i class="material-icons">lock</i><span><%= t(:locker_rental, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/enrolls','admin/locker_rentals','admin/sports_wear_rentals'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_enrolls_path, :class => "nav-link" do %>
-          <i class="material-icons">receipt_long</i><span><%= t(:order, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/courses','admin/lockers','admin/sports_wears'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_courses_path, :class => "nav-link" do %>
-          <i class="material-icons">inventory_2</i><span><%= t(:product, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-
-      <li class="nav-item
-            <% if ['admin/messages','admin/prepared_messages'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_messages_path, :class => "nav-link" do %>
-          <i class="material-icons">chat</i><span><%= t(:message, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-
-      <li class="nav-item
-            <% if ['admin/counsels','admin/notices'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_counsels_path, :class => "nav-link" do %>
-          <i class="material-icons">support_agent</i><span><%= t(:counsel, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-
-      <li class="nav-item
-            <% if ['admin/admins','admin/contacts','admin/faqs'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_employees_path, :class => "nav-link" do %>
-          <i class="material-icons">badge</i><span><%= t(:employee, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-
+      <% end %>
     </ul>
   </nav>
+  <%= render 'layouts/admin/branch_switch' if admin_signed_in? %>
 </aside>
-

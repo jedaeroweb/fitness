@@ -1,60 +1,38 @@
-<% if params[:popup].present? %>
+<%= tag.div data: { controller: 'prepared-message-select', prepared_message_select_empty_message_value: t(:no_selected_prepared_message) } do %>
   <div class="modal-header">
-    <h3 class="modal-title"><%= t(:prepared_message) %></h3>
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <h3 class="modal-title"><%= t(:prepared_message, scope: [:activerecord, :models]) %></h3>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
   </div>
-  <div class="modal-body">
-<% else %>
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-<% end %>
-<input type="hidden" id="message_prepare_list_count" value="<%= @prepared_message_count %>"/>
-<table id="message_prepare_list" class="table table-hover">
-  <colgroup>
-    <col style="width:80px;">
-    <col>
-    <col>
-    <col>
-  </colgroup>
-  <thead class="thead-default">
-  <tr>
-    <th class="text-center"><%= t(:select) %></th>
-    <th><%= t(:title, scope: [:activerecord, :attributes, :prepared_message]) %></th>
-    <th class="text-center" style="display:none"><%= t(:content, scope: [:activerecord, :attributes, :prepared_message_content]) %></th>
-    <th class="text-right"><%= t(:created_at, scope: [:activerecord, :attributes, :prepared_message]) %></th>
-  </tr>
-  </thead>
-  <tbody>
-  <% unless @prepared_messages.empty? %>
-    <% @prepared_messages.each do |prepared_message| %>
+  <div class="modal-body" data-prepared-message-select-target="list">
+    <table id="message_prepare_list" class="table table-hover align-middle">
+      <thead class="thead-default">
       <tr>
-        <td class="text-center"><input type="radio" name="id" value="<%= prepared_message.id %>"></td>
-        <td class="title"><%= prepared_message.title %></td>
-        <td class="content" style="display:none"><%= prepared_message.prepared_message_content.content %></td>
-        <td class="text-right"><%= get_dt_format(prepared_message.created_at) %></td>
+        <th class="text-center" style="width:80px"><%= t(:select) %></th>
+        <th class="w-100"><%= t('admin_messages.message') %></th>
+        <th class="text-end text-nowrap"><%= t(:created_at, scope: [:activerecord, :attributes, :prepared_message]) %></th>
       </tr>
-    <% end %>
-  <% else %>
-    <tr>
-      <td colspan="4" style="text-align:center"><%= t(:no_data) %></td>
-    </tr>
-  <% end %>
-  </tbody>
-</table>
-<div class="sl_pagination">
-  <%= paginate @prepared_messages %>
-</div>
-
-<% if params[:popup].present? %>
+      </thead>
+      <tbody>
+      <% if @prepared_messages.empty? %>
+        <tr>
+          <td colspan="3" class="text-center"><%= t(:no_data) %></td>
+        </tr>
+      <% end %>
+      <% @prepared_messages.each do |prepared_message| %>
+        <% content = prepared_message.prepared_message_content.content.to_s %>
+        <%= tag.tr style: 'cursor:pointer', data: { title: prepared_message.title, content: content, action: 'click->prepared-message-select#rowClick' } do %>
+          <td class="text-center"><input type="radio" class="form-check-input" aria-label="<%= prepared_message.title %>" name="prepared_message_id" value="<%= prepared_message.id %>"></td>
+          <td><strong><%= prepared_message.title %></strong><small class="d-block text-body-secondary text-break"><%= content.squish.truncate(80) %></small></td>
+          <td class="text-end text-nowrap"><%= get_dt_format(prepared_message.created_at) %></td>
+        <% end %>
+      <% end %>
+      </tbody>
+    </table>
+    <div class="sl_pagination" data-action="click->prepared-message-select#paginate">
+      <%= paginate @prepared_messages %>
+    </div>
   </div>
   <div class="modal-footer">
-    <button type="button" id="select_prepare_message" class="btn btn-primary btn-block btn-lg" data-bs-dismiss="modal"><%= t(:select) %></button>
-  </div>
-<% else %>
-
-  </div>
-  </div>
+    <button type="button" id="select_prepare_message" class="btn btn-primary btn-block btn-lg" data-action="prepared-message-select#choose"><%= t(:select) %></button>
   </div>
 <% end %>
-

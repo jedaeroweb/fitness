@@ -9,7 +9,7 @@ class Admin::OrdersController < Admin::AdminController
     condition = { :products => { branch_id: session[:branch_id], enable: true } }
 
     @order_count = Order.joins(:products).where(condition).count
-    @orders = Order.joins(:products).where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @orders = Order.joins(:products).where(condition).preload(:user, :products).page(params[:page]).per(params[:per_page]).order('id desc')
   end
 
   # GET /facilities/1
@@ -36,7 +36,7 @@ class Admin::OrdersController < Admin::AdminController
 
       respond_to do |format|
         if result
-          format.html { redirect_to admin_facility_path(@facility), notice: 'Gg was successfully created.' }
+          format.html { redirect_to admin_facility_path(@facility), notice: t(:message_success_create) }
           format.json { render :show, status: :created, location: @facility }
         else
           format.html { render :new }
@@ -55,7 +55,7 @@ class Admin::OrdersController < Admin::AdminController
   def update
     respond_to do |format|
       if @facility.update(facility_params)
-        format.html { redirect_to @facility, notice: 'User was successfully updated.' }
+        format.html { redirect_to @facility, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @facility }
       else
         format.html { render :edit }
@@ -69,7 +69,7 @@ class Admin::OrdersController < Admin::AdminController
   def destroy
     @facility.destroy
     respond_to do |format|
-      format.html { redirect_to admin_facilities_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_facilities_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

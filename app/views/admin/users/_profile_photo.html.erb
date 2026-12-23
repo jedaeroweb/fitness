@@ -1,18 +1,6 @@
 <%= turbo_frame_tag "user_profile_photo_#{user.id}" do %>
-  <div data-controller="fancybox">
-    <% if user.user_picture.present? %>
-      <a href="<%= user.user_picture.picture.url %>"
-         data-fancybox="profile">
-        <%= image_tag user.user_picture.picture.medium_thumb.url + "?v=#{user.user_picture.updated_at.to_i}",
-                      width: "100%",
-                      height: "100%",
-                      id: "profile_photo" %>
-      </a>
-    <% else %>
-      <%= image_tag '/images/bg_photo_none.gif',
-                    width: "100%",
-                    height: "100%",
-                    id: "profile_photo" %>
-    <% end %>
-  </div>
+  <%= render 'admin/people/photo', person: user, picture: user.user_picture %>
+  <% if local_assigns[:deletable] && user.user_picture&.persisted? && can?(:destroy, user.user_picture) %>
+    <%= render 'admin/people/delete_photo', path: admin_user_picture_path(user.user_picture) %>
+  <% end %>
 <% end %>

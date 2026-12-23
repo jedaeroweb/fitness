@@ -37,7 +37,7 @@ class Admin::TempUsersController < Admin::AdminController
   def update
     respond_to do |format|
       if @temp_user.update(temp_users_params)
-        format.html { redirect_to @temp_user, notice: 'User was successfully updated.' }
+        format.html { redirect_to @temp_user, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @temp_user }
       else
         format.html { render :edit }
@@ -51,7 +51,7 @@ class Admin::TempUsersController < Admin::AdminController
   def destroy
     @temp_user.destroy
     respond_to do |format|
-      format.html { redirect_to admin_temp_users_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_temp_users_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

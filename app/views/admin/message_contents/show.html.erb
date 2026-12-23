@@ -1,25 +1,21 @@
-<% if params[:popup].present? %>
-  <div class="modal-header">
-    <h5 class="modal-title"><%= t(:message_content) %></h5>
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<% popup = params[:popup].present? %>
+<%= tag.div id: 'message_content', class: popup ? nil : 'card' do %>
+  <div class="<%= popup ? 'modal-header' : 'card-header' %>">
+    <h2 class="modal-title fs-4 text-break"><%= @message.title %></h2>
+    <% if popup %>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+    <% end %>
   </div>
-  <div class="modal-body">
-<% else %>
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-<% end %>
-
-<div>
-  <%= @message_content.content %>
-</div>
-
-<% if params[:popup].present? %>
+  <div class="<%= popup ? 'modal-body' : 'card-body' %>">
+    <div class="text-break"><%= simple_format(h(@message.message_content.content)) %></div>
+    <% if @message.message_picture %>
+      <p><%= image_tag @message.message_picture.picture.url, alt: t(:message_picture), class: 'img-fluid' %></p>
+    <% end %>
+    <small class="text-body-secondary"><%= message_type_name(@message.message_send_type_id) %> · <%= l(@message.created_at) %></small>
   </div>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t(:close) %></button>
-  </div>
-<% else %>
-  </div>
-  </div>
+  <% if popup %>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t(:close) %></button>
+    </div>
+  <% end %>
 <% end %>

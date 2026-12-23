@@ -1,22 +1,28 @@
-<%= form_with(model: [:admin, @user_content]) do |form| %>
-  <div class="card mt-3">
-    <div class="card-header" style="cursor: pointer;">
-      <ul class="nav nav-pills card-header-pills">
-        <li class="nav-item"><a class="nav-link" href="#"><%= t(:content, scope: [:activerecord, :attributes, :product_content]) %></a></li>
-      </ul>
-      <div class="float-right buttons">
-        <i class="material-icons">keyboard_arrow_down</i>
-      </div>
+<%# 팝업과 일반 화면이 같이 쓰는 메모 폼 %>
+<% popup = params[:popup].present?; title = user_content.persisted? ? t(:edit_user_content) : t(:new_user_content) %>
+<%= form_with(model: [:admin, user_content], id: 'user_content_form') do |form| %>
+  <%= form.hidden_field :user_id if user_content.new_record? %>
+  <%= tag.div class: popup ? nil : 'card' do %>
+    <div class="<%= popup ? 'modal-header' : 'card-header' %>">
+      <h2 class="modal-title fs-4"><%= title %> <small class="text-body-secondary"><%= user_content.user.name %></small></h2>
+      <% if popup %>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+      <% end %>
     </div>
-    <div class="card-body" style="display:none">
-      <div class="card-block">
-        <div class="row">
-          <div class="col-12 form-group">
-            <%= form.label :content %>
-            <%= form.text_area :content, :class => 'form-control' %>
-          </div>
-        </div>
-      </div>
+    <div class="<%= popup ? 'modal-body' : 'card-body' %>">
+      <% user_content.errors.full_messages.each do |message| %>
+        <div class="alert alert-danger"><%= message %></div>
+      <% end %>
+      <%= form.label :content, class: 'form-label' %>
+      <%= form.text_area :content, rows: 6, required: true, placeholder: t('memos.placeholder'), class: 'form-control' %>
     </div>
-  </div>
+    <div class="<%= popup ? 'modal-footer' : 'card-footer text-end' %>">
+      <% if popup %>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t(:close) %></button>
+      <% else %>
+        <%= link_to t(:link_list), admin_home_memos_path(user_content.user_id), class: 'btn btn-secondary' %>
+      <% end %>
+      <%= form.submit t(:save), class: 'btn btn-primary' %>
+    </div>
+  <% end %>
 <% end %>

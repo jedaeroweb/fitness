@@ -1,77 +1,39 @@
-<% if params[:no_layout] %>
-<div class="modal-dialog">
-	<div class="modal-content">
-		<div class="modal-header">
-			<button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true">&times;</button>
-			<h4 class="modal-title" id="myModalLabel">KB 망하게하기 서명</h4>
-		</div>
-		<div class="modal-body">
-<% end %>
-<div class="col-12">
-<%= form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => { :method => :put,:multipart => true, :class=>'slboard_form' }) do |f| %>
-	<%= devise_error_messages! %>
-
-	<article class="card">
-		<div class="card-header">
-			<h3>필수입력 사항</h3>
-		</div>
-		<div class="card-body">
-
-	<div class="form-group">
-  	<%= f.label :email ,:class => 'form-label' %>
-  	<%= f.email_field :email, :class=>'form-control form-control-lg' %>
-	</div>
-	<div class="form-group">
-  <%= f.label :password ,:class => 'form-label' %> <i>비밀번호 변경을 원하지 않으면 공백으로 제출</i><br />
-  <%= f.password_field :password,:class=>'form-control form-control-lg' %>
-	</div>
-	<div class="form-group">
- 		<%= f.label :password_confirmation ,:class => 'form-label' %>
-  	<%= f.password_field :password_confirmation, :class=>'form-control form-control-lg' %>
-	</div>
-	<div class="form-group">
- 		<%= f.label :current_password ,:class => 'form-label' %> <i>정보변경하려면 입력하세요</i><br />
- 		<%= f.password_field :current_password, :class=>'form-control form-control-lg',:required=>'required' %>
-	</div>
- 	<div class="form-group">
-  	<%= f.label :description ,:class => 'form-label' %>
-  	<%= f.text_field :description, :class=>'form-control form-control-lg' %>
+<% content_for :title, t('front.my_info') %>
+<section id="sl_user_edit">
+  <div class="narrow">
+    <h1><%= t('front.my_info') %></h1>
+    <%= form_for @user, as: :user, url: user_registration_path, html: { method: :put } do |f| %>
+      <%= render 'users/shared/error_messages', resource: @user %>
+      <div class="panel mb-3">
+        <div>
+          <%= f.label :name, t(:user_name), class: 'form-label' %>
+          <%= f.text_field :name, class: 'form-control form-control-lg mb-3', required: true, maxlength: 60 %>
+          <%= f.label :email, t(:email), class: 'form-label' %>
+          <%= f.email_field :email, class: 'form-control form-control-lg', autocomplete: 'username' %>
+        </div>
+      </div>
+      <div class="panel mb-3">
+        <h2><%= t('auth.passwords.change') %></h2>
+        <div>
+          <%= f.label :password, t(:password), class: 'form-label' %>
+          <%= f.password_field :password, class: 'form-control form-control-lg mb-3', maxlength: 72, autocomplete: 'new-password' %>
+          <%= f.label :password_confirmation, t('auth.passwords.confirmation'), class: 'form-label' %>
+          <%= f.password_field :password_confirmation, class: 'form-control form-control-lg', maxlength: 72, autocomplete: 'new-password' %>
+          <div class="form-text"><%= t('auth.registrations.password_help') %></div>
+        </div>
+      </div>
+      <div class="panel mb-3">
+        <div>
+          <%= f.label :current_password, t('auth.registrations.current_password'), class: 'form-label' %>
+          <%= f.password_field :current_password, class: 'form-control form-control-lg', required: true, autocomplete: 'current-password' %>
+          <div class="form-text"><%= t('auth.registrations.current_password_help') %></div>
+        </div>
+      </div>
+      <div class="d-grid mb-4">
+        <%= f.submit t('auth.registrations.save'), class: 'btn btn-lg btn-primary' %>
+      </div>
+    <% end %>
+    <%= render 'users/shared/oauth_buttons', link: true,
+               exclude: @user.user_authentications.includes(:authentication_provider).map { |a| a.authentication_provider.name.to_sym } %>
   </div>
-
-</div>
-</article>
-
-	<article class="card">
-		<div class="card-header">
-			<h3>선택입력 사항</h3>
-		</div>
-		<div class="card-body">
-
-	<div class="form-group">
-		<%= f.label :photo ,:class => 'form-label' %>
-		<% if resource.photo? %>
-			<%= image_tag(resource.photo.small_thumb.url) %>
-		<% end %>
-		<br />
-		<%= f.file_field :photo %>
-		<%= f.hidden_field :photo_cache %>
-	</div>
-	<div class="form-group">
-  	<%= f.label :url ,:class => 'form-label' %>
-  	<%= f.url_field :url, :class=>'form-control form-control-lg' %>
-	</div>
-</div>
-</article>
-
-
-<div class="form-group actions">
-		<%= f.submit :class=>'btn btn-lg btn-primary btn-block' %>
-</div>
-
-<% end %>
-<article>
-	<h3>회원탈퇴</h3>
-	<p><%=t(:site_url) %>이 마음에 안드나요? <%= link_to '회원탈퇴',delete_confirm_user_path, :class=>'red' %>.</p>
-</article>
-<%= link_to t(:link_back), :back %>
-</div>
+</section>

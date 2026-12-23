@@ -1,22 +1,15 @@
-<%= f.fields_for :admin_contents do |content| %>
-<div class="card mt-3">
-  <div class="card-header" style="cursor: pointer;">
-    <ul class="nav nav-pills card-header-pills">
-      <li class="nav-item"><a class="nav-link" href="#"><%= t(:content, scope: [:activerecord, :attributes, :admin_content]) %></a></li>
-    </ul>
-    <div class="float-right buttons">
-      <i class="material-icons">keyboard_arrow_down</i>
-    </div>
-  </div>
-  <div class="card-body" style="display:none">
-    <div class="card-block">
-      <div class="row">
-          <div class="col-12 form-group">
-            <%= content.label :content %>
-            <%= content.text_area :content, :id => "sl_content", :class => 'form-control' %>
-          </div>
-      </div>
-    </div>
-  </div>
-</div>
-<% end %>
+<%# 메모는 하나만 쓴다. 적어 둔 메모가 있으면 열어 둔다. %>
+<% memo = admin.admin_contents.first || admin.admin_contents.build %>
+<% open = memo.content.present? %>
+<article class="card mt-3" id="admin_memo" data-controller="card-toggle">
+  <button type="button" class="card-header d-flex align-items-center justify-content-between w-100 border-0 text-start text-body" aria-expanded="<%= open %>" aria-controls="admin_memo_body"
+          data-card-toggle-target="header" data-action="card-toggle#toggle">
+    <%= AdminContent.human_attribute_name(:content) %>
+    <i class="material-icons" aria-hidden="true" data-card-toggle-target="icon"><%= open ? 'keyboard_arrow_up' : 'keyboard_arrow_down' %></i>
+  </button>
+  <%= tag.div id: 'admin_memo_body', class: 'card-body', hidden: !open, data: { card_toggle_target: 'body' } do %>
+    <%= form.fields_for :admin_contents, memo do |content| %>
+      <%= content.text_area :content, rows: 3, class: 'form-control', 'aria-label': AdminContent.human_attribute_name(:content) %>
+    <% end %>
+  <% end %>
+</article>

@@ -119,7 +119,7 @@ class OrdersController < ApplicationController
 
     respond_to do |format|
       if result
-        format.html { redirect_to new_order_path, notice: 'Order was successfully created.' }
+        format.html { redirect_to new_order_path, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @order }
       else
         format.html { render :new }
@@ -133,7 +133,7 @@ class OrdersController < ApplicationController
   def update
     respond_to do |format|
       if @order.update(order_params)
-        format.html { redirect_to @order, notice: 'Order was successfully updated.' }
+        format.html { redirect_to @order, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @order }
       else
         format.html { render :edit }
@@ -147,7 +147,7 @@ class OrdersController < ApplicationController
   def destroy
     @order.destroy
     respond_to do |format|
-      format.html { redirect_to orders_url, notice: 'Order was successfully destroyed.' }
+      format.html { redirect_to orders_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

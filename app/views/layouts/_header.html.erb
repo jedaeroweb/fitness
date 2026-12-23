@@ -1,48 +1,17 @@
-<header>
-  <div class="container-fluid">
-  <h1><%=link_to @title,'/' %></h1>
-    <div id="top-menu">
-      <% unless current_page?(root_path) %>
-        <div id="mobile-back">
-          <%=link_to 'javascript:history.go(-1);' do %>
-            <span class="material-icons" class="d-block d-lg-none">keyboard_arrow_left</span>
-          <% end %>
-        </div>
+<header class="site-header">
+  <div class="container">
+    <%= link_to @title, root_path, class: 'logo' %>
+    <nav aria-label="<%= t('admin_menu.main') %>">
+      <% if user_signed_in? %>
+        <%= link_to t('front.header.admin'), admin_root_path if current_user.admin %>
+        <%= link_to t('front.header.enrolls'), pts_path %>
+        <%= link_to Message.model_name.human, messages_path %>
+        <%= link_to t('front.header.account', name: current_user.name_was), edit_user_registration_path %>
+        <%= button_to t(:logout), destroy_user_session_path, method: :delete, data: { turbo: false } %>
+      <% else %>
+        <%= link_to t(:login), new_user_session_path %>
+        <%= link_to t(:sign), new_user_registration_path %>
       <% end %>
-      <div id="mobile-menu-back">&nbsp;</div>
-      <div id="mobile-menu" class="d-block d-lg-none">
-        <%=link_to '' do %>
-          <span class="material-icons">menu</span>
-        <% end %>
-      </div>
-
-      <div id="top-user-menu">
-        <%=link_to '',id: 'mobile-menu-close',class: 'd-block d-lg-none' do %>
-          <span class="material-icons">cancel</span>
-        <% end %>
-        <ul>
-          <% if user_signed_in? %>
-            <li id="user-info">
-            </li>
-            <li>
-              <%= link_to destroy_user_session_path, {id:"p_logout",method: :delete} do %>
-                <i class="material-icons">highlight_off</i><span><%= t(:logout) %></span>
-              <% end %>
-            </li>
-          <% else %>
-            <li>
-              <%= link_to new_user_session_path do %>
-                <i class="material-icons">login</i><span><%= t(:login) %></span>
-              <% end %>
-            </li>
-            <li>
-              <%= link_to new_user_registration_path do %>
-                <i class="material-icons">person_add</i><span><%= t(:new_user)%></span>
-              <% end %>
-            </li>
-          <% end %>
-        </ul>
-      </div>
-    </div>
+    </nav>
   </div>
 </header>

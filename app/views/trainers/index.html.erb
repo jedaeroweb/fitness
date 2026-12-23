@@ -1,5 +1,14 @@
-<main id="trainers">
-  <ul class="row">
-      <li class="col-12 col-md-6 col-lg-4 col-xxl-3"></li>
-  </ul>
-</main>
+<% content_for :title, t(:trainer) %>
+<h1><%= t(:trainer) %></h1>
+<% if @trainers.empty? %>
+  <div class="panel"><p class="muted mb-0"><%= t(user_signed_in? ? 'front.no_trainers' : 'front.login_for_trainers') %></p></div>
+<% else %>
+  <div class="tiles">
+    <% @trainers.each do |trainer| %>
+      <article class="panel trainer">
+        <%= image_tag trainer.admin_picture ? trainer.admin_picture.picture.url : '/images/no_photo.webp', alt: '', loading: 'lazy' %>
+        <strong><%= trainer.name %></strong>
+      </article>
+    <% end %>
+  </div>
+<% end %>

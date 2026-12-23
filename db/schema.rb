@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
   create_table "account_categories", force: :cascade do |t|
     t.string "title", null: false
     t.integer "accounts_count", default: 0, null: false
@@ -97,10 +97,12 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.boolean "is_trainer", default: false, null: false
     t.float "commission_rate", default: 0.0, null: false
     t.date "registration_date", null: false
+    t.string "status", limit: 1, default: "H", null: false
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["branch_id"], name: "index_admins_on_branch_id"
+    t.check_constraint "status IN ('H', 'R', 'L')", name: "admins_status_check"
   end
 
   create_table "authentication_providers", force: :cascade do |t|
@@ -144,7 +146,7 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.integer "company_id", null: false
     t.string "title", limit: 60, null: false
     t.integer "sample", default: 0, null: false
-    t.integer "point", default: 0, null: false
+    t.decimal "point", precision: 12, scale: 1, default: "0.0", null: false
     t.integer "admins_count", default: 0, null: false
     t.integer "users_count", default: 0, null: false
     t.integer "product_categories_count", default: 0, null: false
@@ -152,9 +154,11 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.integer "orders_count", default: 0, null: false
     t.integer "accounts_count", default: 0, null: false
     t.string "locale", limit: 10, default: "ko", null: false
+    t.boolean "use_group", default: true, null: false
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "phone", limit: 20
     t.index ["company_id"], name: "index_branches_on_company_id"
   end
 
@@ -170,16 +174,44 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
   end
 
   create_table "companies", force: :cascade do |t|
+    t.integer "service_level_id"
     t.string "title", limit: 60, null: false
     t.integer "branches_count", default: 0, null: false
-    t.boolean "premium", default: false, null: false
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["service_level_id"], name: "index_companies_on_service_level_id"
+  end
+
+  create_table "company_pictures", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "picture", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_company_pictures_on_company_id"
   end
 
   create_table "counsel_contents", force: :cascade do |t|
     t.text "content", null: false
+  end
+
+  create_table "counsel_edit_log_fields", force: :cascade do |t|
+    t.integer "counsel_edit_log_id", null: false
+    t.string "field", limit: 60, null: false
+    t.text "origin"
+    t.text "changed_value"
+    t.index ["counsel_edit_log_id"], name: "index_counsel_edit_log_fields_on_counsel_edit_log_id"
+  end
+
+  create_table "counsel_edit_logs", force: :cascade do |t|
+    t.integer "counsel_id", null: false
+    t.integer "admin_id"
+    t.integer "revision", null: false
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.index ["admin_id"], name: "index_counsel_edit_logs_on_admin_id"
+    t.index ["counsel_id"], name: "index_counsel_edit_logs_on_counsel_id"
   end
 
   create_table "counsels", force: :cascade do |t|
@@ -191,8 +223,14 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "counsel_type", limit: 1, default: "A", null: false
+    t.string "question_course", limit: 20, default: "default", null: false
+    t.integer "user_id"
+    t.integer "manager_id"
     t.index ["admin_id"], name: "index_counsels_on_admin_id"
     t.index ["branch_id"], name: "index_counsels_on_branch_id"
+    t.index ["manager_id"], name: "index_counsels_on_manager_id"
+    t.index ["user_id"], name: "index_counsels_on_user_id"
   end
 
   create_table "course_period_types", force: :cascade do |t|
@@ -212,6 +250,8 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "lesson_period", default: 1, null: false
+    t.integer "period_type_id", default: 1, null: false
     t.index ["product_id"], name: "index_courses_on_product_id"
   end
 
@@ -319,6 +359,15 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "locker_breakdowns", force: :cascade do |t|
+    t.integer "locker_id", null: false
+    t.integer "no", null: false
+    t.string "description", limit: 200
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["locker_id", "no"], name: "index_locker_breakdowns_on_locker_id_and_no", unique: true
+  end
+
   create_table "locker_period_types", force: :cascade do |t|
     t.integer "locker_id", null: false
     t.integer "period_type_id", null: false
@@ -339,6 +388,10 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "locker_id"
+    t.datetime "ended_at"
+    t.date "origin_end_date"
+    t.index ["locker_id", "no"], name: "index_locker_rentals_on_locker_id_and_no"
     t.index ["order_id"], name: "index_locker_rentals_on_order_id"
     t.index ["period_type_id"], name: "index_locker_rentals_on_period_type_id"
   end
@@ -360,6 +413,15 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.text "content", null: false
   end
 
+  create_table "message_pictures", force: :cascade do |t|
+    t.integer "message_id", null: false
+    t.string "picture", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["message_id"], name: "index_message_pictures_on_message_id"
+  end
+
   create_table "message_receivers", force: :cascade do |t|
     t.integer "message_id", null: false
     t.integer "user_id", null: false
@@ -372,11 +434,12 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.integer "message_id", null: false
     t.integer "result_code", null: false
     t.string "result_message", null: false
-    t.integer "msg_id", null: false
-    t.string "msg_type", null: false
+    t.string "msg_id"
+    t.string "msg_type"
     t.integer "success_cnt", default: 0, null: false
     t.integer "error_cnt", default: 0, null: false
     t.boolean "enable", default: true, null: false
+    t.boolean "test_mode", default: false, null: false
     t.index ["message_id"], name: "index_message_results_on_message_id"
   end
 
@@ -393,6 +456,13 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.boolean "enable", default: true, null: false
     t.index ["admin_id"], name: "index_message_senders_on_admin_id"
     t.index ["message_id"], name: "index_message_senders_on_message_id"
+  end
+
+  create_table "message_temp_receivers", force: :cascade do |t|
+    t.integer "message_id", null: false
+    t.integer "temp_user_id", null: false
+    t.index ["message_id"], name: "index_message_temp_receivers_on_message_id"
+    t.index ["temp_user_id"], name: "index_message_temp_receivers_on_temp_user_id"
   end
 
   create_table "messages", force: :cascade do |t|
@@ -546,6 +616,29 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.index ["product_category_id"], name: "index_products_on_product_category_id"
   end
 
+  create_table "reservations", force: :cascade do |t|
+    t.integer "branch_id", null: false
+    t.integer "user_id", null: false
+    t.integer "manager_id"
+    t.integer "enroll_id"
+    t.string "reservation_type", limit: 10, default: "PT", null: false
+    t.datetime "start_time", null: false
+    t.datetime "end_time", null: false
+    t.integer "progress_time", default: 50, null: false
+    t.string "status", limit: 10, default: "waiting", null: false
+    t.datetime "completed_at"
+    t.integer "commission"
+    t.text "content"
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["branch_id", "start_time"], name: "index_reservations_on_branch_id_and_start_time"
+    t.index ["branch_id"], name: "index_reservations_on_branch_id"
+    t.index ["enroll_id"], name: "index_reservations_on_enroll_id"
+    t.index ["manager_id"], name: "index_reservations_on_manager_id"
+    t.index ["user_id"], name: "index_reservations_on_user_id"
+  end
+
   create_table "role_admins", force: :cascade do |t|
     t.integer "role_id", null: false
     t.integer "admin_id", null: false
@@ -559,6 +652,23 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "service_levels", force: :cascade do |t|
+    t.string "title", limit: 60, null: false
+    t.integer "price", default: 0, null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
   create_table "sports_wear_rentals", force: :cascade do |t|
@@ -581,6 +691,22 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["product_id"], name: "index_sports_wears_on_product_id"
+  end
+
+  create_table "temp_users", force: :cascade do |t|
+    t.integer "branch_id", null: false
+    t.integer "counsel_id"
+    t.string "name", limit: 60, null: false
+    t.string "phone", limit: 20
+    t.string "email", limit: 60
+    t.boolean "gender"
+    t.date "birthday"
+    t.date "registration_date", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["branch_id"], name: "index_temp_users_on_branch_id"
+    t.index ["counsel_id"], name: "index_temp_users_on_counsel_id"
   end
 
   create_table "user_additionals", force: :cascade do |t|
@@ -674,7 +800,7 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
   create_table "users", force: :cascade do |t|
     t.integer "branch_id", null: false
     t.string "name", limit: 60, null: false
-    t.string "encrypted_password", limit: 60
+    t.string "password_digest", limit: 60
     t.string "email", limit: 60
     t.string "phone", limit: 20
     t.date "birthday"
@@ -694,7 +820,7 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.datetime "updated_at", null: false
     t.index ["branch_id"], name: "index_users_on_branch_id"
     t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["phone"], name: "index_users_on_phone", unique: true
+    t.index ["phone"], name: "index_users_on_phone", unique: true, where: "enable = 1"
   end
 
   create_table "visit_routes", force: :cascade do |t|
@@ -706,4 +832,5 @@ ActiveRecord::Schema[7.1].define(version: 2023_12_30_084307) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "sessions", "users"
 end

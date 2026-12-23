@@ -1,9 +1,6 @@
-<div class="row">
-  <nav class="col-12 sub-nav">
-    <ul class="nav nav-pills">
-      <li class="nav-item"><%= link_to t(:course, scope: [:activerecord, :models]), admin_courses_path, class: get_nav_active_class('enrolls') %></li>
-      <li class="nav-item"><%= link_to t(:locker, scope: [:activerecord, :models]), admin_lockers_path, class: get_nav_active_class('rents') %></li>
-      <li class="nav-item"><%= link_to t(:sports_wear, scope: [:activerecord, :models]), admin_sports_wears_path, class: get_nav_active_class('rent_sws') %></li>
-    </ul>
-  </nav>
-</div>
+<%= section_tab t(:course, scope: [:activerecord, :models]), admin_courses_path, 'courses' %>
+<%= section_tab t(:locker, scope: [:activerecord, :models]), admin_lockers_path, 'lockers' %>
+<%= section_tab t(:sports_wear, scope: [:activerecord, :models]), admin_sports_wears_path, 'sports_wears' %>
+<% if can?(:read, Product) %>
+  <%= section_tab t(:product, scope: [:activerecord, :models]), admin_products_path, 'products' %>
+<% end %>

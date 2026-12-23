@@ -1,24 +1,24 @@
-<section id="show-counsel">
-  <div class="row">
-    <h2 class="col-12"><%= t(:show_counsel) %></h2>
+<% if params[:popup].present? %>
+  <div class="modal-header">
+    <h5 class="modal-title"><%= t(:counsel, scope: [:activerecord, :models]) %></h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
   </div>
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @counsel.errors, :notice => notice, :alert => alert } %>
+  <div class="modal-body"><%= simple_format(h(@counsel.counsel_content.content)) %></div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t(:close) %></button>
   </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <h3 class="card-header"><%=@counsel.title %></h3>
-      </div>
+<% else %>
+  <section id="view-counsel">
+    <div class="card">
+      <h3 class="card-header"><%= @counsel.title %></h3>
+      <div class="card-body"><%= simple_format(h(@counsel.counsel_content.content)) %></div>
     </div>
-  </div>
-  <div class="row mt-3">
-    <div class="col-12 col-xl-6">
+    <div class="mt-3">
       <%= link_to t(:link_list), admin_counsels_path, class: 'btn btn-secondary' %>
+      <% if can?(:update, @counsel) %>
+        <%= link_to t(:edit), edit_admin_counsel_path(@counsel), class: 'btn btn-secondary' %>
+        <%= link_to t(:delete), admin_counsel_path(@counsel), data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) }, class: 'btn btn-danger float-end' %>
+      <% end %>
     </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%= link_to t(:edit), edit_admin_counsel_path(@counsel), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_counsel_path(@counsel),  data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) }, class: 'btn btn-danger' %>
-    </div>
-  </div>
-</section>
+  </section>
+<% end %>

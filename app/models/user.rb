@@ -1,12 +1,22 @@
 class User < ApplicationRecord
+  include PersonSearch
+
   after_initialize :default_values
 
-  include OmniauthAttributesConcern
+  # 담당 직원의 종류와 그 관계
+  CHARGES = { 'fc' => :user_fc, 'trainer' => :user_trainer }.freeze
 
-  # Devise에서 validatable 제거
-  devise :database_authenticatable, :registerable, :recoverable,
-         :rememberable, :omniauthable,
-         omniauth_providers: [:kakao, :naver, :twitter, :facebook, :apple, :google_oauth2, :github]
+  # 관리자가 비밀번호 없이 회원을 등록하므로 has_secure_password의 기본 검증은 쓰지 않는다.
+  has_secure_password validations: false
+  include LegacyPepperPassword
+
+  # JSON으로 내보내면 안 되는 컬럼
+  PRIVATE_ATTRIBUTES = %w[password_digest remember_created_at sign_in_count current_sign_in_at last_sign_in_at current_sign_in_ip last_sign_in_ip].freeze
+
+  attr_accessor :current_password
+  normalizes :email, with: ->(email) { email.strip.downcase }
+  # 빈 번호를 ''로 저장하면 번호가 없는 회원끼리 겹친 것으로 본다.
+  normalizes :phone, with: ->(phone) { phone.strip.presence }
 
   # 이름 길이
   validates_length_of :name, within: 1..60
@@ -15,11 +25,13 @@ class User < ApplicationRecord
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validates_uniqueness_of :email, allow_nil: true
 
-  # 전화번호: 값이 있으면만 유니크
-  validates_uniqueness_of :phone, allow_blank: true
+  # 전화번호: 값이 있으면만 유니크. 삭제한 회원의 번호는 다시 쓸 수 있다.
+  validates_uniqueness_of :phone, allow_blank: true, conditions: -> { where(enable: true) }, if: :enable?
+
+  validates_length_of :phone, maximum: 20
 
   # 비밀번호: 값이 있으면만 길이/confirmation 검사
-  validates_length_of :password, within: 5..255, allow_blank: true
+  validates_length_of :password, within: 5..72, allow_blank: true
   validates_confirmation_of :password, allow_blank: true
 
   belongs_to :branch, counter_cache: true
@@ -32,26 +44,67 @@ class User < ApplicationRecord
   has_one :user_group, dependent: :destroy
   has_one :user_unique_number, dependent: :destroy
   has_one :group, through: :user_group
+  has_many :sessions, dependent: :destroy
   has_many :orders, dependent: :nullify
   has_many :accounts, dependent: :nullify
   has_many :user_contents, dependent: :destroy
+  has_many :reservations, dependent: :destroy
   has_many :user_authentications, dependent: :destroy
 
-  accepts_nested_attributes_for :user_fc, allow_destroy: true, :reject_if => lambda { |c| c[:picture].blank? }
-  accepts_nested_attributes_for :user_trainer, allow_destroy: true, :reject_if => lambda { |c| c[:picture].blank? }
-  accepts_nested_attributes_for :user_additional, allow_destroy: true, :reject_if => lambda { |c| c[:picture].blank? }
+  accepts_nested_attributes_for :user_fc, allow_destroy: true, update_only: true
+  accepts_nested_attributes_for :user_trainer, allow_destroy: true, update_only: true
+  accepts_nested_attributes_for :user_additional, allow_destroy: true, update_only: true
   accepts_nested_attributes_for :user_picture, allow_destroy: true, :reject_if => lambda { |c| c[:picture].blank? }
-  accepts_nested_attributes_for :user_group, allow_destroy: true, :reject_if => lambda { |c| c[:group_id].blank? }
+  accepts_nested_attributes_for :user_group, allow_destroy: true, update_only: true
   accepts_nested_attributes_for :user_contents, allow_destroy: true, :reject_if => lambda { |c| c[:content].blank? }
   accepts_nested_attributes_for :user_unique_number, allow_destroy: true, :reject_if => lambda { |c| c[:unique_number].blank? }
   accepts_nested_attributes_for :user_authentications, allow_destroy: true
 
-  def self.create_from_omniauth(params)
-    self.__send__(params.provider, params)
+  # 목록에서만 숨기고 결제, 수강, 메모 같은 기록은 남긴다.
+  # 직원의 로그인 계정으로 쓰는 회원은 삭제하지 않는다. 직원이 먼저 삭제됐으면 삭제할 수 있다.
+  def soft_delete
+    return false if user_admin&.admin&.enable?
+
+    update_attribute(:enable, false)
   end
 
-  def remember_me
-    true
+  # 담당FC 나 담당강사 하나만 바꾼다. admin 이 nil 이면 담당을 없앤다.
+  def change_charge(kind, admin)
+    name = CHARGES.fetch(kind)
+    if admin
+      (public_send(name) || public_send("build_#{name}")).update!(admin: admin)
+    else
+      public_send(name)&.destroy!
+    end
+    association(name).reset
+  end
+
+  # 담당FC를 비워서 저장하면 담당을 없앤다.
+  def user_fc_attributes=(attributes)
+    super(attributes.merge(_destroy: attributes[:admin_id].blank?))
+  end
+
+  # 담당강사도 마찬가지
+  def user_trainer_attributes=(attributes)
+    super(attributes.merge(_destroy: attributes[:admin_id].blank?))
+  end
+
+  # 그룹을 비워서 저장하면 그룹에서 뺀다.
+  def user_group_attributes=(attributes)
+    super(attributes.merge(_destroy: attributes[:group_id].blank?))
+  end
+
+  # 추가정보(방문경로, 직업, 회사)는 모두 비워서 저장하면 없앤다.
+  def user_additional_attributes=(attributes)
+    # 빈 값을 먼저 넣고 지우면 방문경로, 직업의 사용수가 줄지 않으므로 지울 때는 값을 넣지 않는다.
+    empty = attributes.values_at(:visit_route_id, :job_id, :company).all?(&:blank?)
+    super(empty ? { _destroy: true } : attributes)
+  end
+
+  def serializable_hash(options = nil)
+    options = options.to_h.symbolize_keys
+    options[:except] = Array(options[:except]).map(&:to_s) | PRIVATE_ATTRIBUTES
+    super(options)
   end
 
   private

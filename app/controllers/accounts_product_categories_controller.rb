@@ -42,7 +42,7 @@ class AccountsProductCategoriesController < ApplicationController
 
     respond_to do |format|
       if @accounts_product.save
-        format.html { redirect_to @accounts_product, notice: 'Gg was successfully created.' }
+        format.html { redirect_to @accounts_product, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @accounts_product }
       else
         format.html { render :new }
@@ -56,7 +56,7 @@ class AccountsProductCategoriesController < ApplicationController
   def update
     respond_to do |format|
       if @account_product.update(accounts_product_params)
-        format.html { redirect_to @account_product, notice: 'AccountProduct was successfully updated.' }
+        format.html { redirect_to @account_product, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @account_product }
       else
         format.html { render :edit }
@@ -70,7 +70,7 @@ class AccountsProductCategoriesController < ApplicationController
   def destroy
     @accounts_product.destroy
     respond_to do |format|
-      format.html { redirect_to account_products_url, notice: 'AccountProduct was successfully destroyed.' }
+      format.html { redirect_to account_products_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

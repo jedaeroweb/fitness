@@ -9,7 +9,7 @@ class Admin::PreparedMessagesController < Admin::AdminController
     condition = { branch_id: session[:branch_id], enable: true }
 
     @prepared_message_count = PreparedMessage.where(condition).count
-    @prepared_messages = PreparedMessage.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @prepared_messages = PreparedMessage.where(condition).preload(:prepared_message_content).page(params[:page]).per(params[:per_page]).order('id desc')
   end
 
   # GET /facilities/1
@@ -37,7 +37,7 @@ class Admin::PreparedMessagesController < Admin::AdminController
         format.html { redirect_to [:admin, @prepared_message], notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @prepared_message }
       else
-        format.html { render action: 'new' }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @prepared_message.errors, status: :unprocessable_entity }
       end
     end
@@ -48,10 +48,10 @@ class Admin::PreparedMessagesController < Admin::AdminController
   def update
     respond_to do |format|
       if @prepared_message.update(prepared_message_params)
-        format.html { redirect_to [:admin, @prepared_message], notice: 'User was successfully updated.' }
+        format.html { redirect_to [:admin, @prepared_message], notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @prepared_message }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @prepared_message.errors, status: :unprocessable_entity }
       end
     end
@@ -63,7 +63,7 @@ class Admin::PreparedMessagesController < Admin::AdminController
     condition = { branch_id: session[:branch_id], enable: true }
 
     @prepared_message_count = PreparedMessage.where(condition).count
-    @prepared_messages = PreparedMessage.where(condition).page(params[:page]).per(params[:per_page])
+    @prepared_messages = PreparedMessage.where(condition).preload(:prepared_message_content).page(params[:page]).per(params[:per_page])
   end
 
   # DELETE /facilities/1
@@ -71,7 +71,7 @@ class Admin::PreparedMessagesController < Admin::AdminController
   def destroy
     @prepared_message.destroy
     respond_to do |format|
-      format.html { redirect_to admin_prepared_messages_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_prepared_messages_url, status: :see_other, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end
@@ -80,7 +80,7 @@ class Admin::PreparedMessagesController < Admin::AdminController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_prepared_message
-    @prepared_message = PreparedMessage.find(params[:id])
+    @prepared_message = PreparedMessage.where(branch_id: session[:branch_id], enable: true).find(params[:id])
   end
 
   # Only allow a list of trusted parameters through.

@@ -47,7 +47,7 @@ class Admin::SportsWearRentalsController < Admin::OrdersController
 
     respond_to do |format|
       if @sports_wear_rental.save
-        format.html { redirect_to @sports_wear_rental, notice: 'Gg was successfully created.' }
+        format.html { redirect_to @sports_wear_rental, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @sports_wear_rental }
       else
         if params[:rent][:order_attributes][:user_id].present?
@@ -71,7 +71,7 @@ class Admin::SportsWearRentalsController < Admin::OrdersController
   def update
     respond_to do |format|
       if @sports_wear_rental.update(sports_wear_rental_params)
-        format.html { redirect_to @sports_wear_rental, notice: 'User was successfully updated.' }
+        format.html { redirect_to @sports_wear_rental, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @sports_wear_rental }
       else
         format.html { render :edit }
@@ -85,7 +85,7 @@ class Admin::SportsWearRentalsController < Admin::OrdersController
   def destroy
     @sports_wear_rental.destroy
     respond_to do |format|
-      format.html { redirect_to admin_sports_wear_rentals_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_sports_wear_rentals_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

@@ -1,8 +1,5 @@
 <section id="users">
   <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => {  :notice => notice, :alert => alert } %>
-  </div>
-  <div class="row">
     <h2 class="col-12 di-title"><%= t(:show_user) %></h2>
   </div>
   <div class="row">
@@ -19,7 +16,7 @@
           <% end %>
         </div>
       </section>
-      <%= render :partial => 'admin/home/summary' %>
+      <%= render :partial => 'admin/home/summary' if @user %>
     </div>
   </div>
 </section>

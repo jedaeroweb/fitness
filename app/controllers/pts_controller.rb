@@ -5,10 +5,9 @@ class PtsController < ApplicationController
   # GET /Products
   # GET /Products.json
   def index
-    condition = { enable: true }
-
-    @pt_count = Enroll.where(condition).count
-    @pts = Enroll.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    scope = my_enrolls
+    @pt_count = scope.count
+    @pts = scope.preload(:enroll_trainer, order: { order_products: :product }).page(params[:page]).per(params[:per_page]).order(id: :desc)
   end
 
   # GET /Products/1
@@ -42,6 +41,11 @@ class PtsController < ApplicationController
   private
   # Use callbacks to share common setup or constraints between actions.
   def set_pt
-    @pt = Enroll.find(params[:id])
+    @pt = my_enrolls.find(params[:id])
+  end
+
+  # 내 수강만 볼 수 있다.
+  def my_enrolls
+    Enroll.joins(:order).where(enable: true, orders: { enable: true, user_id: current_user.id })
   end
 end

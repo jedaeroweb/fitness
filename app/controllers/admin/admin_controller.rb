@@ -2,19 +2,16 @@ class Admin::AdminController < ApplicationController
   #load_and_authorize_resource except: [:create]
   load_and_authorize_resource
   before_action :set_branch_setting
-  helper_method :current_admin
+  helper_method :current_admin, :admin_signed_in?
 
   def current_admin
     current_user&.admin
   end
 
   def set_branch_setting
-    if session[:branch_id]
-      @current_branch = Branch.where(id: session[:branch_id], enable: true).first
-    else
-      @current_branch = Branch.where(id: current_user.branch_id, enable: true).first
-      session[:branch_id]=@current_branch.id
-    end
+    raise CanCan::AccessDenied unless current_admin
+
+    session[:branch_id] = current_branch.id
     @current_branch_setting = BranchSetting.where(branch_id: @current_branch, enable: true).first
 
     @use_point = false
@@ -25,20 +22,21 @@ class Admin::AdminController < ApplicationController
     end
   end
 
+  # 옮겨 간 지점은 요청마다 다시 확인한다. 권한이나 서비스 등급이 바뀌었거나 지점이 삭제됐으면 자기 지점으로 돌아온다.
+  def current_branch
+    return unless current_admin
+
+    moved = session[:branch_id].present? && session[:branch_id] != current_user.branch_id
+    @current_branch ||= current_admin.switchable_branches.find_by(id: session[:branch_id]) if moved
+    @current_branch ||= Branch.where(id: current_user.branch_id, enable: true).first
+  end
+
   def current_ability
-    @current_ability ||= AdminAbility.new(current_admin)
+    @current_ability ||= AdminAbility.new(current_admin, current_branch)
   end
 
-  def resource_name
-    :admin
-  end
-
-  def resource
-    @resource ||= Admin.new
-  end
-
-  def devise_mapping
-    @devise_mapping ||= Devise.mappings[:user]
+  def admin_signed_in?
+    current_admin.present?
   end
 
   rescue_from CanCan::AccessDenied do |_exception|

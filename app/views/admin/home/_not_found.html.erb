@@ -1,20 +1,9 @@
-<article class="card border-warning">
-  <div class="card-header bg-warning">
-    <h3 class="text-light"><?php if (!empty($search_data['search_type'])): ?><?php endif; ?><?php echo _('No such member'); ?>.</h3>
-  </div>
-  <div class="card-body">
-    <?php if (empty($search_data['search_type'])): ?>
-    <p>
-      <?php echo _('Register first'); ?>.
-      <?php if ($this->Acl->has_permission('users', 'write')): ?>
-      <?php echo anchor('users/add', _('Add User'), array('class' => 'btn btn-primary')); ?>
-      <?php endif; ?>
-    </p>
-    <?php if ($this->session->userdata('show_omu')): ?>
-    <p class="text-danger">내 회원만 보기 상태입니다. 이것으로 인해 회원이 표시되지 않을 수 있습니다.</p>
-    <?php endif; ?>
-    <?php else: ?>
-    <p><?php echo _('Try again by varying the search criteria'); ?></p>
-    <?php endif; ?>
-  </div>
-</article>
+<% if list_ungrouped? %>
+  <%= render 'admin/people/not_found', url: admin_root_path, title: t(list_search? || my_users_only? ? 'groups.not_found_none' : 'groups.empty_none'), hint: t('groups.not_found_hint') %>
+<% elsif list_group %>
+  <%= render 'admin/people/not_found', url: admin_root_path, title: t(list_search? || my_users_only? ? 'groups.not_found' : 'groups.empty_list'), hint: t('groups.not_found_hint') %>
+<% elsif my_users_only? %>
+  <%= render 'admin/people/not_found', url: admin_root_path, title: t(list_search? ? 'people.not_found_in_mine' : 'people.no_my_users'), hint: t('people.no_my_users_hint') %>
+<% else %>
+  <%= render 'admin/people/not_found', url: admin_root_path %>
+<% end %>

@@ -1,9 +1,3 @@
-<div class="row">
-  <nav class="col-12 sub-nav">
-    <ul class="nav nav-pills">
-      <li class="nav-item"><%= link_to t(:enroll, scope: [:activerecord, :models]), admin_enrolls_path %></li>
-      <li class="nav-item"><%= link_to t(:locker_rental, scope: [:activerecord, :models]), admin_locker_rentals_path  %></li>
-      <li class="nav-item"><%= link_to t(:sports_wear_rental, scope: [:activerecord, :models]), admin_sports_wear_rentals_path %></li>
-    </ul>
-  </nav>
-</div>
+<%= section_tab t(:enroll, scope: [:activerecord, :models]), admin_enrolls_path, 'enrolls', 'orders' %>
+<%= section_tab t(:locker_rental, scope: [:activerecord, :models]), admin_locker_rentals_path, 'locker_rentals' %>
+<%= section_tab t(:sports_wear_rental, scope: [:activerecord, :models]), admin_sports_wear_rentals_path, 'sports_wear_rentals' %>

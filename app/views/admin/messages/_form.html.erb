@@ -1,121 +1,117 @@
-<%= form_with(model: [:admin, message]) do |form| %>
-  <div class="card">
-    <div class="card-body">
-      <div class="row">
-        <div class="col-12 col-lg-6 form-group">
-          <label><%= t(:send_type, scope: [:activerecord, :attributes, :message]) %></label>
-          <div class="">
-            <% MessageSendType.where(:enable => true).all.each do |select_message_send_type| %>
-              <br><%= radio_button_tag 'select_message_send_type', select_message_send_type, @theme == select_message_send_type %>
-              <%= label_tag "select_message_send_type_#{select_message_send_type}", select_message_send_type.title %>
-            <% end %>
-          </div>
-        </div>
-        <div class="col-12 col-lg-6 form-group">
-          <%= label_tag :sms_point %>
-          <p><%=current_admin.branch.point %></p>
-        </div>
-      </div>
+<%= form_with(model: [:admin, message], url: admin_messages_path(@counsel_search || {}), data: { controller: 'message-form', message_form_sms_max_value: AligoClient::SMS_MAX_BYTES }) do |form| %>
+  <% if message.errors.any? %>
+    <div class="alert alert-danger" role="alert">
+      <% message.errors.full_messages.each do |error| %>
+        <div><%= error %></div>
+      <% end %>
     </div>
-  </div>
-  <div class="card mt-3">
-    <div class="card-body">
-      <div class="row">
-        <div class="col-12 form-group">
-          <label for="m_users"><%= t(:user_id, scope: [:activerecord, :attributes, :message_receiver]) %>
-            <%= link_to admin_user_select_path, t(:select_user), style: 'display:none' %>
-          </label>
-          <div class="row">
-            <div class="col-12">
-              <div class="form-check form-check-inline">
-                <label class="form-check-label">
-                  <%= radio_button_tag 'reciever_all', true, true %>
-                  <%= t(:select_user) %>
-                </label>
+  <% end %>
+  <% if MessageApi.test_mode? %>
+    <div class="alert alert-warning d-flex align-items-center gap-2"><i class="material-icons" aria-hidden="true">science</i><%= t(:message_test_mode_notice) %></div>
+  <% end %>
+  <div class="row g-3">
+    <div class="col-12 col-lg-7 col-xxl-8">
+      <article class="card info-card">
+        <div class="card-header"><h2><i class="material-icons" aria-hidden="true">group</i><%= t(:user_id, scope: [:activerecord, :attributes, :message_receiver]) %></h2></div>
+        <div class="card-body">
+          <% if @counsel_search %>
+            <p class="mb-0"><%= t('counsels.searched_people', count: @counsel_people.size) %></p>
+          <% else %>
+            <div class="message-choices">
+              <% [[0, 'person_search', t(:message_receiver_select)], [1, 'groups', t(:message_send_all)]].each do |value, icon, label| %>
+                <%= form.radio_button :send_all, value, class: 'btn-check', data: { message_form_target: 'sendAll', action: 'message-form#update' } %>
+                <%= form.label :send_all, value: value, class: 'message-choice' do %><i class="material-icons" aria-hidden="true"><%= icon %></i><%= label %><% end %>
+              <% end %>
+            </div>
+            <div id="select_user_layer" class="mt-3" data-message-form-target="users">
+              <div class="users_input" data-controller="selected-users" data-empty="<%= t('admin_messages.no_receiver') %>">
+                <% token_user_ids = UserDevice.where(user_id: @users.map(&:id), enable: true).distinct.pluck(:user_id) %>
+                <% @users.each do |user| %>
+                  <% has_token = token_user_ids.include?(user.id) %>
+                  <%= tag.span class: ['select_user', user.phone.present? || has_token ? 'text-success' : 'text-danger'],
+                               data: { user_id: user.id, name: user.name, phone: user.phone.to_s, has_token: has_token } do %>
+                    <%= user.name %>
+                    <%= hidden_field_tag 'user[]', user.id, id: nil %>
+                    <button type="button" class="material-icons" aria-label="<%= user.name %> <%= t(:delete) %>" data-action="selected-users#remove">close</button>
+                  <% end %>
+                <% end %>
               </div>
-              <div class="form-check form-check-inline">
-                <label class="form-check-label">
-                  <%= radio_button_tag 'reciever_all', false %>
-                  <%= t(:all) %>
-                </label>
+              <div class="mt-3" data-controller="modal">
+                <%= link_to admin_user_select_path(type: 'sms', multiple: true), id: 'user_select', class: 'btn btn-outline-primary catalog-add', data: { action: 'click->modal#open', message_form_target: 'userLink' } do %><i class="material-icons" aria-hidden="true">person_add</i><%= t(:select_user) %><% end %>
               </div>
             </div>
+          <% end %>
+        </div>
+      </article>
+
+      <article class="card info-card">
+        <div class="card-header"><h2><i class="material-icons" aria-hidden="true">send</i><%= t(:send_type, scope: [:activerecord, :attributes, :message]) %></h2></div>
+        <div class="card-body">
+          <% if @counsel_search %>
+            <%= message_type_name(Message::SMS) %>
+          <% else %>
+            <div class="message-choices">
+              <% MessageSendType.where(enable: true, id: Admin::MessagesHelper::MESSAGE_TYPES.keys).order(:id).each do |send_type| %>
+                <%= form.radio_button :message_send_type_id, send_type.id, class: 'btn-check', data: { message_form_target: 'type', action: 'message-form#update' } %>
+                <%= form.label :message_send_type_id, value: send_type.id, class: 'message-choice' do %><i class="material-icons" aria-hidden="true"><%= Admin::MessagesHelper::MESSAGE_TYPES[send_type.id].last %></i><%= message_type_name(send_type.id) %><% end %>
+              <% end %>
+            </div>
+          <% end %>
+          <dl class="info-list mt-3" data-message-form-target="smsOnly">
+            <%= info_item t(:message_sender_phone), @current_branch.phone.present? ? add_hyphen(@current_branch.phone) : tag.span(t(:message_branch_phone_empty), class: 'text-danger') %>
+            <%= info_item t(:point), number_with_precision(@current_branch.point, precision: 1, delimiter: ',', strip_insignificant_zeros: true) %>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card info-card">
+        <div class="card-header">
+          <h2><i class="material-icons" aria-hidden="true">edit</i><%= t(:message_content) %></h2>
+          <div data-controller="modal">
+            <%= link_to t(:insert_from_prepared_message), admin_prepared_message_select_path, id: 'prepared_message_select', class: 'btn btn-sm btn-outline-primary', data: { action: 'click->modal#open' } %>
           </div>
         </div>
-
-
-        <div id="select_user_layer" class="col-12 form-group">
-          <label><%= t(:selected_user) %></label>
-          <div class="users_input">
-            <% unless @users.count.zero? %>
-              <% @users.each do |user| %>
-                <% if message_send_type_id == 1 %>
-            <span class="select_user
-              <% if user.token.empty? %>text-danger
-              <% else %>text-success
-              <% end %>">
-              <%= user.name %>
-              <% if user.token.empty? %>
-              (token empty)
-              <% else %>
-              <input type="hidden" name="user[]" value="<%= user.id %>"/>
-              <% end %>
-              <span class="text-danger">X</span>
-        </span>
-                <% else %>
-            <span class="select_user
-              <% if user.phone.empty? %>text-danger
-              <% else %>text-success
-              <% end %>">
-               <%= user.name %>
-              <% if user.phone.empty? %>
-              (phone empty)
-              <% else %>
-              <input type="hidden" name="user[]" value="<%= user.id %>">
-              <% end %>
-              <span class="text-danger">X</span>
-        </span>
-                <% end %>
-              <% end %>
-            <% end %>
-            <% unless @temp_users.count.zero? %>
-              <% @temp_users.each do |temp_user| %>
-            <span class="select_user
-              <% if temp_user.phone.empty? %>text-danger
-              <% else %>text-success
-              <% end %>">
-             <%= user.name %>
-              <% if user.phone.empty? %>
-              (phone empty)
-              <% else %>
-             <input type="hidden" name="temp_user[]" value="<%= temp_user.id %>">
-              <% end %>
-              <span class="text-danger">X</span>
-        </span>
-              <% end %>
-            <% end %>
+        <div class="card-body">
+          <div class="mb-3">
+            <%= form.label :title, class: 'form-label' %>
+            <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60, data: { message_form_target: 'title', action: 'input->message-form#show' } %>
           </div>
-          <div style="margin-top:10px" data-controller="modal">
-            <%= link_to t(:select_user), admin_user_select_path(:type => @message_type,'multiple': true), { 'id' => 'user_select', :class => 'btn btn-secondary', 'data-action'=>"click->modal#open" } %>&nbsp;&nbsp;
-            <%= link_to t(:select_temp_user), admin_temp_user_select_path(:type => @message_type), { 'id' => 'temp_user_select', :class => 'btn btn-secondary', 'data-action'=>"click->modal#open" } %>
+          <%= form.fields_for :message_content do |c| %>
+            <div class="mb-3">
+              <%= c.label :content, class: 'form-label' %>
+              <%= c.text_area :content, class: 'form-control', rows: 7, required: true, data: { message_form_target: 'content', action: 'input->message-form#count' } %>
+              <div class="form-text text-end" data-message-form-target="smsOnly"><span class="badge text-bg-secondary" data-message-form-target="kind">SMS</span> <span data-message-form-target="bytes">0</span> Byte</div>
+            </div>
+          <% end %>
+          <% picture = message.message_picture || message.build_message_picture; cached = picture.picture_cache.present? %>
+          <%= form.fields_for :message_picture, picture do |p| %>
+            <div data-message-form-target="smsOnly">
+              <%= p.label :picture, t(:message_picture), class: 'form-label' %>
+              <div class="d-flex gap-2">
+                <%= p.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif', data: { message_form_target: 'picture', action: 'message-form#changePicture' } %>
+                <%= button_tag t(:message_picture_remove), type: 'button', hidden: !cached, class: 'btn btn-outline-secondary text-nowrap', data: { message_form_target: 'pictureRemove', action: 'message-form#removePicture' } %>
+              </div>
+              <%= p.hidden_field :picture_cache, data: { message_form_target: 'pictureCache' } %>
+            </div>
+          <% end %>
+        </div>
+      </article>
+    </div>
+    <div class="col-12 col-lg-5 col-xxl-4">
+      <div class="message-side">
+        <div class="message-phone" aria-label="<%= t('admin_messages.preview') %>">
+          <small><%= t('admin_messages.preview') %></small>
+          <div class="message-bubble">
+            <strong data-message-form-target="previewTitle" data-empty="<%= t(:title, scope: [:activerecord, :attributes, :message]) %>"></strong>
+            <%# 검증에 실패해 돌아온 경우 이미 올린 이미지를 그대로 보여준다. %>
+            <div data-message-form-target="smsOnly">
+              <%= tag.img src: (cached ? "data:image/jpeg;base64,#{Base64.strict_encode64(picture.picture.read)}" : ''), hidden: !cached, alt: t(:message_picture), data: { message_form_target: 'preview' } %>
+            </div>
+            <p data-message-form-target="previewContent" data-empty="<%= t(:content, scope: [:activerecord, :attributes, :message_content]) %>"></p>
           </div>
         </div>
-
-        <div class="col-12 form-group">
-          <%= form.label :title %>
-          <%= form.text_field :title, :class => 'form-control', :required => 'required' %>
-          <%= link_to t(:insert_from_prepared_message), admin_prepared_message_select_path({ popup: true }), class: "btn-modal float-right" %>
-        </div>
-        <%= form.fields_for :message_content do |c| %>
-          <div class="col-12 form-group">
-            <%= c.label :content %>
-            <%= c.text_area :content, :class => 'form-control' %>
-          </div>
-        <% end %>
+        <%= button_tag type: 'submit', class: 'btn btn-primary btn-lg w-100 mt-3 d-inline-flex align-items-center justify-content-center gap-2' do %><i class="material-icons" aria-hidden="true">send</i><%= t(:message_send) %><% end %>
       </div>
     </div>
-  </div>
-  <div class="form-submit mt-3">
-    <%= form.submit :class => "btn btn-primary btn-block btn-lg" %>
   </div>
 <% end %>

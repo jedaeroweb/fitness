@@ -1,44 +1,43 @@
-<article class="card">
+<%
+  duties = [(t(:is_fc) if @admin.is_fc?), (t(:is_trainer) if @admin.is_trainer?)].compact.join(', ')
+  rows = {
+    name: @admin.name,
+    phone: add_hyphen(@admin.phone.presence),
+    birthday: (get_dt_format(@admin.birthday) if @admin.birthday),
+    gender: (t(@admin.gender ? :male : :female) unless @admin.gender.nil?),
+    registration_date: get_dt_format(@admin.registration_date),
+    status: t("employees.work_statuses.#{@admin.status}"),
+    role_id: @admin.role&.title
+  }.transform_keys { |key| Admin.human_attribute_name(key) }
+  rows[t('employees.duties')] = duties if duties.present?
+  rows[Admin.human_attribute_name(:commission_rate)] = "#{number_with_precision(@admin.commission_rate, precision: 1, strip_insignificant_zeros: true)}%" if @admin.is_trainer?
+  rows[t('employees.account')] = @admin.user&.email.presence || t('employees.no_account')
+  memo = @admin.admin_contents.first&.content
+  editable = can?(:edit, Admin) && @admin.editable_by?(current_admin)
+%>
+<article id="employee_info_card" class="card info-card">
   <div class="card-header">
-    <h3 class="float-start"><%=t(:admin_info) %></h3>
-    <div class="float-end">
-    <%= link_to edit_admin_admin_path(@admin), class: 'more2' do %>
-      <i class="material-icons">edit</i>
+    <h3><i class="material-icons" aria-hidden="true">badge</i><%= t(:admin_info) %></h3>
+    <% if editable %>
+      <div class="card-tools">
+        <%= card_tool 'edit', t(:edit), edit_admin_employee_path(@admin) %>
+        <% if @admin.deletable_by?(current_admin) %>
+          <%= card_tool 'delete', t(:delete), admin_employee_path(@admin), class: 'danger', data: { turbo_method: :delete, turbo_confirm: delete_employee_confirm(@admin) } %>
+        <% end %>
+      </div>
     <% end %>
-    <%= link_to admin_admin_path(@admin), class: 'more' do %>
-      <i class="material-icons">delete</i>
-    <% end %>
-    </div>
   </div>
   <div class="card-body">
-      <div class="row">
-        <div class="col-12 col-md-6 col-xl-4 form-group">
-          <label><%=t(:name, scope: [:activerecord, :attributes, :admin]) %></label>
-          <p>
-            <%= @admin.name %>
-          </p>
-        </div>
-        <% if @admin.attributes['card_no'] %>
-          <div class="col-12 col-md-6 col-xl-4 form-group">
-            <label><%=t(:card_no, scope: [:activerecord, :attributes, :admin]) %></label>
-            <p><%= @admin.card_no %></p>
-          </div>
-        <% end %>
-        <div class="col-12 col-md-6 col-xl-4 form-group">
-          <label><%=t(:phone, scope: [:activerecord, :attributes, :admin]) %></label>
-          <p><%= @admin.phone %></p>
-        </div>
-
-        <div class="col-12 col-md-6 col-xl-4 form-group">
-          <label><%=t(:birthday, scope: [:activerecord, :attributes, :admin]) %></label>
-
-          <p></p>
-        </div>
-
-        <div class="col-12 col-md-6 col-xl-4 form-group">
-          <label><%=t(:registration_date, scope: [:activerecord, :attributes, :admin]) %></label>
-          <p><%=@admin.registration_date %></p>
-        </div>
+    <dl class="info-list">
+      <% rows.each do |label, value| %>
+        <%= info_item label, value %>
+      <% end %>
+    </dl>
+    <% if memo.present? %>
+      <div class="mt-3">
+        <h4 class="h6"><%= AdminContent.human_attribute_name(:content) %></h4>
+        <%= simple_format(h(memo)) %>
       </div>
+    <% end %>
   </div>
 </article>

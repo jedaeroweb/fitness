@@ -1,6 +1,7 @@
 module ApplicationHelper
   def add_hyphen(phone)
-    phone
+    digits = phone.to_s.delete('-')
+    digits.match?(/\A0\d{8,10}\z/) ? digits.sub(/\A(02|0\d{2})(\d{3,4})(\d{4})\z/, '\1-\2-\3') : phone
   end
 
   def current_controller(aa)

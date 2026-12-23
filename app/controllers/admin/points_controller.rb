@@ -38,7 +38,7 @@ class Admin::PointsController < Admin::AdminController
         @user_point.update(:point => @user_point.point.to_i + @point.point.to_i)
         account = Account.create!(account_category_id: 3, branch_id: session[:branch_id], user_id: @user_point.user_id)
 
-        format.html { redirect_to admin_point_path(@point), notice: 'point was successfully created.' }
+        format.html { redirect_to admin_point_path(@point), notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @point }
       else
         @point.build_user_point
@@ -54,7 +54,7 @@ class Admin::PointsController < Admin::AdminController
   def update
     respond_to do |format|
       if @point.update(point_params)
-        format.html { redirect_to admin_point_path(@point), notice: 'point was successfully updated.' }
+        format.html { redirect_to admin_point_path(@point), notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @point }
       else
         format.html { render :edit }
@@ -68,7 +68,7 @@ class Admin::PointsController < Admin::AdminController
   def destroy
     @point.destroy
     respond_to do |format|
-      format.html { redirect_to admin_points_url, notice: 'point was successfully destroyed.' }
+      format.html { redirect_to admin_points_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

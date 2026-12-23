@@ -1,103 +1,157 @@
-class Admin::LockerRentalsController < Admin::OrdersController
-  before_action :set_locker_rental, only: [:show, :edit, :update, :destroy]
+class Admin::LockerRentalsController < Admin::AdminController
+  include Admin::MemberPicker
 
-  # GET /Users
-  # GET /Users.json
+  before_action :set_locker_rental, only: [:edit, :update, :move, :update_move, :finish, :update_finish]
+  before_action :set_lockers
+  before_action :set_members, only: [:new, :create]
+
+  # GET /locker_rentals?locker_id=1&no=3
+  # rental_id 를 주면 예약이나 번호 미정 대여도 고를 수 있다.
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    @rental = branch_rentals.find(params[:rental_id]) if params[:rental_id].present?
+    @locker = @rental&.locker || find_locker(params[:locker_id]) || @lockers.first
+    return render :no_locker if @locker.nil?
 
-    condition = { :orders => { branch_id: session[:branch_id], enable: true } }
-
-    @locker_rental_count = LockerRental.joins(:order).where(condition).count
-    @locker_rentals = LockerRental.joins(:order).where(condition).page(params[:page]).per(params[:per_page])
+    @board = LockerBoard.new(@locker)
+    @cell = @board.cell(@rental ? @rental.no : params[:no].to_i)
+    @rental ||= @cell&.rental
   end
 
-  # GET /Users/1
-  # GET /Users/1.json
-  def show
+  # GET /locker_rentals/available
+  # 기간에 맞춰 고를 수 있는 번호 목록
+  def available
+    locker = find_locker(params[:locker_id]) or return head(:not_found)
+    except = branch_rentals.find(params[:rental_id]) if params[:rental_id].present?
+    from, to = Counsel.parse_date(params[:start_date]) || except&.start_date, Counsel.parse_date(params[:end_date]) || except&.end_date
+    render json: { price: locker.price, options: helpers.locker_no_options(locker, from, to, except: except) }
   end
 
-  # GET /Users/new
+  # GET /locker_rentals/new
+  # from: 재대여할 때 이어서 빌릴 대여
   def new
-    @locker_rental = LockerRental.new
-    @locker_rental.build_order
-    @locker_rental.order.order_products.build
-    @locker_rental.order.accounts.build
-    @locker_rental.order.build_order_content
+    from = branch_rentals.find(params[:from]) if params[:from].present?
+    locker = find_locker(params[:locker_id]) || from&.locker || @lockers.first
+    return redirect_to(admin_locker_rentals_path) if locker.nil?
 
-    if params[:user_id].present?
-      @user_count = User.where(id: params[:user_id], enable: true).count
-
-      unless @user_count.zero?
-        @user = User.where(id: params[:user_id], enable: true).first
-      end
-    else
-      @user_count=0
-    end
+    no = params[:no].presence&.to_i || from&.no
+    @locker_rental = LockerRental.new(locker: locker, no: no, user_id: from&.order&.user_id || params[:user_id], quantity: from&.quantity || 1,
+                                      start_date: next_start_date(locker, no, from), transaction_date: Date.current)
+    @locker_rental.end_date = @locker_rental.start_date.months_since(@locker_rental.quantity) - 1
+    @locker_rental.price = locker.price * @locker_rental.quantity
+    @picked = picked_locker(from)
   end
 
-  # GET /Users/1/edit
+  # GET /locker_rentals/1/edit
   def edit
+    @locker_rental.load_sale
   end
 
-  # POST /Users
-  # POST /Users.json
+  # POST /locker_rentals
   def create
     @locker_rental = LockerRental.new(locker_rental_params)
 
-    respond_to do |format|
-      if @locker_rental.save
-        format.html { redirect_to @locker_rental, notice: 'Gg was successfully created.' }
-        format.json { render :show, status: :created, location: @locker_rental }
-      else
-        if params[:rent][:order_attributes][:user_id].present?
-          @user_count = User.where(id: params[:rent][:order_attributes][:user_id], enable: true).count
-
-          unless @user_count.zero?
-            @user = User.where(id: params[:rent][:order_attributes][:user_id], enable: true).first
-          end
-        else
-          @user_count=0
-        end
-
-        format.html { render :new }
-        format.json { render json: @locker_rental.errors, status: :unprocessable_entity }
-      end
+    if @locker_rental.save_sale(session[:branch_id])
+      redirect_to saved_path(@locker_rental), notice: t('locker_rentals.messages.rented')
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
-  # PATCH/PUT /Users/1
-  # PATCH/PUT /Users/1.json
+  # PATCH/PUT /locker_rentals/1
   def update
-    respond_to do |format|
-      if @locker_rental.update(locker_rental_params)
-        format.html { redirect_to @locker_rental, notice: 'User was successfully updated.' }
-        format.json { render :show, status: :ok, location: @locker_rental }
-      else
-        format.html { render :edit }
-        format.json { render json: @locker_rental.errors, status: :unprocessable_entity }
-      end
+    @locker_rental.load_sale.assign_attributes(locker_rental_params.except(:user_id))
+
+    if @locker_rental.save_sale(session[:branch_id])
+      redirect_to saved_path(@locker_rental), notice: t(:message_success_update)
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
-  # DELETE /Users/1
-  # DELETE /Users/1.json
-  def destroy
-    @locker_rental.destroy
-    respond_to do |format|
-      format.html { redirect_to admin_rents_url, notice: 'User was successfully destroyed.' }
-      format.json { head :no_content }
+  # GET /locker_rentals/1/move
+  def move
+  end
+
+  # PATCH /locker_rentals/1/move
+  def update_move
+    locker = find_locker(params[:locker_id])
+
+    if locker && @locker_rental.move(locker, params[:no].to_i)
+      redirect_to board_path(@locker_rental), status: :see_other, notice: t('locker_rentals.messages.moved')
+    else
+      message = locker ? @locker_rental.errors.full_messages.to_sentence : t('locker_rentals.no_locker')
+      redirect_to board_path(@locker_rental.reload), status: :see_other, alert: message
+    end
+  end
+
+  # GET /locker_rentals/1/finish
+  def finish
+  end
+
+  # PATCH /locker_rentals/1/finish
+  def update_finish
+    if params[:insert_refund].present?
+      refund = LockerRental.payment_amounts(params[:payment_method], params[:price], params[:mix_cash], params[:mix_card])
+      refund = {} if refund.values.sum != params[:price].to_i
+    end
+
+    if @locker_rental.finish(end_on: Counsel.parse_date(params[:end_date]), refund: refund)
+      redirect_to board_path(@locker_rental), status: :see_other, notice: t('locker_rentals.messages.ended')
+    else
+      redirect_to board_path(@locker_rental), status: :see_other, alert: @locker_rental.errors.full_messages.to_sentence
     end
   end
 
   private
-  # Use callbacks to share common setup or constraints between actions.
+
+  def branch_rentals
+    LockerRental.for_branch(session[:branch_id])
+  end
+
   def set_locker_rental
-    @locker_rental = LockerRental.find(params[:id])
+    @locker_rental = branch_rentals.readonly(false).find(params[:id])
+  end
+
+  def set_lockers
+    @lockers = Locker.for_branch(session[:branch_id]).to_a
+  end
+
+  # 주소로 정해진 락커와 번호. 폼에서 <select> 대신 글자로 보여준다.
+  def picked_locker(from)
+    rental = @locker_rental
+    return if from.nil? && find_locker(params[:locker_id]).nil?
+
+    free = rental.no && rental.locker.numbers.cover?(rental.no) && !rental.locker.unavailable_numbers(rental.start_date, rental.end_date).key?(rental.no)
+    { locker: rental.locker.title, no: (rental.no if free) }
+  end
+
+  def find_locker(id)
+    @lockers.find { |locker| locker.id == id.to_i }
+  end
+
+  # 재대여는 앞 대여에 이어서, 새 대여는 그 번호가 비는 날부터 시작한다.
+  def next_start_date(locker, no, from)
+    last = no ? locker.locker_rentals.active.where(no: no).maximum(:end_date) : from&.end_date
+    return last + 1 if last && (from || last >= Date.current)
+
+    Date.current
+  end
+
+  # 회원 화면에서 왔으면(member) 그 회원의 락커대여로, 아니면 락커 배치도로 돌아간다.
+  def saved_path(rental)
+    params[:member].present? ? admin_home_locker_rentals_path(rental.order.user_id) : board_path(rental)
+  end
+
+  def board_path(rental)
+    return admin_locker_rentals_path(locker_id: rental.locker_id) if rental.ended_at && rental.no.nil?
+    return admin_locker_rentals_path(rental_id: rental.id) if rental.no.nil?
+
+    admin_locker_rentals_path(locker_id: rental.locker_id, no: rental.no, anchor: "locker-#{rental.no}")
   end
 
   # Only allow a list of trusted parameters through.
   def locker_rental_params
-    params.require(:locker_rental).permit(:quantity, :start_date, :end_date, order_attributes: [:user_id, order_products_attributes: [:product_id], accounts_attributes: [:transaction_date], order_content_attributes: [:content]], enroll_trainer_attributes: [:admin_id])
+    params.require(:locker_rental).permit(:user_id, :locker_id, :no, :quantity, :start_date, :end_date, :price, :payment_method,
+                                          :mix_cash, :mix_card, :transaction_date, :content)
   end
 end

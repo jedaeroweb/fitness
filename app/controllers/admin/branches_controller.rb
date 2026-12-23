@@ -1,15 +1,15 @@
 class Admin::BranchesController < Admin::AdminController
-  before_action :set_branch, only: [:show, :edit, :update, :destroy]
+  helper_method :own_branch?
+
+  before_action :set_branch, only: [:show, :edit, :update, :use_group, :destroy]
 
   # GET /branches
   # GET /branches.json
   def index
     params[:per_page] = 10 unless params[:per_page].present?
 
-    condition = { company_id: current_user.branch.company_id}
-
-    @branch_count = Branch.where(condition).count
-    @branches = Branch.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @branch_count = company_branches.count
+    @branches = company_branches.includes(:branch_setting).page(params[:page]).per(params[:per_page]).order('id desc')
   end
 
   # GET /branches/1
@@ -19,7 +19,7 @@ class Admin::BranchesController < Admin::AdminController
 
   # GET /branches/new
   def new
-    @branch = Branch.new
+    @branch = company_branches.new
   end
 
   # GET /branches/1/edit
@@ -29,14 +29,14 @@ class Admin::BranchesController < Admin::AdminController
   # POST /branches
   # POST /branches.json
   def create
-    @branch = Branch.new(branch_params)
+    @branch = company_branches.new(branch_params).tap(&:build_default_setting)
 
     respond_to do |format|
       if @branch.save
         format.html { redirect_to [:admin, @branch], notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @branch }
       else
-        format.html { render action: 'new' }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @branch.errors, status: :unprocessable_entity }
       end
     end
@@ -47,33 +47,62 @@ class Admin::BranchesController < Admin::AdminController
   def update
     respond_to do |format|
       if @branch.update(branch_params)
-        format.html { redirect_to [:admin, @branch], notice: 'user was successfully updated.' }
-        format.json { render :show, status: :ok, location: @point }
+        format.html { redirect_to [:admin, @branch], notice: t(:message_success_update) }
+        format.json { render :show, status: :ok, location: @branch }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @branch.errors, status: :unprocessable_entity }
       end
     end
   end
 
+  # PATCH /branches/1/use_group
+  # 목록의 스위치. 무료 회사는 바꿀 수 없다.
+  def use_group
+    raise CanCan::AccessDenied unless @branch.company.use_groups?
+
+    @branch.update_attribute(:use_group, params.require(:branch)[:use_group] == '1')
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: turbo_stream.replace(helpers.dom_id(@branch, :use_group), partial: 'admin/branches/group_switch', locals: { branch: @branch }) }
+      format.html { redirect_to admin_branches_path, status: :see_other, notice: t(:message_success_update) }
+    end
+  end
+
   # DELETE /branches/1
   # DELETE /branches/1.json
+  # 완전히 지우지 않고 목록에서 숨긴다. 자기 지점을 삭제하면 스스로 로그인할 수 없게 되므로 막는다.
   def destroy
-    @branch.destroy
+    deleted = !own_branch?(@branch) && @branch.soft_delete
+
     respond_to do |format|
-      format.html { redirect_to admin_branches_url, notice: 'branch was successfully destroyed.' }
-      format.json { head :no_content }
+      format.html do
+        message = deleted ? { notice: t('branches.deleted', title: @branch.title) } : { alert: t('branches.own_delete') }
+        redirect_to admin_branches_path, status: :see_other, **message
+      end
+      format.json { head deleted ? :no_content : :unprocessable_entity }
     end
   end
 
   private
+
+  # 자기 회사의 지점만 다룬다.
+  def company_branches
+    Branch.where(company_id: current_user.branch.company_id, enable: true)
+  end
+
+  def own_branch?(branch)
+    [session[:branch_id], current_user.branch_id, current_admin.branch_id].include?(branch.id)
+  end
+
   # Use callbacks to share common setup or constraints between actions.
   def set_branch
-    @branch = Branch.find(params[:id])
+    @branch = company_branches.find(params[:id])
   end
 
   # Only allow a list of trusted parameters through.
   def branch_params
-    params.require(:branch).permit(:company_id, :title, :enable, branch_setting_payments_attributes: [:payment_id], branch_picture_attributes: [:picture])
+    # 무료 회사는 그룹 사용을 바꿀 수 없다.
+    use_group = current_user.branch.company.use_groups? ? [:use_group] : []
+    params.require(:branch).permit(:title, :phone, *use_group, branch_picture_attributes: [:picture])
   end
 end

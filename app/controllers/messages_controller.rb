@@ -5,10 +5,13 @@ class MessagesController < ApplicationController
   # GET /Products
   # GET /Products.json
   def index
-    condition = { enable: true }
+    # 내가 받은 메세지와 우리 지점 전체에 보낸 메세지만 보여준다.
+    received = MessageReceiver.where(user_id: current_user.id, enable: true).select(:message_id)
+    scope = Message.where(enable: true, id: received)
+                   .or(Message.where(enable: true, branch_id: current_user.branch_id).where.not(send_all: 0).where(created_at: current_user.created_at..))
 
-    @message_count = Message.where(condition).count
-    @messages = Message.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @message_count = scope.count
+    @messages = scope.preload(:message_content).page(params[:page]).per(params[:per_page]).order('id desc')
   end
 
   # GET /Products/1
@@ -42,6 +45,7 @@ class MessagesController < ApplicationController
   private
   # Use callbacks to share common setup or constraints between actions.
   def set_message
-    @message = Message.find(params[:id])
+    received = MessageReceiver.where(user_id: current_user.id, enable: true).select(:message_id)
+    @message = Message.where(id: received).find(params[:id])
   end
 end

@@ -1,10 +1,1 @@
-<section id="new-group" class="container">
-  <div class="row">
-    <h2 class="col-12"><%= t(:new_group) %></h2>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <%= render 'form', group: @group %>
-    </div>
-  </div>
-</section>
+<%= params[:popup] ? render('popup_form', group: @group) : render('admin/settings/form', item: @group) %>

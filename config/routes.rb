@@ -11,20 +11,22 @@ Rails.application.routes.draw do
   resources :user_branches
   resources :user_weights
 
-  devise_for :users, :controllers => {:omniauth_callbacks=>'users/omniauth_callbacks', :sessions => "users/sessions",:registrations => "users/registrations",:passwords => "users/passwords"}, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'} do
-    get 'edit', :to => 'users::Registrations#edit'
-    get 'login', :to => 'users::Sessions#new'
-    get 'logout', :to=> 'users::Sessions#destroy'
-  end
+  # 로그인, 비밀번호 재설정, 회원정보
+  scope '/users', module: 'users' do
+    get    'login',  to: 'sessions#new',     as: :new_user_session
+    post   'login',  to: 'sessions#create',  as: :user_session
+    delete 'logout', to: 'sessions#destroy', as: :destroy_user_session
 
-  # 관리사용자
-  devise_for :admins, :controllers => {:sessions => "admins/sessions",:registrations => "admins/registrations" }, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'} do
-    get 'edit', :to => 'admins::Registrations#edit'
-    get 'login', :to => 'admins::Sessions#new'
-    get 'logout', :to=> 'admins::Sessions#destroy'
-  end
+    match 'auth/:provider/callback', to: 'omniauth_callbacks#create', via: [:get, :post]
 
-  get '/login', :to =>  'users/sessions#new'
+    resource :password, only: [:new, :create, :edit, :update], as: :user_password
+
+    get 'new',  to: 'registrations#new',  as: :new_user_registration
+    get 'edit', to: 'registrations#edit', as: :edit_user_registration
+  end
+  resource :user_registration, path: 'users', controller: 'users/registrations', only: [:create, :update, :destroy]
+
+  get '/login', to: 'users/sessions#new'
 
   # 관리자
   namespace :admin do
@@ -43,13 +45,17 @@ Rails.application.routes.draw do
     get 'home/reservations/:id', :to=>'home#reservations', as: 'home_reservations'
     get 'home/messages/:id', :to=>'home#messages', as: 'home_messages'
     get 'users/select', :to=>'users#select', as: 'user_select'
+    get 'users/pick', :to=>'users#pick', as: 'user_pick'
     get 'temp_users/select', :to=>'temp_users#select', as: 'temp_user_select'
     get 'prepared_messages/select', :to=>'prepared_messages#select', as: 'prepared_message_select'
     get 'users', to: 'home#index', as: 'users'
+    patch 'branch_switch', to: 'branch_switches#update', as: 'branch_switch'
     get 'webcam', to: 'webcam#index', as: 'webcam'
 
     get 'employees/users/:id', :to=>'employees#users', as: 'employee_users'
-    get 'employees/memos/:id', :to=>'employees#memos', as: 'employee_memos'
+    patch 'employees/users/:id', :to=>'employees#change_users'
+    get 'employees/counsels/:id', :to=>'employees#counsels', as: 'employee_counsels'
+    patch 'employees/counsels/:id', :to=>'employees#change_counsels'
 
     resources :user_pictures do
       collection do
@@ -63,15 +69,28 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :counsels
-    resources :groups
-    resources :users
+    resources :counsels do
+      patch :change_manager, on: :member
+      post :assign_manager, on: :collection
+    end
+    resources :groups do
+      patch :members, on: :member
+    end
+    resources :users do
+      patch :field, on: :member
+    end
     resources :user_contents
     resources :temp_users
-    resources :check_ins
+    resources :check_ins, except: [:edit, :update]
     resources :analysis
-    resources :branches
-    resources :reservations
+    resource :company, controller: 'company', only: [:show, :edit, :update]
+    resources :branches do
+      patch :use_group, on: :member
+    end
+    resources :reservations do
+      get :enrolls, on: :collection
+      patch :finish, on: :member
+    end
     resources :accounts
     resources :product_categories
     resources :products
@@ -83,20 +102,47 @@ Rails.application.routes.draw do
     resources :sports_wears
     resources :orders
     resources :searches
-    resources :enrolls
-    resources :locker_rentals
+    resources :enrolls, except: [:show, :destroy]
+    resources :locker_rentals, except: [:show, :destroy] do
+      get :available, on: :collection
+      member do
+        get :move
+        patch :move, action: :update_move
+        get :finish
+        patch :finish, action: :update_finish
+      end
+    end
+    resources :locker_breakdowns, only: [:new, :create, :destroy]
     resources :sports_wear_rentals
-    resources :messages
-    resources :message_contents
+    resources :messages, except: [:edit, :update]
+    resources :message_contents, only: [:show]
+    resources :message_receivers, only: [:destroy]
     resources :prepared_messages
     resources :prepared_message_contents
     resources :points
-    resources :admins
+    # 화면의 주소(페이지 링크 등)가 employees 로 나오게 admins 보다 먼저 둔다.
     resources :employees, controller: "admins"
+    resources :admins
     resources :admins_users
     resources :notices
     resources :visit_routes
     resources :jobs
+    resources :counsel_edit_logs, only: [:index, :show, :destroy]
+
+    # 관리자메뉴. 아직 경로만 있고 컨트롤러는 없다.
+    resources :error_reports
+    resources :counsel_requests
+    resources :user_stop_requests
+    resources :centers
+    resources :permissions
+    resources :roles
+    resources :role_permissions
+    resources :admin_permissions
+    resources :order_block_excels
+    resources :enroll_pts
+    resources :no_fcs
+    resources :order_edit_logs
+    resources :account_edit_logs
   end
 
 end

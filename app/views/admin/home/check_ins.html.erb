@@ -1,91 +1,44 @@
 <section id="users">
+  <h2 class="di-title"><%= t(:check_in, scope: [:activerecord, :models]) %></h2>
   <div class="row">
-    <h2 class="col-12 di-title"><%= t(:account) %></h2>
-  </div>
-  <div class="row">
-    <%= render :partial => 'aside' %>
+    <%= render 'aside' %>
     <div class="col-12 col-xl-8 col-xxl-9 user_sub">
-      <section class="row">
-        <div class="col-12">
-          <h2 class="di-title"><%= t(:entrance, scope: [:activerecord, :models]) %></h2>
-          <% if @user.nil? %>
-            <%= render :partial => 'not_found' %>
-          <% else %>
-            <%= render :partial => '/admin/users/nav' %>
-            <div class="row">
-              <div class="col-12 col-xxl-6">
-                <article class="card">
-                  <div class="card-header">
-                    <%=t(:entrance_list) %>
-                  </div>
-                  <div class="card-body">
-                    <table class="table table-striped">
-                      <colgroup>
-                        <col >
-                        <col style="width:160px">
-                      </colgroup>
-                      <thead>
-                      <tr class="thead-default">
-                        <th><%= t(:in_time, scope: [:activerecord, :attributes, :entrance]) %></th>
-                        <th><%= t(:manage) %></th>
-                      </tr>
-                      </thead>
-                      <tbody>
-                      <% unless @check_ins.empty? %>
-                        <% @check_ins.each_with_index do |check_in, index| %>
-                        <tr>
-                          <td><%= I18n.l check_in.in_time, :format => :long %></td>
-                          <td>
-                            <% if can? :update, check_in %>
-                              <%= link_to edit_admin_check_in_path(check_in), :class => "btn btn-secondary" do %>
-                                <%= t(:edit) %>
-                              <% end %>
-                            <% end %>
-                            <% if can? :delete, check_in %>
-                              <%= link_to admin_check_in_path(check_in), :method => :delete, :data => { :confirm => t(:delete_confirm) }, :class => "btn btn-danger" do %>
-                                <%= t(:delete) %>
-                              <% end %>
-                            <% end %>
-
-                          </td>
-                        </tr>
-                        <% end %>
-                      <% end %>
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
-              </div>
-              <div class="col-12 col-xxl-6">
-                <article class="card">
-                  <div class="card-header">
-                    <%=t(:new_entrance) %>
-                  </div>
-                  <div class="card-body">
-                    <%= form_with(model: [:admin, @check_in]) do |form| %>
-                      <%= hidden_field_tag :redirect_to, request.fullpath %>
-                    <div class="form-group">
-                      <div class="input-group">
-                        <%= form.hidden_field :user_id,{:value=>@user.id.to_s} %>
-                        <%= form.datetime_field :in_time,
-                                                step: 1,
-                                                value: form.object.in_time || Time.zone.now %>
-
-
-
-                        <span class="input-group-btn">
-                         <%= form.submit value: t(:check_in, scope: [:activerecord, :models]),class: 'btn btn-primary' %>
-                        </span>
-                      </div>
+      <% if @user.nil? %>
+        <%= render 'not_found' %>
+      <% else %>
+        <%= render 'admin/users/nav' %>
+        <%= tag.div class: 'row g-3', data: { controller: 'check-in-calendar',
+                                              check_in_calendar_dates_value: @check_in_dates.to_json,
+                                              check_in_calendar_today_value: Date.current.iso8601,
+                                              check_in_calendar_month_value: @check_in_month.strftime('%Y-%m'),
+                                              check_in_calendar_url_value: admin_home_check_ins_path(@user),
+                                              check_in_calendar_future_text_value: t('check_ins.future'),
+                                              check_in_calendar_attended_text_value: t('check_ins.attended') } do %>
+          <div class="col-12 col-xxl-6">
+            <%= render 'check_in_list' %>
+          </div>
+          <div class="col-12 col-xxl-6">
+            <%= render 'check_in_calendar' %>
+            <% if can?(:create, CheckIn) %>
+              <article class="card mt-3">
+                <h3 class="card-header fs-5"><%= t('check_ins.new') %></h3>
+                <div class="card-body">
+                  <%= form_with(model: [:admin, @check_in], id: 'new_check_in') do |form| %>
+                    <%= form.hidden_field :user_id, value: @user.id %>
+                    <%= form.label :in_time, class: 'form-label' %>
+                    <div class="input-group">
+                      <%= form.datetime_field :in_time, step: 1, max: Time.zone.now.end_of_day, required: true, class: 'form-control',
+                                                        data: { check_in_calendar_target: 'input', action: 'change->check-in-calendar#sync' } %>
+                      <%= form.submit t('check_ins.submit'), class: 'btn btn-primary' %>
                     </div>
-                    <% end %>
-                  </div>
-                </article>
-              </div>
-            </div>
-          <% end %>
-        </div>
-      </section>
+                    <p class="form-text mb-0"><%= t('check_ins.hint') %></p>
+                  <% end %>
+                </div>
+              </article>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
     </div>
   </div>
 </section>

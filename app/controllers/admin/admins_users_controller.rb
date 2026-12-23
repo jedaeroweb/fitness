@@ -27,7 +27,7 @@ class Admin::AdminsUsersController < Admin::AdminController
 
     respond_to do |format|
       if @employee.save
-        format.html { redirect_to @employee, notice: 'Admin was successfully created.' }
+        format.html { redirect_to @employee, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @employee }
       else
         format.html { render :new }
@@ -41,7 +41,7 @@ class Admin::AdminsUsersController < Admin::AdminController
   def update
     respond_to do |format|
       if @employee.update(employee_params)
-        format.html { redirect_to @employee, notice: 'Admin was successfully updated.' }
+        format.html { redirect_to @employee, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @employee }
       else
         format.html { render :edit }
@@ -55,7 +55,7 @@ class Admin::AdminsUsersController < Admin::AdminController
   def destroy
     @employee.destroy
     respond_to do |format|
-      format.html { redirect_to admin_employees_url, notice: 'Admin was successfully destroyed.' }
+      format.html { redirect_to admin_employees_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

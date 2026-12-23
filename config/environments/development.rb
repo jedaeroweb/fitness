@@ -41,6 +41,9 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
+  # 비밀번호 재설정 메일의 링크 주소
+  config.action_mailer.default_url_options = { host: 'localhost', port: ENV.fetch('PORT', 3000) }
+
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 

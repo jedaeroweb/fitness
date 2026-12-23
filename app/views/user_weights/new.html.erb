@@ -1,11 +1,10 @@
-<div class="row">
-<div class="col-12 mt-3">
+<% content_for :title, t(:enter_my_info) %>
+<div class="narrow">
+<h1><%= t(:enter_my_info) %></h1>
+<div>
   <%= form_with(model: [@user_weight]) do |form| %>
-    <article class="card mb-2">
-      <div class="card-header">
-        <h3>내 정보입력</h3>
-      </div>
-      <div class="card-body">
+    <article class="panel mb-3">
+      <div>
         <div class="form-group">
           <%= form.label :weight %>
           <%= form.select :weight, options_for_select((40..150).to_a.map{|s| ["#{s}Kg", s]}),{}, { :class => "form-control" } %>

@@ -5,10 +5,10 @@ class ExercisesController < ApplicationController
   # GET /Products
   # GET /Products.json
   def index
-    condition = { enable: true }
+    condition = { enable: true, branch_id: [nil, current_user.branch_id] }
 
     @exercise_count = Exercise.where(condition).count
-    @exercises = Exercise.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @exercises = Exercise.where(condition).preload(:exercise_category).page(params[:page]).per(params[:per_page]).order('id desc')
   end
 
   # GET /Products/1

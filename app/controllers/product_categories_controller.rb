@@ -34,7 +34,7 @@ class ProductCategoriesController < ApplicationController
 
     respond_to do |format|
       if @product_category.save
-        format.html { redirect_to @product_category, notice: 'Gg was successfully created.' }
+        format.html { redirect_to @product_category, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @product_category }
       else
         format.html { render :new }
@@ -48,7 +48,7 @@ class ProductCategoriesController < ApplicationController
   def update
     respond_to do |format|
       if @product_category.update(product_category_params)
-        format.html { redirect_to @product_category, notice: 'Product was successfully updated.' }
+        format.html { redirect_to @product_category, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @product_category }
       else
         format.html { render :edit }
@@ -62,7 +62,7 @@ class ProductCategoriesController < ApplicationController
   def destroy
     @product_category.destroy
     respond_to do |format|
-      format.html { redirect_to product_categories_url, notice: 'Product was successfully destroyed.' }
+      format.html { redirect_to product_categories_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

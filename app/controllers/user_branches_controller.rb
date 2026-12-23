@@ -15,7 +15,7 @@ class UserBranchesController < ApplicationController
   def create
     respond_to do |format|
       if @user.update(user_branch_params)
-        format.html { redirect_to root_path, notice: 'User was successfully updated.' }
+        format.html { redirect_to root_path, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @user }
       else
         format.html { render :edit }
@@ -29,7 +29,7 @@ class UserBranchesController < ApplicationController
   def update
     respond_to do |format|
       if @user.update(user_branch_params)
-        format.html { redirect_to @user, notice: 'User was successfully updated.' }
+        format.html { redirect_to @user, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @user }
       else
         format.html { render :edit }

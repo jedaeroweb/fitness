@@ -2,32 +2,27 @@
 <html lang="<%= I18n.locale %>">
 <head>
   <meta charset="utf-8">
-  <title><%= t(:service_name) %></title>
+  <title><%= admin_page_title %></title>
   <meta name="description" content="<%= t(:service_name) %>">
   <meta name="author" content="Sleeping-Lion">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+  <%= render 'layouts/theme_script' %>
   <%= stylesheet_link_tag "admin", :media => "all", "data-turbolinks-track" => true %>
   <%= stylesheet_link_tag "actiontext", :media => "all", "data-turbolinks-track" => true %>
-  <link rel="icon" href="/favicon.ico">
+  <%= render 'layouts/icons' %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 </head>
 <body>
-<div class="container-fluid">
-  <div class="row">
-    <%= render :partial => 'layouts/admin/aside' %>
-    <div class="col-12 col-xl-10 col-xxl-11">
-      <%= render :partial => 'layouts/admin/header' %>
-      <div id="mom" class="row">
-        <div id="main" class="col-12">
-          <div class="sub-main p-3 p-lg-4 p-xl-5" >
-            <%= render :partial => 'layouts/notice', :locals => { :notice => notice, :alert => alert } %>
-            <%= yield %>
-          </div>
-        </div>
-      </div>
-      <%= render :partial => 'layouts/admin/footer' %>
-    </div>
+<div class="admin-layout">
+  <%= render 'layouts/admin/aside' %>
+  <div class="admin-body">
+    <%= render 'layouts/admin/header' %>
+    <main class="sub-main">
+      <%= render :partial => 'layouts/notice', :locals => { :notice => notice, :alert => alert } %>
+      <%= yield %>
+    </main>
+    <%= render 'layouts/admin/footer' %>
   </div>
 </div>
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog" data-turbo="false"></div>

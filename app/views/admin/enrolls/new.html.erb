@@ -1,9 +1,4 @@
 <section id="new-enroll">
-  <div class="row">
-    <h2 class="col-12 di-title"><%=t(:new_enroll) %></h2>
-  </div>
-  <div class="row">
-    <%= render :partial => 'layouts/user_profile' %>
-    <%= render 'form', enroll: @enroll %>
-  </div>
+  <h2 class="di-title"><%= t(:new_enroll) %></h2>
+  <%= render 'page', enroll: @enroll %>
 </section>

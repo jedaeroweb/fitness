@@ -7,7 +7,7 @@
   <meta name="author" content="Sleeping-Lion">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <%= stylesheet_link_tag "admin", :media => "all", "data-turbolinks-track" => true %>
-  <link rel="icon" href="/favicon.ico">
+  <%= render 'layouts/icons' %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 </head>
@@ -20,7 +20,7 @@
     </div>
   </div>
 </div>
-<%= render :partial => 'layouts/admin/footer' %>
+<%= render 'layouts/admin/footer' %>
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog"></div>
 <%= javascript_importmap_tags %>
 </body>

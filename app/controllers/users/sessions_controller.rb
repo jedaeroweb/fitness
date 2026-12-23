@@ -1,21 +1,31 @@
-class Users::SessionsController < Devise::SessionsController
-  def create
-    self.resource = warden.authenticate(auth_options)
+class Users::SessionsController < ApplicationController
+  before_action :redirect_if_authenticated, only: [:new, :create]
+  rate_limit to: 10, within: 3.minutes, only: :create,
+             with: -> { redirect_to new_user_session_path, alert: t('auth.sessions.rate_limited') }
 
-    if resource && resource.admin.present?
-      sign_in(resource_name, resource)
-      session[:admin_id] = resource.admin.id
+  def new
+  end
+
+  def create
+    credentials = params.expect(user: [:email, :password, :remember_me])
+    user = User.authenticate_by(email: credentials[:email].to_s, password: credentials[:password].to_s)
+
+    if user.nil?
+      redirect_to new_user_session_path, alert: t('auth.sessions.invalid')
+    elsif user.admin.blank?
+      redirect_to new_user_session_path, alert: t('auth.sessions.admin_only')
+    elsif !user.admin.working?
+      redirect_to new_user_session_path, alert: login_blocked_message(user.admin)
     else
-      sign_out(resource)
-      redirect_to new_user_session_path, alert: "관리자 권한이 없습니다"
+      return_to = session[:user_return_to]
+      start_new_session_for user, remember: credentials[:remember_me] == '1'
+      redirect_to return_to || admin_root_path, status: :see_other
     end
   end
 
-    def after_sign_out_path_for(_resource_or_scope)
-        if Rails.application.config.i18n.default_locale == I18n.locale
-            new_user_session_path()
-        else
-            new_user_session_path(:locale => I18n.locale)
-        end
-    end
+  def destroy
+    terminate_session
+    locale = I18n.locale unless I18n.locale == I18n.default_locale
+    redirect_to new_user_session_path(locale: locale), notice: t('auth.sessions.signed_out'), status: :see_other
+  end
 end

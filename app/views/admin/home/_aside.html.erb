@@ -1,13 +1,7 @@
 <aside class="col-12 col-xl-4 col-xxl-3">
   <%= render :partial => 'admin/users/profile' %>
-  <% if session[:premium] %>
-    <%= render :partial => 'admin/users/search' %>
-  <% end %>
+  <%= render 'admin/users/search' %>
+  <%= render 'admin/people/list_header', model: User, title: [list_ungrouped? ? t('groups.none') : list_group&.title, (t(my_users_only? ? 'people.my_users' : 'people.users') if my_users_only? || !(list_group || list_ungrouped?))].compact.join(' · '), count: @user_count, url: admin_root_path, new_path: new_admin_user_path, add_label: t('people.add_user') %>
   <%= render :partial => 'admin/users/list' %>
   <%= paginate @users %>
-  <div class="row">
-  <div class="d-grid gap-2">
-    <%=link_to t(:add),new_admin_user_path,class: 'btn btn-primary' %>
-    </div>
-  </div>
 </aside>

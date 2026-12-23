@@ -31,7 +31,7 @@
                             </colgroup>
                             <thead>
                             <tr class="thead-default">
-                              <th>Content</th>
+                              <th><%= t('memos.content') %></th>
                               <th><%= t(:created_at, scope: [:activerecord, :attributes, :message]) %></th>
                               <th class="text-center"><%= t(:manage) %></th>
                             </tr>
@@ -40,7 +40,7 @@
                             <% unless @memos.empty? %>
                               <% @memos.each_with_index do |memo, index| %>
                                 <tr>
-                                  <td>content</td>
+                                  <td><%= t('memos.content') %></td>
                                   <td><%= memo.created_at %></td>
                                   <% if can?(:update, memo) or can?(:delete, memo) %>
                                     <td class="text-center">

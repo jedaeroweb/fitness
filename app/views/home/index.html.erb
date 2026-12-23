@@ -1,34 +1,26 @@
-<main id="home">
-  <section class="row">
-    <div class="col-12 col-xl-4">
-    <article class="card">
-      <h3 class="card-header">무료 사용</h3>
-      <ul class="card-body">
-        <li>기본기능</li>
-        <li>무료</li>
-        <li>회원 1000명까지 지원</li>
-      </ul>
-    </article>
-    </div>
-    <div class="col-12 col-xl-4">
-      <article class="card">
-      <h3 class="card-header">Special</h3>
-        <ul class="card-body">
-        <li>기본기능+지점기능+그룹기능+검색</li>
-        <li>월 3만원</li>
-        <li>회원 3000명까지 지원</li>
-      </ul>
-    </article>
-    </div>
-    <div class="col-12 col-xl-4">
-      <article class="card">
-      <h3 class="card-header">Premium</h3>
-      <ul class="card-body">
-        <li>기본기능+지점기능+그룹기능+검색</li>
-        <li>월 5만원</li>
-        <li>회원 무제한</li>
-      </ul>
-    </article>
-    </div>
-  </section>
-</main>
+<section class="hero">
+  <h1><%= t('front.hero') %></h1>
+  <p><%= t('front.lead') %></p>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <%= link_to t('front.start'), new_user_registration_path, class: 'btn btn-primary btn-lg' %>
+    <%= link_to t(:login), new_user_session_path, class: 'btn btn-outline-primary btn-lg' %>
+  </div>
+</section>
+<section>
+  <h2><%= t('front.pricing') %></h2>
+  <div class="plans">
+    <% [[:free, t('plans.no_charge'), t('plans.basic'), t('plans.members', count: number_with_delimiter(1_000))],
+        [:special, t('plans.monthly', price: number_to_currency(30_000)), t('plans.full'), t('plans.members', count: number_with_delimiter(3_000))],
+        [:premium, t('plans.monthly', price: number_to_currency(50_000)), t('plans.full'), t('plans.unlimited')]].each do |name, price, *features| %>
+      <article class="panel">
+        <h3><%= t("plans.names.#{name}") %></h3>
+        <p class="price"><%= price %></p>
+        <ul>
+          <% features.each do |feature| %>
+            <li><i class="material-icons" aria-hidden="true">check</i><%= feature %></li>
+          <% end %>
+        </ul>
+      </article>
+    <% end %>
+  </div>
+</section>

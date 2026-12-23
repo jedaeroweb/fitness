@@ -1,195 +1,113 @@
 en:
-  service_name: "SL Fitness"
+  new_counsel: "New counsel"
+  edit_counsel: "Edit counsel"
+  selected_user: "Selected members"
+  message_success_delete: "Successfully deleted."
+  message_success_create: "Successfully created."
+  message_success_update: "Successfully updated."
+  search_field: "Search field"
+  search_word: "Search word"
+  insert_search_word: "Please enter a search word"
+  select: "Select"
+  errors_prohibited_save: "%{count} error(s) prohibited this from being saved."
+  no_selected_user: "No member selected."
+  failed_to_load_list: "Failed to load the list."
+  phone_empty: "No phone"
+  token_empty: "No token"
+  service_name: "Jedaeroweb Fitness"
   hello: "Hello world"
 
   korean: '한국어'
   chineses: '汉语'
-  english: 'english'
+  english: 'English'
 
-  search : "search"
-  submit : "submit"
+  search : "Search"
+  submit : "Submit"
 
-  search_order : "search order"
-  search_user : "search user"
-  select_user : "select user"
-  access_card : "access card"
-  name : "name"
-  phone : "phone"
-  payment_n_total : "payment, total"
-  manage : "manage"
-  image : "image"
-  check : "check"
-  transaction_date : 'transaction date'
-  display : 'display'
-  no_display : 'no display'
+  search_order : "Order history"
+  search_user : "Search members"
+  select_user : "Select member"
+  access_card : "Access card"
+  name : "Name"
+  phone : "Phone"
+  payment_n_total : "Payment, total"
+  manage : "Manage"
+  image : "Image"
+  check : "Check"
+  transaction_date : 'Transaction date'
+  display : 'Display'
+  no_display : 'No display'
 
-  add_order : "add order"
-  order : "order"
-  product : "product"
-  price : "price"
-  quantity : "quantity"
-  cancel : "cancel"
-  cash : "cash"
-  credit : "credit"
-  point : "point"
-  total_price : "total price"
-  address : "address"
-  jedearoweb : 'jedearoweb'
-  payment_method : 'payment method'
-  total : 'total'
-  amount : 'amount'
+  add_order : "Add order"
+  order : "Order"
+  product : "Product"
+  price : "Price"
+  quantity : "Quantity"
+  cancel : "Cancel"
+  cash : "Cash"
+  credit : "Credit"
+  point : "Point"
+  total_price : "Total price"
+  address : "Address"
+  jedearoweb : "Jedaeroweb"
+  payment_method : 'Payment method'
+  total : 'Total'
+  amount : 'Amount'
 
-  login_first : "먼저 로그인 해주세요"
-  no_exists_order : "no exists order"
+  login_first : "Please log in first."
+  no_exists_order : "There is no order."
 
-  add : "add"
-  edit : "edit"
-  delete : "delete"
-  manage : 'manage'
+  add : "Add"
+  edit : "Edit"
+  delete : "Delete"
+  manage : 'Manage'
 
-  email :  "email"
-  password : "password"
-  login_p_email : "insert email, please"
-  login_p_password : "insert password, please"
-  login : "login"
-  logout : "logout"
-  remember_me : "remember me"
-  new_user: 'New user'
+  email :  "Email"
+  password : "Password"
+  login_p_email : "Please enter your email"
+  login_p_password : "Please enter your password"
+  login : "Log in"
+  logout : "Log out"
+  remember_me : "Remember me"
+  new_user: "New member"
   delete_user: 'Cancel membership'
 
-  all : 'all'
-  today : 'today'
-  week : 'week'
-  year : 'year'
-  all_period : 'all period'
-  current_month : 'current month'
-  next_month : 'next month'
+  all : 'All'
+  today : 'Today'
+  week : 'Week'
+  year : 'Year'
+  all_period : 'All period'
+  current_month : 'Current month'
+  next_month : 'Next month'
 
-  no_data : '해당 데이터가 없습니다.'
-  not_insert : '미입력'
-  there_are_n_accounts: "정산 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_orders: "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_points : "포인트가 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_users : "사용자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
-  there_are_n_operators : "관리자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
+  no_data : "No data."
+  not_insert : "Not set"
+  there_are_n_accounts: "Settlements: <strong class=\"mark\">%{count}</strong>"
+  there_are_n_orders: "Orders: <strong class=\"mark\">%{count}</strong>"
+  there_are_n_products : "Products: <strong class=\"mark\">%{count}</strong>"
+  there_are_n_product_categories : "Product categories: <strong class=\"mark\">%{count}</strong>"
+  there_are_n_points : "Points: <strong class=\"mark\">%{count}</strong>"
+  there_are_n_users : "Members: <strong class=\"mark\">%{count}</strong>"
+  there_are_n_operators : "Managers: <strong class=\"mark\">%{count}</strong>"
 
-  success_title : '처리되었습니다'
-  error_title : '죄송합니다'
-  login_page : '로그인 화면'
-  delete_confirm: '정말로삭제합니까?'
-  delete_cascade_confirm: "중대 경고!!\n이 항목을 삭제할 경우 이 항목뿐아니라 이 항목의 정보를 포함하는 모든 데이터가 삭제됩니다.\n그래도 진행하시겠습니까?"
+  success_title : "Done"
+  error_title : "Sorry"
+  login_page : "Log in"
+  delete_confirm: "Are you sure you want to delete this?"
+  delete_cascade_confirm: "Warning!\nDeleting this item also deletes all data that refers to it.\nDo you want to continue?"
 
-  link_list: 'go list'
-  link_new: 'new'
-  link_show: 'show detail'
+  link_list: "List"
+  link_new: 'New'
+  link_show: "Details"
 
-  devise:
-    confirmations:
-      confirmed: Your email address has been successfully confirmed.
-      new:
-        resend_confirmation_instructions: Resend confirmation instructions
-      send_instructions: You will receive an email with instructions for how to confirm your email address in a few minutes.
-      send_paranoid_instructions: If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes.
-    failure:
-      already_authenticated: You are already signed in.
-      inactive: Your account is not activated yet.
-      invalid: Invalid email or password.
-      last_attempt: You have one more attempt before your account is locked.
-      locked: Your account is locked.
-      not_found_in_database: Invalid email address or password.
-      timeout: Your session expired. Please sign in again to continue.
-      unauthenticated: You need to sign in or sign up before continuing.
-      unconfirmed: You have to confirm your email address before continuing.
-    mailer:
-      confirmation_instructions:
-        action: Confirm my account
-        greeting: Welcome %{recipient}!
-        instruction: 'You can confirm your account email through the link below:'
-        subject: Confirmation instructions
-      password_change:
-        greeting: Hello %{recipient}!
-        message: We're contacting you to notify you that your password has been changed.
-        subject: Password Changed
-      reset_password_instructions:
-        action: Change my password
-        greeting: Hello %{recipient}!
-        instruction: Someone has requested a link to change your password, and you can do this through the link below.
-        instruction_2: If you didn't request this, please ignore this email.
-        instruction_3: Your password won't change until you access the link above and create a new one.
-        subject: Reset password instructions
-      unlock_instructions:
-        action: Unlock my account
-        greeting: Hello %{recipient}!
-        instruction: 'Click the link below to unlock your account:'
-        message: Your account has been locked due to an excessive amount of unsuccessful sign in attempts.
-        subject: Unlock instructions
-    omniauth_callbacks:
-      failure: Could not authenticate you from %{kind} because "%{reason}".
-      success: Successfully authenticated from %{kind} account.
-    passwords:
-      edit:
-        change_my_password: Change my password
-        change_your_password: Change your password
-        confirm_new_password: Confirm new password
-        new_password: New password
-      new:
-        forgot_your_password: Forgot your password?
-        send_me_reset_password_instructions: Send me reset password instructions
-      no_token: You can't access this page without coming from a password reset email. If you do come from a password reset email, please make sure you used the full URL provided.
-      send_instructions: You will receive an email with instructions on how to reset your password in a few minutes.
-      send_paranoid_instructions: If your email address exists in our database, you will receive a password recovery link at your email address in a few minutes.
-      updated: Your password has been changed successfully. You are now signed in.
-      updated_not_active: Your password has been changed successfully.
-    registrations:
-      destroyed: Bye! Your account has been successfully cancelled. We hope to see you again soon.
-      edit:
-        are_you_sure: Are you sure?
-        cancel_my_account: Cancel my account
-        currently_waiting_confirmation_for_email: 'Currently waiting confirmation for: %{email}'
-        leave_blank_if_you_don_t_want_to_change_it: leave blank if you don't want to change it
-        title: Edit %{resource}
-        unhappy: Unhappy?
-        update: Update
-        we_need_your_current_password_to_confirm_your_changes: we need your current password to confirm your changes
-      new:
-        sign_up: Sign up
-      signed_up: Welcome! You have signed up successfully.
-      signed_up_but_inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
-      signed_up_but_locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-      signed_up_but_unconfirmed: A message with a confirmation link has been sent to your email address. Please follow the link to activate your account.
-      update_needs_confirmation: You updated your account successfully, but we need to verify your new email address. Please check your email and follow the confirm link to confirm your new email address.
-      updated: Your account has been updated successfully.
-    sessions:
-      already_signed_out: Signed out successfully.
-      new:
-        sign_in: Sign in
-      signed_in: Signed in successfully.
-      signed_out: Signed out successfully.
-    shared:
-      links:
-        back: Back
-        didn_t_receive_confirmation_instructions: Didn't receive confirmation instructions?
-        didn_t_receive_unlock_instructions: Didn't receive unlock instructions?
-        forgot_your_password: Forgot your password?
-        sign_in: Sign in
-        sign_in_with_provider: Sign in with %{provider}
-        sign_up: Sign up
-    unlocks:
-      new:
-        resend_unlock_instructions: Resend unlock instructions
-      send_instructions: You will receive an email with instructions for how to unlock your account in a few minutes.
-      send_paranoid_instructions: If your account exists, you will receive an email with instructions for how to unlock it in a few minutes.
-      unlocked: Your account has been unlocked successfully. Please sign in to continue.
 
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'
-      previous : 'pre'
-      last : 'last'
-      next : 'next'
-      first : 'first'
+      previous : 'Prev'
+      last : 'Last'
+      next : 'Next'
+      first : 'First'
   date:
     abbr_day_names:
       - Sun
@@ -340,11 +258,11 @@ en:
       format:
         delimiter: ! ','
         format: ! '%u%n'
-        precision: 2
+        precision: 0
         separator: .
         significant: false
         strip_insignificant_zeros: false
-        unit: $
+        unit: ₩
     format:
       delimiter: ! ','
       precision: 3
@@ -401,89 +319,94 @@ en:
       <<: *errors
   activerecord:
     models:
-      product_category: 'product category'
-      product: 'product'
-      order: 'order'
-      user: 'user'
-      account: 'account'
-      point : 'point'
-      operator : 'operator'
-      branch : 'branch'
+      product_category: 'Product category'
+      product: 'Product'
+      order: 'Order'
+      user: 'Member'
+      account: 'Settlement'
+      point : 'Point'
+      operator : 'Operator'
+      branch : 'Branch'
     attributes :
+      counsel :
+        title : 'Title'
+        registered_date : 'Counsel date'
+        complete : 'Complete'
+      counsel_content :
+        content : 'Content'
       company :
-        title : 'company'
+        title : 'Company'
       branch :
-        title : 'branch'
+        title : 'Branch'
       admin :
-        name : 'name'
-        email : 'email'
-        password : 'password'
-        password_confirmation : 'password confirmation'
-        password_confirmation : 'current password'
+        name : 'Name'
+        email : 'Email'
+        password : 'Password'
+        password_confirmation : 'Password confirmation'
       admin_picture :
-        picture : 'picture'
+        picture : 'Picture'
       operator :
-        name : ' name'
-        email : 'E-Mail'
-        password : 'password'
-        password_confirmation : 'password confirmation'
-        sign_in_count : 'sign in count'
-        enable : 'enable'
-        updated_at: 'updated at'
-        created_at: 'created at'
+        name : 'Name'
+        email : 'Email'
+        password : 'Password'
+        password_confirmation : 'Password confirmation'
+        sign_in_count : 'Sign in count'
+        enable : 'Enable'
+        updated_at: 'Updated at'
+        created_at: 'Created at'
       account :
-        account_category_id : 'account category'
-        user_id : 'user'
-        transaction_date : 'transaction date'
-        cash : 'cash'
-        credit : 'credit'
-        point : 'point'
-        updated_at : 'updated at'
-        created_at : 'created at'
+        account_category_id : 'Settlement category'
+        user_id : 'Member'
+        transaction_date : 'Transaction date'
+        cash : 'Cash'
+        credit : 'Credit'
+        point : 'Point'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       product_category :
-        title : 'product category'
-        order_no : 'order no'
-        products_count : 'products count'
-        display : 'display'
-        updated_at : 'updated at'
-        created_at : 'created at'
+        title : 'Product category'
+        order_no : 'Order no'
+        products_count : 'Products count'
+        display : 'Display'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       product :
-        product_category_id: 'product category'
-        title : 'title'
-        price : 'price'
-        order_no : 'order no'
-        display : 'display'
-        updated_at : 'updated at'
-        created_at : 'created at'
+        product_category_id: 'Product category'
+        title : 'Title'
+        price : 'Price'
+        order_no : 'Order no'
+        display : 'Display'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       product_picture :
-        picture : 'picture'
+        picture : 'Picture'
       point :
-        user_id : 'user'
-        point : 'point'
-        point_logs_count : 'point logs count'
-        updated_at : 'updated at'
-        created_at : 'created at'
+        user_id : 'Member'
+        point : 'Point'
+        point_logs_count : 'Point logs count'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       order :
-        user_id : 'user'
-        original_price : 'original price'
-        discount : 'discount'
-        price : 'price'
-        payment : 'payment'
-        transaction_date : 'transaction date'
-        updated_at : 'updated at'
-        created_at : 'created at'
+        user_id : 'Member'
+        original_price : 'Original price'
+        discount : 'Discount'
+        price : 'Price'
+        payment : 'Payment'
+        transaction_date : 'Transaction date'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
       user :
-        name : 'name'
-        phone : 'phone'
-        email : 'E-mail'
-        birthday : 'birthday'
-        address : 'address'
-        display : 'display'
-        updated_at : 'updated at'
-        created_at : 'created at'
+        name : 'Name'
+        phone : 'Phone'
+        email : 'Email'
+        birthday : 'Birthday'
+        address : 'Address'
+        display : 'Display'
+        updated_at : 'Updated at'
+        created_at : 'Created at'
     errors:
       models :
         user :
           attributes :
             login_id :
-              not_found : '해당 이메일이 존재하지 않습니다'
+              not_found : 'does not exist'

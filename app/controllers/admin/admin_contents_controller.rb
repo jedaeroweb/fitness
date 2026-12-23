@@ -21,7 +21,7 @@ class Admin::AdminContentsController < Admin::AdminController
 
     respond_to do |format|
       if @admin_content.save
-        format.html { redirect_to [:admin, @admin_content.admin], notice: t(:message_success_create) }
+        format.html { redirect_to admin_employee_path(@admin_content.admin), notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @admin_content }
       else
         if params[:admin_id].present?
@@ -46,7 +46,7 @@ class Admin::AdminContentsController < Admin::AdminController
 
     @admin_content.destroy
     respond_to do |format|
-      format.html { redirect_to admin_admin_path(admin_id), notice: 'User was successfully destroyed.' }
+      format.html { redirect_to admin_employee_path(admin_id), notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

@@ -10,6 +10,6 @@ class Admin::PreparedMessageContentsController < Admin::AdminController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_prepared_message_content
-    @prepared_message_content = PreparedMessageContent.find(params[:id])
+    @prepared_message_content = PreparedMessageContent.joins(:prepared_message).where(prepared_messages: { branch_id: session[:branch_id] }).find(params[:id])
   end
 end

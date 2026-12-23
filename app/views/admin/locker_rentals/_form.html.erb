@@ -1,53 +1,49 @@
-<div class="col-12 col-xl-9">
-  <%= form_with(model: [:admin, locker_rental]) do |form| %>
-    <article class="row">
-      <h3 class="col-12"><%= t(:locker_rental) %></h3>
-      <div class="col-12">
-        <div class="card course_info">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-12 form-group">
-                <%= form.fields_for :orders_products do |op| %>
-                  <%= op.label :product_id %>
-                  <%= op.select :product_id, options_from_collection_for_select(Locker.joins(:product).select('products.*,lockers.*').where(:enable => true).all, 'product_id', 'title'),{:include_blank => t('select_facility')}, { :class => "form-control" } %>
-                <% end  %>
-              </div>
-            </div>
+<%= form_with(model: [:admin, locker_rental], data: { controller: 'payment' }) do |form| %>
+  <%= form.hidden_field :user_id, value: user&.id, data: { sale_form_target: 'userId' } if locker_rental.new_record? %>
+  <%= hidden_field_tag :member, 1, id: nil if params[:member].present? %>
+  <%= render 'admin/sales/errors', sale: locker_rental %>
+  <article class="mb-3">
+    <h3><%= t('locker_rentals.titles.locker_info') %></h3>
+    <div class="card locker_info">
+      <div class="card-body">
+        <%= form.label :locker_id %>
+        <%= render layout: 'admin/sales/picked_field', locals: { text: @picked&.dig(:locker), label: LockerRental.human_attribute_name(:locker_id) } do %>
+          <%= form.collection_select :locker_id, @lockers, :id, :title, {}, class: 'form-control', data: { locker_rental_form_target: 'locker', action: 'locker-rental-form#refresh' } %>
+        <% end %>
+      </div>
+    </div>
+  </article>
+  <div class="row">
+    <article class="col-12 col-xl-6 col-xxl-5 mb-3">
+      <h3><%= t('locker_rentals.titles.rental_info') %></h3>
+      <div class="card">
+        <div class="card-body"><div class="row">
+          <div class="col-12 form-group">
+            <%= form.label :no %>
+            <%= render layout: 'admin/sales/picked_field', locals: { text: @picked&.dig(:no), label: LockerRental.human_attribute_name(:no) } do %>
+              <%= form.select :no, locker_no_options(locker, locker_rental.start_date, locker_rental.end_date, except: locker_rental, selected: locker_rental.no || 0), {}, class: 'form-control', data: { locker_rental_form_target: 'no' } %>
+            <% end %>
           </div>
-        </div>
+          <div class="col-12 form-group">
+            <%= form.label :quantity %>
+            <%= form.number_field :quantity, min: 1, max: 200, required: true, class: 'form-control', data: { sale_form_target: 'quantity', action: 'change->sale-form#changePeriod' } %>
+          </div>
+          <div class="col-12 form-group">
+            <%= form.label :start_date %>
+            <%= form.date_field :start_date, required: true, class: 'form-control', data: { sale_form_target: 'startDate', locker_rental_form_target: 'startDate', action: 'change->sale-form#changePeriod' } %>
+          </div>
+          <div class="col-12 form-group">
+            <%= form.label :end_date %>
+            <%= form.date_field :end_date, required: true, class: 'form-control', data: { sale_form_target: 'endDate', locker_rental_form_target: 'endDate', action: 'change->locker-rental-form#refresh' } %>
+          </div>
+        </div></div>
       </div>
     </article>
-    <div class="row mt-3">
-      <article class="col-12 col-xl-6 col-xxl-5">
-        <h3><%= t(:locker_rental) %></h3>
-        <div class="card">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-12 col-lg-6 form-group">
-                <%= form.label :no %>
-                <%= form.number_field :no, {:class => "form-control",min:1,default:1,max:100 } %>
-              </div>
-              <div class="col-12 form-group">
-                <%= form.label :quantity %>
-                <%= form.number_field :quantity, :class => "form-control" %>
-              </div>
-              <div class="col-12 form-group">
-                <%= form.label :start_date %>
-                <%= form.date_field :start_date, :class => "form-control" %>
-              </div>
-              <div class="col-12 form-group">
-                <%= form.label :end_date %>
-                <%= form.date_field :end_date, :class => "form-control" %>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <%= render :partial => 'layouts/form_account',locals: {f: form}  %>
-    </div>
-    <%= render :partial => 'admin/order_contents/form_content', locals: {f: form} %>
-    <div class="form-submit mt-3">
-      <%= form.submit :class => 'btn btn-primary btn-block btn-lg' %>
-    </div>
-  <% end %>
-</div>
+    <%= render 'admin/sales/price_fields', form: form, sale: locker_rental, title: t('locker_rentals.titles.price_info'), unit_price: locker.price %>
+  </div>
+  <%= render 'admin/sales/memo', form: form, sale: locker_rental %>
+  <div class="form-submit mt-3">
+    <%= form.submit t(locker_rental.new_record? ? 'locker_rentals.actions.rent' : 'locker_rentals.actions.edit'), class: 'btn btn-primary btn-block btn-lg', disabled: user.nil? && locker_rental.new_record?, data: { sale_form_target: 'submit' } %>
+    <%= link_to t(:link_list), (params[:member].present? && user ? admin_home_locker_rentals_path(user) : admin_locker_rentals_path(locker_id: locker.id)), class: 'btn btn-secondary btn-lg' %>
+  </div>
+<% end %>

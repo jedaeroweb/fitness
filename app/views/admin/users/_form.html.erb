@@ -1,8 +1,8 @@
 <%= form_with(model: [:admin, user], data: { turbo: false }) do |form| %>
   <% if user.errors.any? %>
     <div id="error_explanation" class="alert alert-danger">
-      <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-      <h2><%= pluralize(user.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
+      <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="<%= t(:close) %>"></button>
+      <h2><%= t(:errors_prohibited_save, count: user.errors.count) %></h2>
       <ul>
         <% user.errors.full_messages.each do |msg| %>
           <li>
@@ -12,21 +12,16 @@
       </ul>
     </div>
   <% end %>
-  <% if session[:premium] %>
-  <% unless Group.where(:branch_id => session[:branch_id], :enable => true).count.zero? %>
+  <% groups = can?(:read, Group) ? Group.where(branch_id: session[:branch_id], enable: true).order(id: :desc) : Group.none %>
+  <% if groups.any? %>
     <div class="card">
       <div class="card-body">
-        <div class="row">
-          <div class="col-12">
-            <%= form.fields_for :user_group do |ug| %>
-              <%= ug.label :group_id %>
-              <%= ug.select :group_id, options_from_collection_for_select(Group.where(:branch_id => session[:branch_id], :enable => true).order('id desc'), 'id', 'title', user.user_group.group_id), { :include_blank => t(:select_group) }, { :class => "form-control" } %>
-            <% end %>
-          </div>
-        </div>
+        <%= form.fields_for :user_group, include_id: false do |ug| %>
+          <%= ug.label :group_id %>
+          <%= ug.collection_select :group_id, groups, :id, :title, { include_blank: t(:select_group) }, { class: 'form-control' } %>
+        <% end %>
       </div>
     </div>
-  <% end %>
   <% end %>
   <div class="card mt-3">
     <div class="card-body">
@@ -75,11 +70,11 @@
         <div class="row">
           <div class="col-12 col-md-6 col-xl-4 form-group">
             <%= ua.label :visit_route, class: "form-label" %>
-            <%= ua.select :visit_route_id, options_from_collection_for_select(VisitRoute.where(enable: true).all, 'id', 'title', @user.user_additional.visit_route_id), { :include_blank => '방문경로 선택' }, { :class => "form-control" } %>
+            <%= ua.select :visit_route_id, options_from_collection_for_select(VisitRoute.where(enable: true).all, 'id', 'title', @user.user_additional.visit_route_id), { :include_blank => t(:select_visit_route) }, { :class => "form-control" } %>
           </div>
           <div class="col-12 col-md-6 col-xl-4 form-group">
             <%= ua.label :job, class: "form-label" %>
-            <%= ua.select :job_id, options_from_collection_for_select(Job.where(enable: true).all, 'id', 'title', @user.user_additional.job_id), { :include_blank => '직업 선택' }, { :class => "form-control" } %>
+            <%= ua.select :job_id, options_from_collection_for_select(Job.where(enable: true).all, 'id', 'title', @user.user_additional.job_id), { :include_blank => t(:select_job) }, { :class => "form-control" } %>
           </div>
           <div class="col-12 col-md-6 col-xl-4 form-group">
             <%= ua.label :company, class: "form-label" %>
@@ -97,7 +92,8 @@
       </div>
     </div>
   </div>
-  <%= render :partial => 'admin/user_contents/form_content', locals: { f: form } %>
+  <%# 수정할 때는 메모 게시판에서 따로 고친다. %>
+  <%= render 'admin/user_contents/form_content', f: form if form.object.new_record? %>
   <div class="d-grid mt-3">
     <%= form.submit t(:save), class: "btn btn-primary btn-lg" %>
   </div>

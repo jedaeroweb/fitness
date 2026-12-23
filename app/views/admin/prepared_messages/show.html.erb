@@ -1,27 +1,13 @@
-<div id="show-prepared-message">
-  <div class="row">
-    <h2 class="col-12"><%=t(:show_message) %></h2>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <h3 class="card-header"><%= @prepared_message.title %></h3>
-        <div class="card-body">
-          <div>
-            <label><%= t(:content, scope: [:activerecord, :attributes, :prepared_message]) %></label>
-            <p><%= @prepared_message.prepared_message_content.content %></p>
-          </div>
-        </div>
-      </div>
+<section id="show-prepared-message" class="catalog catalog-form">
+  <%= link_to admin_prepared_messages_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:prepared_message_list) %><% end %>
+  <article class="card info-card">
+    <div class="card-header">
+      <h2><i class="material-icons" aria-hidden="true">drafts</i><%= @prepared_message.title %></h2>
+      <%= render 'tools', prepared_message: @prepared_message %>
     </div>
-  </div>
-  <div class="row mt-3">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_prepared_messages_path, class: 'btn btn-secondary' %>
+    <div class="card-body">
+      <p class="message-text"><%= @prepared_message.prepared_message_content.content %></p>
+      <small class="text-body-secondary"><%= get_dt_format(@prepared_message.created_at) %></small>
     </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%= link_to t(:edit), edit_admin_prepared_message_path(@prepared_message), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_prepared_message_path(@prepared_message), class: 'btn btn-danger' %>
-    </div>
-  </div>
-</div>
+  </article>
+</section>

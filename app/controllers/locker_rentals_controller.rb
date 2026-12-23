@@ -34,7 +34,7 @@ class LockerRentalsController < ApplicationController
 
     respond_to do |format|
       if @rent.save
-        format.html { redirect_to @rent, notice: 'Gg was successfully created.' }
+        format.html { redirect_to @rent, notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @rent }
       else
         format.html { render :new }
@@ -48,7 +48,7 @@ class LockerRentalsController < ApplicationController
   def update
     respond_to do |format|
       if @rent.update(rent_params)
-        format.html { redirect_to @rent, notice: 'User was successfully updated.' }
+        format.html { redirect_to @rent, notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @rent }
       else
         format.html { render :edit }
@@ -62,7 +62,7 @@ class LockerRentalsController < ApplicationController
   def destroy
     @rent.destroy
     respond_to do |format|
-      format.html { redirect_to rents_url, notice: 'User was successfully destroyed.' }
+      format.html { redirect_to rents_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

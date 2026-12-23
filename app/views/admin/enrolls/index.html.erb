@@ -1,84 +1,25 @@
 <section id="enrolls">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="float-start"><%= t(:enroll_list) %></h2>
-      <div class="float-end">
-        <p class="summary">
-          <span id="list_count" style="display:none"><%= @enroll_count %></span>
-          <%= raw t(:there_are_n_enrolls, count: @enroll_count) %>
-        </p>
-      </div>
-    </div>
-    <div class="col-12">
-      <table class="table table-bordered table-hover">
-        <colgroup>
-          <col style="width:100px">
-          <col>
-          <col>
-          <col>
-          <col>
-          <col>
-          <col>
-          <col>
-          <% if can?(:update, Enroll) or can?(:delete, Enroll) %>
-            <col<%= manage_width(Enroll) %>>
-          <% end %>
-        </colgroup>
-        <thead class="thead-default">
-        <tr>
-          <th><%= t(:order_no, scope: [:activerecord, :attributes, :facility]) %></th>
-          <th><%= t(:title, scope: [:activerecord, :attributes, :facility]) %></th>
-          <th class="text-center"><%= t(:gender, scope: [:activerecord, :attributes, :facility]) %></th>
-          <th class="text-center"><%= t(:quantity, scope: [:activerecord, :attributes, :facility]) %></th>
-          <th class="text-center"><%= t(:start_no, scope: [:activerecord, :attributes, :facility]) %></th>
-          <th class="text-center"><%= t(:use_not_set, scope: [:activerecord, :attributes, :facility]) %></th>
-          <th class="text-center"><%= t(:price, scope: [:activerecord, :attributes, :facility]) %></th>
-          <th class="text-center"><%= t(:memo, scope: [:activerecord, :attributes, :facility]) %></th>
-          <th class="text-center"><%= t(:manage) %></th>
-        </tr>
-        </thead>
-        <tbody>
-        <% unless @enrolls.empty? %>
-          <% @enrolls.each_with_index do |enroll, index| %>
-            <tr>
-              <td><%= facility.order_no %></td>
-              <td><%= link_to facility.product.title, admin_facility_path(facility) %></td>
-              <td class="text-right"><%= facility.gender %></td>
-              <td class="text-right"><%= facility.quantity %></td>
-              <td class="text-right"><%= facility.start_no %></td>
-              <td class="text-right">
-              </td>
-              <td class="text-right"><%= facility.product.price %></td>
-              <td class="text-center">memo</td>
-              <% if can?(:update, facility) or can?(:delete, facility) %>
-                <td class="text-center">
-                  <% if can? :update, facility %>
-                    <%= link_to edit_admin_facility_path(facility), :class => "btn btn-secondary" do %>
-                      <%= t(:edit) %>
-                    <% end %>
-                  <% end %>
-                  <% if can? :delete, facility %>
-                    <%= link_to admin_facility_path(facility), :method => :delete, :data => { :confirm => t(:delete_cascade_confirm) }, :class => "btn btn-danger" do %>
-                      <%= t(:delete) %>
-                    <% end %>
-                  <% end %>
-                </td>
-              <% end %>
-            </tr>
-          <% end %>
-        <% else %>
-          <tr>
-            <td colspan="9" class="text-center"><%=t(:no_data) %></td>
-          </tr>
+  <% if @categories.any? %>
+    <nav class="sub-nav mt-0 mb-3" aria-label="<%= t('catalog.category') %>">
+      <ul class="nav nav-pills">
+        <% tabs = [[t(:all), 'all', nil], *@categories.map { |category| [category.title, category.id.to_s, @category_counts[category.id].to_i] }] %>
+        <% tabs << [t('catalog.no_category'), 'none', @category_counts[nil]] if @category_counts.key?(nil) %>
+        <% tabs.each do |title, value, count| %>
+          <% active = (@category || 'all') == value %>
+          <li class="nav-item">
+            <%= link_to admin_enrolls_path(category: value), class: ['nav-link', { active: active }], 'aria-current': ('page' if active) do %><%= title %><% if count %> <small><%= number_with_delimiter(count) %></small><% end %><% end %>
+          </li>
         <% end %>
-        </tbody>
-      </table>
-      <%= paginate @enrolls %>
-    </div>
-    <% if can? :create, Enroll %>
-    <div class="col-12">
-      <%= link_to t(:add), new_admin_enroll_path, :class => "btn btn-primary" %>
-    </div>
-    <% end %>
+      </ul>
+    </nav>
+  <% end %>
+  <div class="d-flex align-items-center justify-content-between mb-2">
+    <h2 class="list-title"><%= t(:enroll_list) %></h2>
+    <p class="summary mb-0"><%= raw t(:there_are_n_enrolls, count: @enroll_count) %></p>
   </div>
+  <%= render 'list', enrolls: @enrolls, show_user: true %>
+  <div class="mt-3"><%= paginate @enrolls %></div>
+  <% if can? :create, Enroll %>
+    <%= link_to t(:new_enroll), new_admin_enroll_path, class: 'btn btn-primary' %>
+  <% end %>
 </section>

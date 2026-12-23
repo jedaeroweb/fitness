@@ -1,7 +1,10 @@
-<main id="pts">
-  <ul class="row">
-    <% @pts.each do |pt| %>
-      <li class="col-12 col-md-6 col-lg-4 col-xxl-3"><%=pt.title %></li>
-    <% end  %>
-  </ul>
-</main>
+<% content_for :title, t('front.header.enrolls') %>
+<h1><%= t('front.header.enrolls') %></h1>
+<div class="panel">
+  <% if @pts.empty? %>
+    <p class="muted mb-0"><%= t('front.no_enrolls') %></p>
+  <% else %>
+    <%= render 'list', enrolls: @pts %>
+  <% end %>
+</div>
+<div class="mt-3"><%= paginate @pts %></div>

@@ -1,10 +1,11 @@
 class ApplicationController < ActionController::Base
+  include Authentication
+
   protect_from_forgery with: :exception
   layout :layout
 
-  before_action :set_title
   before_action :set_locale
-  before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :set_title
 
   def set_title
     if user_signed_in?
@@ -24,7 +25,7 @@ class ApplicationController < ActionController::Base
   end
 
   rescue_from CanCan::AccessDenied do |exception|
-    session["user_return_to"] = request.fullpath
+    session[:user_return_to] = request.fullpath if request.get?
     redirect_to new_user_session_path, :notice => t(:login_first)
   end
 
@@ -39,14 +40,5 @@ class ApplicationController < ActionController::Base
     else
       return 'application'
     end
-  end
-
-  protected
-
-  def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up) { |u| u.permit(:login_id, :password,
-                                                               :password_confirmation, :remember_me, :photo, :photo_cache, :remove_photo).except(:roles_admin__attributes) }
-    devise_parameter_sanitizer.permit(:account_update) { |u| u.permit(:login_id, :password,
-                                                                      :password_confirmation, :current_password, :photo, :photo_cache, :remove_photor) }
   end
 end

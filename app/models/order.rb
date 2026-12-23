@@ -18,6 +18,11 @@ class Order < ApplicationRecord
   accepts_nested_attributes_for :accounts, allow_destroy: true
   accepts_nested_attributes_for :order_content, allow_destroy: true, :reject_if => lambda { |c| c[:content].blank? }
 
+  # 할인을 뺀 실제 판매가격
+  def sell_price
+    total_price - total_discount
+  end
+
   private
 
   def default_values

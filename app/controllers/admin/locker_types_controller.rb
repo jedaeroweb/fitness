@@ -33,7 +33,7 @@ class Admin::LockerTypesController < Admin::AdminController
 
     respond_to do |format|
       if @locker_type.save
-        format.html { redirect_to admin_locker_type_path(@locker_type), notice: 'locker type was successfully created.' }
+        format.html { redirect_to admin_locker_type_path(@locker_type), notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @locker_type }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -47,7 +47,7 @@ class Admin::LockerTypesController < Admin::AdminController
   def update
     respond_to do |format|
       if @locker_type.update(locker_type_params)
-        format.html { redirect_to admin_locker_type_path(@locker_type), notice: 'locker type was successfully updated.' }
+        format.html { redirect_to admin_locker_type_path(@locker_type), notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @locker_type }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -61,7 +61,7 @@ class Admin::LockerTypesController < Admin::AdminController
   def destroy
     @locker_type.destroy
     respond_to do |format|
-      format.html { redirect_to admin_locker_types_url, notice: 'locker type was successfully destroyed.' }
+      format.html { redirect_to admin_locker_types_url, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

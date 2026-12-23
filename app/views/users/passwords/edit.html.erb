@@ -1,19 +1,20 @@
-<section id="sl_change_password" class="col-12">
-  <h2>비밀번호 변경</h2>
-  <%= form_for(resource, :as => resource_name, :url => password_path(resource_name), :html => {:method => :put }) do |f| %>
-    <%= devise_error_messages! %>
-    <%= f.hidden_field :reset_password_token %>
-    <div class="form-group">
-      <%= f.label :password %><br />
-      <%= f.password_field :password, :class=>'form-control input-lg',:required=>'required' %>
-    </div>
-    <div class="form-group">
-      <%= f.label :password_confirmation %><br />
-      <%= f.password_field :password_confirmation, :class=>'form-control input-lg',:required=>'required' %>
-    </div>
-    <div class="form-group actions">
-      <%= f.submit '비밀번호 변경',:class=>'btn btn-lg btn-primary' %>
-    </div>
-  <% end %>
-	<%= render :partial => 'users/shared/links' %>
+<% content_for :title, t('auth.passwords.change') %>
+<section id="sl_change_password">
+  <div class="narrow">
+    <h1><%= t('auth.passwords.change') %></h1>
+    <%= form_with scope: :user, url: user_password_path(token: params[:token]), method: :put do |f| %>
+      <%= render 'users/shared/error_messages', resource: @user %>
+      <div class="panel mb-3">
+        <div>
+          <%= f.label :password, t(:password), class: 'form-label' %>
+          <%= f.password_field :password, class: 'form-control form-control-lg mb-3', required: true, maxlength: 72, autocomplete: 'new-password' %>
+          <%= f.label :password_confirmation, t('auth.passwords.confirmation'), class: 'form-label' %>
+          <%= f.password_field :password_confirmation, class: 'form-control form-control-lg', required: true, maxlength: 72, autocomplete: 'new-password' %>
+        </div>
+      </div>
+      <div class="d-grid">
+        <%= f.submit t('auth.passwords.change'), class: 'btn btn-lg btn-primary' %>
+      </div>
+    <% end %>
+  </div>
 </section>

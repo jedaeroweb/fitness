@@ -1,81 +1,62 @@
 class Admin::UserContentsController < Admin::AdminController
   before_action :set_user_content, only: [:show, :edit, :update, :destroy]
 
-  # GET /user_contents/new
+  # GET /user_contents/new?user_id=1
   def new
-    @user_content = UserContent.new
-
-    if params[:user_id].present?
-      @user = User.where(:id => params[:user_id], :enable => true).first
-    end
+    @user_content = UserContent.new(user: branch_users.find(params[:user_id]))
   end
 
   # GET /user_contents/1
-  # GET /user_contents/1.json
   def show
   end
 
-
-  # POST /user_content
-  # POST /user_content.json
-  def create
-    @user_content = UserContent.new(user_content_params)
-
-    respond_to do |format|
-      if @user_content.save
-        format.html { redirect_to [:admin, @user_content.user], notice: t(:message_success_create) }
-        format.json { render :show, status: :created, location: @user_content }
-      else
-        if params[:user_id].present?
-          @user = User.where(:id => params[:user_id], :enable => true).first
-        end
-
-        format.html { render action: 'new' }
-        format.json { render json: @user_content.errors, status: :unprocessable_entity }
-      end
-    end
-  end
-
-
+  # GET /user_contents/1/edit
   def edit
   end
 
+  # POST /user_contents
+  def create
+    @user_content = UserContent.new(user: branch_users.find(params.require(:user_content)[:user_id]), content: user_content_params[:content])
 
-  # PATCH/PUT /notices/1
-  # PATCH/PUT /notices/1.json
-  def update
-    respond_to do |format|
-      if @notice.update(notice_params)
-        format.html { redirect_to [:admin, @notice], notice: t(:message_success_update) }
-        format.json { render :show, status: :ok, location: @notice }
-      else
-        format.html { render action: 'edit' }
-        format.json { render json: @notice.errors, status: :unprocessable_entity }
-      end
+    if @user_content.save
+      redirect_to memos_path, notice: t(:message_success_create)
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
-  # DELETE /user_content/1
-  # DELETE /user_content/1.json
-  def destroy
-    user_id=@user_content.user_id
-
-    @user_content.destroy
-    respond_to do |format|
-      format.html { redirect_to admin_user_path(user_id), notice: 'user_content was successfully destroyed.' }
-      format.json { head :no_content }
+  # PATCH/PUT /user_contents/1
+  def update
+    if @user_content.update(user_content_params)
+      redirect_to memos_path, notice: t(:message_success_update)
+    else
+      render :edit, status: :unprocessable_entity
     end
+  end
+
+  # DELETE /user_contents/1
+  def destroy
+    @user_content.destroy!
+    redirect_to memos_path, status: :see_other, notice: t(:message_success_delete)
   end
 
   private
 
+  def memos_path
+    admin_home_memos_path(@user_content.user_id)
+  end
+
+  def branch_users
+    User.where(branch_id: session[:branch_id], enable: true)
+  end
+
   # Use callbacks to share common setup or constraints between actions.
   def set_user_content
-    @user_content = UserContent.find(params[:id])
+    @user_content = UserContent.joins(:user).where(users: { branch_id: session[:branch_id] }).readonly(false).find(params[:id])
   end
 
   # Only allow a list of trusted parameters through.
   def user_content_params
-    params.require(:user_content).permit(:user_id, :content, :enable)
+    params.require(:user_content).permit(:content)
   end
 end

@@ -1,17 +1,16 @@
-<div class="row">
-  <nav class="col-12 sub-nav mb-3">
-    <ul class="nav nav-pills">
-      <li class="nav-item"><%= link_to t(:default_info), admin_user_path(@user), class: get_nav_active_class(['index','show','edit']) %></li>
-      <li class="nav-item"><%= link_to t(:enroll, scope: [:activerecord, :models]), admin_home_enrolls_path(@user), class: get_nav_active_class('enrolls') %></li>
-      <li class="nav-item"><%= link_to t(:stop_order), admin_home_stops_path(@user), class: get_nav_active_class('stops') %></li>
-      <li class="nav-item"><%= link_to t(:locker_rental, scope: [:activerecord, :models]), admin_home_locker_rentals_path(@user), class: get_nav_active_class('locker_rentals') %></li>
-      <li class="nav-item"><%= link_to t(:sports_wear_rental, scope: [:activerecord, :models]), admin_home_sports_wear_rentals_path(@user), class: get_nav_active_class('sports_wear_rentals') %></li>
-      <li class="nav-item"><%= link_to t(:check_in, scope: [:activerecord, :models]), admin_home_check_ins_path(@user), class: get_nav_active_class('check_ins') %></li>
-      <li class="nav-item"><%= link_to t(:account, scope: [:activerecord, :models]), admin_home_accounts_path(@user), class: get_nav_active_class('accounts') %></li>
-      <li class="nav-item"><%= link_to t(:body_index), admin_home_body_indexes_path(@user), class: get_nav_active_class('body_indexes') %></li>
-      <li class="nav-item"><%= link_to t(:memo), admin_home_memos_path(@user), class: get_nav_active_class('memos') %></li>
-      <li class="nav-item"><%= link_to t(:reservation, scope: [:activerecord, :models]), admin_home_reservations_path(@user), class: get_nav_active_class('reservations') %></li>
-      <li class="nav-item"><%= link_to t(:message, scope: [:activerecord, :models]), admin_home_messages_path(@user), class: get_nav_active_class('messages') %></li>
-    </ul>
-  </nav>
-</div>
+<% model = ->(name) { t(name, scope: [:activerecord, :models]) } %>
+<nav class="sub-nav person-tabs" aria-label="<%= t(:user_detail) %>">
+  <ul>
+    <%= person_tab 'person', t(:default_info), admin_user_path(@user, list_params), 'index', 'show', 'edit', 'update' %>
+    <%= person_tab 'fitness_center', model[:enroll], admin_home_enrolls_path(@user, list_params), 'enrolls' %>
+    <%= person_tab 'pause_circle_outline', t(:stop_order), admin_home_stops_path(@user, list_params), 'stops' %>
+    <%= person_tab 'lock', model[:locker_rental], admin_home_locker_rentals_path(@user, list_params), 'locker_rentals' %>
+    <%= person_tab 'checkroom', model[:sports_wear_rental], admin_home_sports_wear_rentals_path(@user, list_params), 'sports_wear_rentals' %>
+    <%= person_tab 'meeting_room', model[:check_in], admin_home_check_ins_path(@user, list_params), 'check_ins' %>
+    <%= person_tab 'payments', model[:account], admin_home_accounts_path(@user, list_params), 'accounts' %>
+    <%= person_tab 'monitor_weight', t(:body_index), admin_home_body_indexes_path(@user, list_params), 'body_indexes' %>
+    <%= person_tab 'sticky_note_2', t(:memo), admin_home_memos_path(@user, list_params), 'memos' %>
+    <%= person_tab 'event', model[:reservation], admin_home_reservations_path(@user, list_params), 'reservations' %>
+    <%= person_tab 'chat', model[:message], admin_home_messages_path(@user, list_params), 'messages' %>
+  </ul>
+</nav>

@@ -35,7 +35,7 @@ class Admin::JobsController < Admin::AdminController
         format.html { redirect_to [:admin, @job], notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @job }
       else
-        format.html { render action: 'new' }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @job.errors, status: :unprocessable_entity }
       end
     end
@@ -46,10 +46,10 @@ class Admin::JobsController < Admin::AdminController
   def update
     respond_to do |format|
       if @job.update(job_params)
-        format.html { redirect_to admin_job_path(@job), notice: 'User was successfully updated.' }
+        format.html { redirect_to admin_job_path(@job), notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @job }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @job.errors, status: :unprocessable_entity }
       end
     end
@@ -60,7 +60,7 @@ class Admin::JobsController < Admin::AdminController
   def destroy
     @job.destroy
     respond_to do |format|
-      format.html { redirect_to admin_jobs_url, notice: 'Job was successfully destroyed.' }
+      format.html { redirect_to admin_jobs_url, status: :see_other, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

@@ -1,21 +1,8 @@
-<article class="user-search row mt-3">
-  <div class="col-12">
-    <div class="card p-3">
-    <%= form_with(url: admin_path, method: 'get') do |form| %>
-      <div class="row">
-        <div class="col-6  form-group">
-          <%= select_tag :search_field, options_for_select([[t(:name), 'name'], [t(:phone), 'phone']],params[:search_field]), { :class => 'form-control form-control-sm', :required => 'required' } %>
-        </div>
-        <div class="col-6 form-group">
-          <div class="input-group">
-            <%= search_field_tag :search_word,params[:search_word], { :class => 'form-control form-control-sm', :placeHolder => t(:search_word), :required => 'required' } %>
-            <span class="input-group-btn">
-              <%= form.submit t(:search), :class => 'btn btn-primary btn-sm' %>
-            </span>
-          </div>
-        </div>
-    <% end %>
-  </div>
+<%= render layout: 'admin/people/search', locals: { url: admin_root_path, name: 'member_search', open: true, top: render('admin/users/group_tabs') } do %>
+  <% if my_users_available? %>
+    <div class="form-check mt-2 mb-0">
+      <%= check_box_tag nil, 1, my_users_only?, id: 'people_search_mine', class: 'form-check-input', autocomplete: 'off', data: { action: 'auto-submit#remember', auto_submit_cookie_param: my_users_cookie } %>
+      <%= label_tag 'people_search_mine', t('people.only_mine'), class: 'form-check-label' %>
     </div>
-  </div>
-</article>
+  <% end %>
+<% end %>

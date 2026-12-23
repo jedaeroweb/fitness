@@ -54,6 +54,15 @@
         })
     }
 
+    // 관리자 바닥글의 밝은/어두운 전환 버튼
+    document.addEventListener('click', event => {
+        if (!event.target.closest('[data-theme-toggle]')) return
+
+        const theme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark'
+        setStoredTheme(theme)
+        setTheme(theme)
+    })
+
     // Listen for system theme changes
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
         const storedTheme = getStoredTheme()

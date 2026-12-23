@@ -1,0 +1,12 @@
+<section id="searches">
+  <h2 class="di-title"><%= t(:search, scope: 'activerecord.models') %></h2>
+  <%= render 'search_form' %>
+  <% if searched? %>
+    <div id="search_not_ready" class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+      <i class="material-icons" aria-hidden="true">construction</i>
+      <span class="flex-grow-1"><%= t('searches.not_ready') %></span>
+      <%= link_to t('searches.reset'), admin_searches_path, class: 'btn btn-sm btn-warning flex-shrink-0' %>
+    </div>
+  <% end %>
+  <%= render 'list' %>
+</section>

@@ -1,12 +1,12 @@
-<section id="show-temp-user" class="container">
-  <div class="row">
-    <h2 class="col-12"><%= t(:show_temp_user) %></h2>
-  </div>
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @temp_user.errors, :notice => notice, :alert => alert } %>
-  </div>
-  <div class="col-12">
-    <div class="sl_view_bottom">
+<section id="show-temp-user">
+  <div class="card">
+    <h3 class="card-header"><%= @temp_user.name %></h3>
+    <div class="card-body">
+      <p><%= t(:phone) %>: <%= add_hyphen(@temp_user.phone) %></p>
+      <% if @temp_user.counsel&.enable? %>
+        <p><%= t(:counsel, scope: [:activerecord, :models]) %>: <%= link_to @temp_user.counsel.title, admin_counsel_path(@temp_user.counsel) %></p>
+      <% end %>
     </div>
   </div>
+  <div class="mt-3"><%= link_to t(:link_list), admin_counsels_path, class: 'btn btn-secondary' %></div>
 </section>

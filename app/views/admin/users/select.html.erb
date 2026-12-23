@@ -1,57 +1,59 @@
 <% if params[:popup].present? %>
-  <div class="sl-modal" data-controller="user-select">
+  <div class="sl-modal" data-controller="user-select"
+       data-user-select-multiple-value="<%= params[:multiple].present? %>"
+       data-user-select-type-value="<%= params[:type] %>"
+       data-user-select-messages-value="<%= { no_selected_user: t(:no_selected_user), failed_to_load_list: t(:failed_to_load_list), phone_empty: t(:phone_empty), token_empty: t(:token_empty), remove: t(:delete) }.to_json %>">
     <div class="modal-header">
       <h3 class="modal-title"><%= t(:select_user) %></h3>
-      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
     </div>
     <div class="modal-body">
-  <% else %>
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-  <% end %>
-<%= form_with(url: 'admin/users/select', html: { id: 'user-select-search'}) do |form| %>
-  <%= hidden_field_tag :message_type, params[:message_type] %>
+<% else %>
+  <div class="container" data-controller="user-select"
+       data-user-select-multiple-value="<%= params[:multiple].present? %>"
+       data-user-select-type-value="<%= params[:type] %>"
+       data-user-select-messages-value="<%= { no_selected_user: t(:no_selected_user), failed_to_load_list: t(:failed_to_load_list), phone_empty: t(:phone_empty), token_empty: t(:token_empty), remove: t(:delete) }.to_json %>">
+    <div class="row">
+      <div class="col-12">
+<% end %>
+<%= form_with(url: admin_user_select_path, method: :get, local: true, html: { id: 'user-select-search' }, data: { turbo: false, action: 'submit->user-select#search' }) do |form| %>
+  <%= hidden_field_tag :type, params[:type] %>
+  <%= hidden_field_tag :multiple, params[:multiple] if params[:multiple].present? %>
   <div class="card">
     <div class="card-header">
       <h3 class="float-start"><%= t(:search_user) %></h3>
-      <div class="float-end buttons" style="cursor:pointer">
-        <i class="material-icons">keyboard_arrow_up</i>
-      </div>
     </div>
     <div class="card-body">
       <div class="row">
         <div class="form-group col-4">
-          <label for="s_search_field"><%= t(:search_field) %></label>
-          <%= select_tag :search_field, options_for_select([[t(:name), 'name'], [t(:phone), 'phone']], params[:search_field]), { :class => 'form-control', 'id' => 'su-search-field', :required => 'required' } %>
+          <label for="su-search-field"><%= t(:search_field) %></label>
+          <%= select_tag :search_field, options_for_select([[t(:name), 'name'], [t(:phone), 'phone']], params[:search_field]), { :class => 'form-control', 'id' => 'su-search-field' } %>
         </div>
         <div class="form-group col-8">
-          <label for="s_search_word"><%= t(:search_word) %></label>
+          <label for="su-search-word"><%= t(:search_word) %></label>
           <div class="input-group">
             <input type="search" id="su-search-word" name="search_word"
                    value="<%= params[:search_word] %>" class="form-control"
                    placeholder="<%= t(:insert_search_word) %>"/>
-            <span class="input-group-btn">
-      <%= form.submit :value => t(:search), :class => "btn btn-primary btn-block" %>
-      </span>
+            <%= form.submit t(:search), :class => "btn btn-primary", :name => nil %>
           </div>
         </div>
       </div>
     </div>
   </div>
 <% end %>
+<div data-user-select-target="list">
   <%= render :partial => 'select_user' %>
-
-  <% if params[:popup].present? %>
+</div>
+<% if params[:popup].present? %>
     </div>
     <div class="modal-footer">
-      <%= button_tag t(:select), class: 'btn btn-primary btn-block', data: { action: "click->user-select#selectUsers" } %>
+      <%= button_tag t(:select), type: 'button', class: 'btn btn-primary btn-block', data: { action: "click->user-select#selectUsers" } %>
     </div>
   </div>
-  <% else %>
-    <%= button_tag t(:select), class: 'btn btn-primary btn-block btn-lg', data: { action: "click->user-select#selectUsers" } %>
+<% else %>
+        <%= button_tag t(:select), type: 'button', class: 'btn btn-primary btn-block btn-lg', data: { action: "click->user-select#selectUsers" } %>
+      </div>
     </div>
-    </div>
-    </div>
-  <% end %>
-
+  </div>
+<% end %>

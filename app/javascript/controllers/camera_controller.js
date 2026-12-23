@@ -1,6 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+    static values = { unavailable: String }
     static targets = [
         "video",
         "canvas",
@@ -34,7 +35,7 @@ export default class extends Controller {
 
     startCamera() {
         if (!navigator.mediaDevices?.getUserMedia) {
-            alert("카메라장치에 접근할 수 없습니다.")
+            alert(this.unavailableValue)
             return
         }
 
