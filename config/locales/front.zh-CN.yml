@@ -4,10 +4,43 @@ zh-CN:
       admin: "管理员"
       enrolls: "我的课程"
       account: "%{name}"
-    hero: "健康的一天，从这里开始"
-    lead: "课程、储物柜和出入记录，一站式管理。"
-    start: "立即开始"
-    pricing: "使用费用"
+    hero: "健身房运营，一个系统全搞定"
+    seo_title: "健身房会员管理系统，免费开始使用 | Jedaeroweb 健身"
+    signup_title: "免费注册健身房管理系统"
+    lead: "会员、销售、储物柜、私教预约、咨询和短信发送，都在一处管理。专为健身房打造的会员管理系统（CRM），告别零散的表格和手写账本。"
+    start: "免费开始使用"
+    signup_lead: "填写健身房信息后即可进入管理页面。%{count} 名会员以内免费。"
+    start_plan: "申请 %{plan} 并开始使用"
+    signup: "健身房注册"
+    submit: "开始使用"
+    paid_note: "付费套餐在确认申请后生效，在此之前可以直接使用免费套餐。"
+    plan_options:
+      free: "免费（0 韩元，1,000 名会员以内）"
+      special: "Special（每月 30,000 韩元，3,000 名会员以内）"
+      premium: "Premium（每月 50,000 韩元，会员数量不限）"
+    free_badge: "%{count} 名会员以内免费"
+    free_note: "月费为 0，无需安装，打开浏览器即可使用。"
+    features_title: "健身房运营所需的功能，一应俱全"
+    features:
+      members:
+        title: "会员管理"
+        body: "在一个页面查看每位会员的联系方式、课程、出入记录和备注。"
+      sales:
+        title: "课程与销售管理"
+        body: "报名和付款一并记录，谁买了什么、花了多少都有据可查。"
+      lockers:
+        title: "储物柜管理"
+        body: "使用中、已到期、故障的储物柜一目了然，可直接分配或更换。"
+      reservations:
+        title: "私教与课程预约"
+        body: "按日、周、月查看每位教练的日程，并记录爽约。"
+      counsels:
+        title: "咨询管理"
+        body: "记录到店和电话咨询，指定负责人，跟进到报名。"
+      messages:
+        title: "短信与推送"
+        body: "向会员发送续费提醒和通知，常用内容可以保存。"
+    pricing: "免费开始，随健身房成长再升级"
     hello: "%{name}，您好"
     enrolls: "使用中的课程"
     lockers: "使用中的储物柜"
@@ -24,3 +57,13 @@ zh-CN:
     view_all: "查看全部"
     have_account: "已经是会员？"
     no_account: "还不是会员？"
+  activemodel:
+    models:
+      center_signup: "免费注册"
+    attributes:
+      center_signup:
+        center: "健身房名称"
+        name: "姓名"
+        email: "邮箱"
+        password: "密码"
+        plan: "套餐"

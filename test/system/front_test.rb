@@ -16,6 +16,22 @@ class FrontSystemTest < ApplicationSystemTestCase
     execute_script("localStorage.setItem('theme', 'light')")
     visit root_path
     shot 'landing'
+    assert_selector '.plans .selected', count: 1
+    assert_selector '.plans .plan-free.selected .btn-primary'
+    %w[premium special].each do |plan|
+      find(".plan-#{plan} .price").click
+      assert_selector ".plans .plan-#{plan}.selected .btn-primary"
+      assert_selector '.plans .selected', count: 1
+      assert_selector '.plans .btn-primary', count: 1
+      assert_current_path root_path
+    end
+    sleep 0.3 # 색이 다 바뀐 뒤에 찍는다.
+    shot 'plan_special'
+    click_link 'Special 신청하고 시작하기'
+    assert_selector '#user_plan'
+    assert_equal 'special', find('#user_plan').value
+    shot 'signup'
+    visit root_path
     find('[data-theme-toggle]').click
     assert_selector 'html[data-bs-theme=dark]'
     shot 'landing_dark'

@@ -30,7 +30,8 @@ class ApplicationController < ActionController::Base
   end
 
   def set_locale
-    I18n.locale = params[:locale] || session[:locale] || I18n.default_locale
+    # 없는 언어를 주면 무시한다.
+    I18n.locale = [params[:locale], session[:locale]].find { |locale| locale.to_s.in?(I18n.available_locales.map(&:to_s)) } || I18n.default_locale
     session[:locale] = I18n.locale
   end
 

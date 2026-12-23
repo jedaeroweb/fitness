@@ -5,6 +5,7 @@ zh-CN:
     delete_used: '有 %{count} 名会员选择了此项，删除后其信息中将显示为空。'
     edit_company: '修改公司信息'
     plan: '使用套餐'
+    plan_requested: "已申请 %{plan} 套餐。确认后生效，在此之前使用免费套餐。"
     branch_count: '分店数'
     remove_picture: '删除图片'
     picture_hint: '显示在左上角公司名称旁边。可上传 10MB 以内的 jpg、png、gif 文件。'

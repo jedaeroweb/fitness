@@ -1,50 +1,24 @@
+# 회원이 직접 적는 오늘 몸무게
 class UserWeightsController < ApplicationController
   load_and_authorize_resource
-  before_action :set_user_weight, only: [:show, :edit, :create, :update, :destroy]
 
-  # GET /Users/new
+  # GET /user_weights/new
   def new
   end
 
-  # GET /Users/1/edit
-  def edit
-  end
-
-  # POST /Users
-  # POST /Users.json
+  # POST /user_weights
   def create
-    respond_to do |format|
-      if @user.update(user_weight_params)
-        format.html { redirect_to root_path, notice: t(:message_success_update) }
-        format.json { render :show, status: :ok, location: @user }
-      else
-        format.html { render :edit }
-        format.json { render json: @user.errors, status: :unprocessable_entity }
-      end
-    end
-  end
+    @user_weight = current_user.user_weights.new(user_weight_params)
 
-  # PATCH/PUT /Users/1
-  # PATCH/PUT /Users/1.json
-  def update
-    respond_to do |format|
-      if @user.update(user_weight_params)
-        format.html { redirect_to @user, notice: t(:message_success_update) }
-        format.json { render :show, status: :ok, location: @user }
-      else
-        format.html { render :edit }
-        format.json { render json: @user.errors, status: :unprocessable_entity }
-      end
+    if @user_weight.save
+      redirect_to root_path, status: :see_other, notice: t(:message_success_create)
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
   private
-  # Use callbacks to share common setup or constraints between actions.
-  def set_user_weight
-    @user = User.find(current_user.id)
-  end
 
-  # Only allow a list of trusted parameters through.
   def user_weight_params
     params.require(:user_weight).permit(:weight)
   end

@@ -9,10 +9,7 @@ en:
     error_reports: Branch change requests
     counsel_requests: App enquiries
     user_stop_requests: App pause requests
-    products: Products
-    product_categories: Product categories
     branches: Branches
-    centers: Centers
     permissions: Permissions
     roles: Roles
     role_permissions: Role permissions

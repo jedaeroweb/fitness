@@ -1,7 +1,13 @@
 class Admin::AdminController < ApplicationController
+  include Admin::BranchGuard
+
+  # 관리자 화면은 검색에 나오지 않게 한다.
+  before_action -> { response.set_header('X-Robots-Tag', 'noindex, nofollow') }
+
   #load_and_authorize_resource except: [:create]
   load_and_authorize_resource
   before_action :set_branch_setting
+  before_action :guard_branch
   helper_method :current_admin, :admin_signed_in?
 
   def current_admin

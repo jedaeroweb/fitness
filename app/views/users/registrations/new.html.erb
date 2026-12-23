@@ -1,16 +1,23 @@
-<% content_for :title, t(:sign) %>
+<% content_for :title, t('front.signup_title') %>
+<% content_for :description, t('front.signup_lead', count: number_with_delimiter(1_000)) %>
 <div class="narrow">
-  <h1><%= t(:sign) %></h1>
+  <h1><%= t('front.signup') %></h1>
+  <p class="muted"><%= t('front.signup_lead', count: number_with_delimiter(1_000)) %></p>
   <div class="panel">
-    <%= form_for @user, as: :user, url: user_registration_path do |f| %>
-      <%= render 'users/shared/error_messages', resource: @user %>
-      <% [[:name, :text_field, t(:user_name), 'name'], [:email, :email_field, t(:email), 'username'], [:password, :password_field, t(:password), 'new-password']].each do |field, type, label, autocomplete| %>
+    <%= form_for @signup, as: :user, url: user_registration_path do |f| %>
+      <%= render 'users/shared/error_messages', resource: @signup %>
+      <div class="mb-3">
+        <%= f.label :plan, CenterSignup.human_attribute_name(:plan), class: 'form-label' %>
+        <%= f.select :plan, ServiceLevel::PLANS.values.map { |plan| [t("front.plan_options.#{plan}"), plan] }, {}, class: 'form-select form-control-lg', 'aria-describedby': 'plan_note' %>
+        <p id="plan_note" class="form-text mb-0"><%= t('front.paid_note') %></p>
+      </div>
+      <% [[:center, :text_field, CenterSignup.human_attribute_name(:center), 'organization'], [:name, :text_field, t(:user_name), 'name'], [:email, :email_field, t(:email), 'username'], [:password, :password_field, t(:password), 'new-password']].each do |field, type, label, autocomplete| %>
         <div class="mb-3">
           <%= f.label field, label, class: 'form-label' %>
           <%= f.public_send type, field, class: 'form-control form-control-lg', required: true, autocomplete: autocomplete %>
         </div>
       <% end %>
-      <%= f.submit t(:sign), class: 'btn btn-lg btn-primary w-100' %>
+      <%= f.submit t('front.submit'), class: 'btn btn-lg btn-primary w-100' %>
     <% end %>
   </div>
   <p class="narrow-links"><%= t('front.have_account') %> <%= link_to t(:login), new_user_session_path %></p>

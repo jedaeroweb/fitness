@@ -44,6 +44,8 @@ class User < ApplicationRecord
   has_one :user_group, dependent: :destroy
   has_one :user_unique_number, dependent: :destroy
   has_one :group, through: :user_group
+  has_one :user_height, dependent: :destroy
+  has_many :user_weights, dependent: :destroy
   has_many :sessions, dependent: :destroy
   has_many :orders, dependent: :nullify
   has_many :accounts, dependent: :nullify

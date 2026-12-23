@@ -1,4 +1,5 @@
 class Admin::AdminContentsController < Admin::AdminController
+  guard_params :admin_id
   before_action :set_admin_content, only: [:show, :edit, :update, :destroy]
 
   # GET /user_content/new

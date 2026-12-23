@@ -4,10 +4,43 @@ en:
       admin: "Admin"
       enrolls: "My enrollments"
       account: "%{name}"
-    hero: "Start a healthier day here"
-    lead: "One place for your enrollments, lockers and visits."
-    start: "Get started"
-    pricing: "Plans"
+    hero: "Run your whole gym from one program"
+    seo_title: "Gym Management Software, Free to Start | Jedaeroweb Fitness"
+    signup_title: "Sign up for free gym software"
+    lead: "Members, sales, lockers, PT bookings, inquiries and messages. Gym management software (CRM) that replaces scattered spreadsheets and paper ledgers."
+    start: "Start for free"
+    signup_lead: "Enter your gym details and go straight to the admin screen. Free for up to %{count} members."
+    start_plan: "Apply for %{plan} and start"
+    signup: "Sign up your gym"
+    submit: "Get started"
+    paid_note: "Paid plans start once we confirm your request. Until then you can use the free plan right away."
+    plan_options:
+      free: "Free (no charge, up to 1,000 members)"
+      special: "Special (30,000 won per month, up to 3,000 members)"
+      premium: "Premium (50,000 won per month, unlimited members)"
+    free_badge: "Free for up to %{count} members"
+    free_note: "No monthly fee. Nothing to install, it runs in your browser."
+    features_title: "Everything you need to run your gym"
+    features:
+      members:
+        title: "Members"
+        body: "See contact details, enrollments, visits and notes for each member on one screen."
+      sales:
+        title: "Enrollments and sales"
+        body: "Record enrollments and payments together, so you know who bought what and for how much."
+      lockers:
+        title: "Lockers"
+        body: "See which lockers are in use, expired or broken, then assign or move them right away."
+      reservations:
+        title: "PT and class bookings"
+        body: "View each trainer's schedule by day, week or month, and record no-shows."
+      counsels:
+        title: "Inquiries"
+        body: "Log visits and calls, assign a staff member and follow through to sign-up."
+      messages:
+        title: "Texts and push messages"
+        body: "Send renewal reminders and notices to members, and save the messages you use often."
+    pricing: "Start free, upgrade as your gym grows"
     hello: "Hello, %{name}"
     enrolls: "Active enrollments"
     lockers: "Lockers in use"
@@ -24,3 +57,13 @@ en:
     view_all: "View all"
     have_account: "Already a member?"
     no_account: "Not a member yet?"
+  activemodel:
+    models:
+      center_signup: "Sign-up"
+    attributes:
+      center_signup:
+        center: "Gym name"
+        name: "Name"
+        email: "Email"
+        password: "Password"
+        plan: "Plan"

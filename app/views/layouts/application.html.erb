@@ -2,8 +2,7 @@
 <html lang="<%= I18n.locale %>">
 <head>
   <meta charset="utf-8">
-  <title><%= [content_for(:title), t(:service_name)].compact_blank.join(' - ') %></title>
-  <meta name="description" content="<%= t(:service_name) %>">
+  <%= render 'layouts/seo' %>
   <meta name="author" content="Sleeping-Lion">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <%= render 'layouts/theme_script' %>

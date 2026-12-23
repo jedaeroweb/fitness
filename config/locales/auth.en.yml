@@ -23,7 +23,9 @@ en:
       current_password: "Current password"
       current_password_help: "Required to save your changes."
       save: "Save"
-      signed_up: "You have signed up successfully."
+      signed_up: "You're signed up. You can start managing your gym now."
+      signed_up_paid: "You're signed up and we received your %{plan} request. You can use the free plan until it is confirmed."
+      rate_limited: "Too many sign-up attempts. Please try again later."
       updated: "Your account has been updated successfully."
       destroyed: "Your account has been successfully cancelled."
     oauth:

@@ -53,6 +53,11 @@ module Admin::PeopleHelper
     end
   end
 
+  # 키, 몸무게. 175.0 은 175 로 보여준다.
+  def body_number(value)
+    number_with_precision(value, precision: 1, strip_insignificant_zeros: true)
+  end
+
   # 카드 제목 오른쪽의 아이콘 버튼
   def card_tool(icon, label, path, **options)
     link_to tag.i(icon, class: 'material-icons', 'aria-hidden': true), path, title: label, 'aria-label': label, **options

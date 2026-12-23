@@ -7,6 +7,7 @@ module Admin::ProductCatalog
   LIST_PARAMS = %i[category search_word page].freeze
 
   included do
+    guard_params :product_category_id
     before_action :set_item, only: %i[show edit update destroy]
     helper_method :model_class, :catalog_params, :cards?
   end

@@ -9,10 +9,7 @@ zh-CN:
     error_reports: 分店修改申请
     counsel_requests: App 咨询
     user_stop_requests: App 停课申请
-    products: 商品管理
-    product_categories: 商品分类管理
     branches: 分店管理
-    centers: 中心管理
     permissions: 权限管理
     roles: 角色管理
     role_permissions: 角色权限管理

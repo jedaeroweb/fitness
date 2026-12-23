@@ -1,19 +1,20 @@
 class Users::RegistrationsController < ApplicationController
   before_action :redirect_if_authenticated, only: [:new, :create]
   before_action :require_authentication, only: [:edit, :update, :destroy]
+  rate_limit to: 10, within: 1.hour, only: :create,
+             with: -> { redirect_to new_user_registration_path, alert: t('auth.registrations.rate_limited') }
 
+  # 헬스클럽 운영자의 무료 가입. 회원은 관리자가 등록한다.
   def new
-    @user = User.new
+    @signup = CenterSignup.new(plan: ServiceLevel::PLANS.values.include?(params[:plan]) ? params[:plan] : 'free')
   end
 
   def create
-    @user = User.new(sign_up_params)
-    # 빈 비밀번호는 has_secure_password가 조용히 무시하므로 직접 막는다.
-    @user.errors.add(:password, :blank) if @user.password.blank?
+    @signup = CenterSignup.new(sign_up_params)
 
-    if @user.errors.empty? && @user.save
-      start_new_session_for @user
-      redirect_to root_path, notice: t('auth.registrations.signed_up'), status: :see_other
+    if @signup.save
+      start_new_session_for @signup.user
+      redirect_to admin_root_path, notice: t(@signup.paid_plan? ? 'auth.registrations.signed_up_paid' : 'auth.registrations.signed_up', plan: t("plans.names.#{@signup.plan}")), status: :see_other
     else
       render :new, status: :unprocessable_entity
     end
@@ -58,7 +59,7 @@ class Users::RegistrationsController < ApplicationController
   end
 
   def sign_up_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation)
+    params.require(:user).permit(:center, :name, :email, :password, :plan)
   end
 
   def account_update_params

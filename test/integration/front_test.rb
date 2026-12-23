@@ -16,7 +16,11 @@ class FrontTest < ActionDispatch::IntegrationTest
     get root_path
     assert_select '.site-header .logo[href="/"]', '제대로웹 헬스'
     assert_equal %w[로그인 회원가입], css_select('.site-header nav a').map(&:text)
+    assert_select '.hero .free-badge', '회원 1,000명까지 무료'
+    assert_select '.features .panel', 6
     assert_select '.plans .panel', 3
+    assert_select '.plans .plan-free a[href=?]', new_user_registration_path, '무료로 시작하기'
+    %w[special premium].each { |plan| assert_select '.plans a[href=?]', new_user_registration_path(plan: plan), "#{plan.capitalize} 신청하고 시작하기" }
     assert_select '.site-footer [data-theme-toggle]'
     assert_equal %w[ko en zh-CN], css_select('.language-menu a').map { |a| a['hreflang'] }
     assert_equal '/users/login?locale=en', (get(new_user_session_path) && css_select('.language-menu a[hreflang=en]').first['href'])

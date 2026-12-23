@@ -1,18 +1,33 @@
+<% content_for :full_title, t('front.seo_title') %>
+<%= software_json_ld %>
 <section class="hero">
+  <strong class="free-badge"><%= t('front.free_badge', count: number_with_delimiter(1_000)) %></strong>
   <h1><%= t('front.hero') %></h1>
   <p><%= t('front.lead') %></p>
   <div class="d-flex flex-wrap justify-content-center gap-2">
     <%= link_to t('front.start'), new_user_registration_path, class: 'btn btn-primary btn-lg' %>
     <%= link_to t(:login), new_user_session_path, class: 'btn btn-outline-primary btn-lg' %>
   </div>
+  <p class="free-note"><%= t('front.free_note') %></p>
 </section>
 <section>
+  <h2><%= t('front.features_title') %></h2>
+  <div class="features">
+    <% { members: 'people', sales: 'receipt_long', lockers: 'lock', reservations: 'event', counsels: 'support_agent', messages: 'chat' }.each do |name, icon| %>
+      <article class="panel">
+        <h3><i class="material-icons" aria-hidden="true"><%= icon %></i><%= t("front.features.#{name}.title") %></h3>
+        <p><%= t("front.features.#{name}.body") %></p>
+      </article>
+    <% end %>
+  </div>
+</section>
+<section id="pricing">
   <h2><%= t('front.pricing') %></h2>
-  <div class="plans">
+  <div class="plans" data-controller="plan-select">
     <% [[:free, t('plans.no_charge'), t('plans.basic'), t('plans.members', count: number_with_delimiter(1_000))],
         [:special, t('plans.monthly', price: number_to_currency(30_000)), t('plans.full'), t('plans.members', count: number_with_delimiter(3_000))],
         [:premium, t('plans.monthly', price: number_to_currency(50_000)), t('plans.full'), t('plans.unlimited')]].each do |name, price, *features| %>
-      <article class="panel">
+      <article class="panel plan-<%= name %> <%= 'selected' if name == :free %>" data-plan-select-target="plan" data-action="click->plan-select#select focusin->plan-select#select">
         <h3><%= t("plans.names.#{name}") %></h3>
         <p class="price"><%= price %></p>
         <ul>
@@ -20,7 +35,13 @@
             <li><i class="material-icons" aria-hidden="true">check</i><%= feature %></li>
           <% end %>
         </ul>
+        <% if name == :free %>
+          <%= link_to t('front.start'), new_user_registration_path, class: 'btn btn-primary w-100' %>
+        <% else %>
+          <%= link_to t('front.start_plan', plan: t("plans.names.#{name}")), new_user_registration_path(plan: name), class: 'btn btn-outline-primary w-100' %>
+        <% end %>
       </article>
     <% end %>
   </div>
+  <p class="muted mt-3 mb-0"><%= t('front.paid_note') %></p>
 </section>

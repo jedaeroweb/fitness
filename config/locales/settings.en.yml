@@ -5,6 +5,7 @@ en:
     delete_used: 'Members who use this: %{count}. It will appear blank in their information after deletion.'
     edit_company: 'Edit company'
     plan: 'Plan'
+    plan_requested: "You applied for the %{plan} plan. It starts once confirmed, and you are on the free plan until then."
     branch_count: 'Branches'
     remove_picture: 'Delete image'
     picture_hint: 'Shown next to the company name at the top left. jpg, png or gif, up to 10MB.'

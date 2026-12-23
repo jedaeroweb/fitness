@@ -2,12 +2,13 @@
 <div class="narrow">
 <h1><%= t(:enter_my_info) %></h1>
 <div>
-  <%= form_with(model: [@user_weight]) do |form| %>
+  <%= form_with(model: @user_weight) do |form| %>
+    <%= render 'users/shared/error_messages', resource: @user_weight %>
     <article class="panel mb-3">
       <div>
         <div class="form-group">
           <%= form.label :weight %>
-          <%= form.select :weight, options_for_select((40..150).to_a.map{|s| ["#{s}Kg", s]}),{}, { :class => "form-control" } %>
+          <%= form.select :weight, options_for_select((40..150).to_a.map{|s| ["#{s}Kg", s]}, (@user_weight.weight || current_user.user_weights.order(:created_at, :id).last&.weight)&.round),{}, { :class => "form-control" } %>
         </div>
       </div>
     </article>

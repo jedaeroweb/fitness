@@ -1,4 +1,5 @@
 class Admin::SportsWearRentalsController < Admin::OrdersController
+  guard_params :user_id, :product_id, :admin_id
   before_action :set_sports_wear_rental, only: [:show, :edit, :update, :destroy]
 
   # GET /Users

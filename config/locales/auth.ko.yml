@@ -23,7 +23,9 @@ ko:
       current_password: "현재 비밀번호"
       current_password_help: "정보를 변경하려면 입력하세요."
       save: "저장"
-      signed_up: "회원가입이 완료되었습니다."
+      signed_up: "가입이 완료되었습니다. 이제 센터를 관리해 보세요."
+      signed_up_paid: "가입이 완료되었습니다. %{plan} 신청을 받았습니다. 확인될 때까지 무료 상품으로 사용하실 수 있습니다."
+      rate_limited: "가입 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요."
       updated: "당신의 계정을 성공적으로 업데이트 하였습니다."
       destroyed: "계정이 성공적으로 제거 되었습니다."
     oauth:

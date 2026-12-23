@@ -1,1 +1,5 @@
-# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+# 관리자, 로그인 화면은 noindex 로 검색에서 뺀다. 여기서 막으면 검색엔진이 noindex 를 읽지 못한다.
+User-agent: *
+Disallow:
+
+Sitemap: https://fitness.jedaeroweb.co.kr/sitemap.xml

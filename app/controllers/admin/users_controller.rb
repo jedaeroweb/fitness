@@ -3,6 +3,7 @@ class Admin::UsersController < Admin::AdminController
   include Admin::PeopleList
   include Admin::MemberSummary
 
+  guard_params :admin_id
   before_action :set_user, only: [:show, :edit, :update]
   before_action :set_members, only: [:pick]
 

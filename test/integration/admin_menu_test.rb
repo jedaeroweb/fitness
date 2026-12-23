@@ -12,7 +12,7 @@ class AdminMenuTest < ActionDispatch::IntegrationTest
   test 'super administrator sees every item and existing screens open' do
     log_in create_admin(@branch)
     get admin_counsels_path
-    assert_select '#main-menu .sub-menu a', 21
+    assert_select '#main-menu .sub-menu a', 18
     assert_select '#main-menu details[open]', 0
     assert_select '#main-menu .translation_missing', 0
 
@@ -121,7 +121,7 @@ class AdminMenuTest < ActionDispatch::IntegrationTest
     log_in create_admin(@branch, role: 'reader')
     get admin_counsels_path
     links = css_select('#main-menu .sub-menu a').map { |a| a['href'].delete_prefix('/admin/') }
-    assert_equal %w[notices error_reports counsel_requests user_stop_requests products], links
+    assert_equal %w[notices error_reports counsel_requests user_stop_requests], links
   end
 
   private

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_150000) do
   create_table "account_categories", force: :cascade do |t|
     t.string "title", null: false
     t.integer "accounts_count", default: 0, null: false
@@ -180,6 +180,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "requested_service_level_id"
+    t.index ["requested_service_level_id"], name: "index_companies_on_requested_service_level_id"
     t.index ["service_level_id"], name: "index_companies_on_service_level_id"
   end
 
@@ -775,6 +777,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
     t.index ["user_id"], name: "index_user_groups_on_user_id"
   end
 
+  create_table "user_heights", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.float "height", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_heights_on_user_id", unique: true
+  end
+
   create_table "user_pictures", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "picture", null: false
@@ -795,6 +806,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
     t.integer "user_id", null: false
     t.string "unique_number", limit: 60, null: false
     t.index ["user_id"], name: "index_user_unique_numbers_on_user_id"
+  end
+
+  create_table "user_weights", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.float "weight", null: false
+    t.datetime "created_at", null: false
+    t.index ["user_id", "created_at"], name: "index_user_weights_on_user_id_and_created_at"
   end
 
   create_table "users", force: :cascade do |t|

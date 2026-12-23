@@ -50,9 +50,6 @@ module Admin::MenuHelper
       [:error_reports, 'view_headline', true],
       [:counsel_requests, 'call_split', true],
       [:user_stop_requests, 'call_split', true],
-      [:products, 'local_grocery_store', can?(:read, Product)],
-      [:product_categories, 'local_grocery_store', can?(:read, ProductCategory)],
-      [:centers, 'device_hub', super_admin],
       [:permissions, 'device_hub', super_admin],
       [:roles, 'device_hub', super_admin],
       [:role_permissions, 'device_hub', super_admin],
@@ -70,6 +67,6 @@ module Admin::MenuHelper
   def setting_menu_items
     return [] unless current_admin.settings_manager?
 
-    [([:company, 'business'] if can?(:manage, Company)), *Admin::SettingsHelper::SETTING_ICONS].compact
+    [([:company, 'business'] if can?(:manage, Company)), *Admin::SettingsHelper::SETTING_ICONS.select { |name, _| can?(:read, name.to_s.classify.constantize) }].compact
   end
 end

@@ -1,4 +1,5 @@
 class Admin::UserPicturesController < Admin::AdminController
+  guard_params :user_id
   before_action :set_user_picture, only: [:show, :destroy]
 
 

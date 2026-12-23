@@ -14620,3 +14620,93 @@ html {
   overflow-wrap: anywhere;
   color: var(--admin-text);
 }
+
+/* 신체정보. 선 색은 두 테마의 카드 배경에서 잘 보이는지 확인한 값이다. */
+.body-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.body-value strong {
+  color: var(--admin-strong);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.body-value small {
+  margin-left: 0.2rem;
+  color: var(--admin-text);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.body-value + form {
+  margin-top: 1rem;
+}
+
+.weight-chart {
+  --chart-line:#0b5ed7;
+  position: relative;
+  min-height: 260px;
+  touch-action: pan-y;
+}
+.weight-chart:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+.weight-chart svg {
+  display: block;
+}
+.weight-chart text {
+  fill: var(--admin-text);
+  font-size: 12px;
+}
+.weight-chart .end {
+  fill: var(--admin-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+.weight-chart .grid {
+  stroke: var(--bs-border-color);
+  opacity: 0.6;
+}
+.weight-chart .cross {
+  stroke: var(--admin-text);
+}
+.weight-chart .weight {
+  fill: none;
+  stroke: var(--chart-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.weight-chart .dot {
+  fill: var(--chart-line);
+  stroke: var(--bs-secondary-bg);
+  stroke-width: 2;
+}
+
+[data-bs-theme=dark] .weight-chart {
+  --chart-line:#4a94ee;
+}
+
+.weight-chart-tip {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.375rem;
+  background: var(--admin-panel);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.weight-chart-tip strong {
+  display: block;
+  color: var(--admin-strong);
+}
+.weight-chart-tip span {
+  color: var(--admin-text);
+  font-size: 0.8rem;
+}

@@ -6,6 +6,9 @@
     </div>
     <div class="card-body">
       <%= render 'plan', level: @company.service_level if @company.service_level %>
+      <% if @company.requested_service_level %>
+        <p class="alert alert-info"><%= t('settings.plan_requested', plan: t("plans.names.#{@company.requested_service_level.plan}")) %></p>
+      <% end %>
       <dl class="info-list">
         <%= info_item Company.human_attribute_name(:title), @company.title %>
         <%= info_item Company.human_attribute_name(:picture), (image_tag(@company.company_picture.picture.small_thumb.url, alt: '', class: 'company-picture') if @company.company_picture) %>

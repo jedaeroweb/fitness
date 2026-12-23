@@ -5,6 +5,7 @@ ko:
     delete_used: '이 항목을 고른 회원이 %{count}명 있습니다. 삭제하면 그 회원의 정보에서 비어 보입니다.'
     edit_company: '회사정보 수정'
     plan: '사용상품'
+    plan_requested: "%{plan} 상품을 신청했습니다. 확인되면 적용되며, 그 전까지는 무료 상품으로 사용합니다."
     branch_count: '지점 수'
     remove_picture: '이미지 삭제'
     picture_hint: '왼쪽 위의 회사 이름 옆에 나옵니다. jpg, png, gif 파일을 10MB까지 올릴 수 있습니다.'

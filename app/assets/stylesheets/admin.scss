@@ -809,3 +809,30 @@ html {scroll-padding-top:4.75rem}
   h3 {margin-top:0}
   .prepared-content {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:.5rem 0 .75rem;white-space:pre-line;overflow-wrap:anywhere;color:var(--admin-text)}
 }
+
+/* 신체정보. 선 색은 두 테마의 카드 배경에서 잘 보이는지 확인한 값이다. */
+.body-value {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;
+  strong {color:var(--admin-strong);font-size:1.75rem;line-height:1.2}
+  small {margin-left:.2rem;color:var(--admin-text);font-size:1rem;font-weight:400}
+  + form {margin-top:1rem}
+}
+.weight-chart {
+  --chart-line:#0b5ed7;
+  position:relative;min-height:260px;touch-action:pan-y;
+  &:focus-visible {outline:2px solid var(--admin-accent);outline-offset:4px;border-radius:.25rem}
+  svg {display:block}
+  text {fill:var(--admin-text);font-size:12px}
+  .end {fill:var(--admin-strong);font-size:13px;font-weight:700}
+  .grid {stroke:var(--bs-border-color);opacity:.6}
+  .cross {stroke:var(--admin-text)}
+  .weight {fill:none;stroke:var(--chart-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .dot {fill:var(--chart-line);stroke:var(--bs-secondary-bg);stroke-width:2}
+}
+[data-bs-theme="dark"] .weight-chart {--chart-line:#4a94ee}
+.weight-chart-tip {
+  position:absolute;transform:translateX(-50%);padding:.375rem .625rem;border:1px solid var(--bs-border-color);border-radius:.375rem;
+  background:var(--admin-panel);box-shadow:0 2px 8px rgb(0 0 0 / 15%);white-space:nowrap;pointer-events:none;
+  strong {display:block;color:var(--admin-strong)}
+  span {color:var(--admin-text);font-size:.8rem}
+}

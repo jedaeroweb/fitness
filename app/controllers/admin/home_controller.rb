@@ -73,6 +73,12 @@ class Admin::HomeController < Admin::AdminController
 
   def body_indexes
     common_index
+    return if @user.nil?
+
+    weights = @user.user_weights
+    @weight_points = weights.daily_averages
+    # page 는 왼쪽 회원 목록이 쓴다.
+    @weights = weights.order(created_at: :desc, id: :desc).page(params[:weight_page]).per(10)
   end
 
   def memos

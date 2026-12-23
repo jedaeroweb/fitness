@@ -1,37 +1,21 @@
 <section id="users">
+  <h2 class="di-title"><%= t(:body_index) %></h2>
   <div class="row">
-    <h2 class="col-12 di-title"><%= t(:account) %></h2>
-  </div>
-  <div class="row">
-    <%= render :partial => 'aside' %>
+    <%= render 'aside' %>
     <div class="col-12 col-xl-8 col-xxl-9 user_sub">
-      <section class="row">
-        <div class="col-12">
-          <h2 class="di-title"><%= t(:body_index, scope: [:activerecord, :models]) %></h2>
-          <% if @user.nil? %>
-            <%= render :partial => 'not_found' %>
-          <% else %>
-            <%= render :partial => '/admin/users/nav' %>
-            <div class="row">
-              <div class="col-12">
-                <article class="card">
-                  <div class="card-header">
-                    <ul class="nav nav-pills card-header-pills">
-                    </ul>
-                  </div>
-                  <div class="card-body">
-                    <div class="card-block">
-                      <div class="row">
-                        <div class="col-12">
-                          <ul class="sl-bnt-group">
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+      <% if @user.nil? %>
+        <%= render 'not_found' %>
+      <% else %>
+        <%= render 'admin/users/nav' %>
+        <div class="row g-3">
+          <div class="col-12 col-lg-5"><%= render 'height' %></div>
+          <% if can?(:create, UserWeight) %>
+            <div class="col-12 col-lg-7"><%= render 'weight_form' %></div>
           <% end %>
-          </div>
-          </section>
+          <div class="col-12"><%= render 'weight_chart' %></div>
+          <div class="col-12"><%= render 'weight_list' %></div>
+        </div>
+      <% end %>
     </div>
   </div>
 </section>

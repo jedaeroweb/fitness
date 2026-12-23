@@ -2,6 +2,7 @@ class Company < ApplicationRecord
   validates_presence_of :title
   validates_length_of :title, maximum: 60
   belongs_to :service_level, optional: true
+  belongs_to :requested_service_level, class_name: 'ServiceLevel', optional: true
   has_many :branches
   has_many :company_pictures, dependent: :destroy
   has_one :company_picture, -> { where(enable: true).order(id: :desc) }
@@ -9,6 +10,13 @@ class Company < ApplicationRecord
   # 그룹을 쓸 수 있는 서비스 등급인지. 실제로 쓰는지는 지점마다 정한다(Branch#use_groups?).
   def use_groups?
     service_level_id != ServiceLevel::FREE_ID
+  end
+
+  # 신청한 유료 상품을 적용한다. 신청이 없으면 false
+  def approve_requested_plan
+    return false unless requested_service_level
+
+    update!(service_level: requested_service_level, requested_service_level: nil)
   end
 
   def picture

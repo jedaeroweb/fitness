@@ -1,4 +1,5 @@
 class Admin::ProductContentsController < Admin::AdminController
+  guard_params :product_id
   before_action :set_product_content, only: [:show, :edit, :update, :destroy]
 
   # GET /user_content/new

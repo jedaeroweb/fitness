@@ -1,4 +1,5 @@
 class Admin::OrderContentsController < Admin::AdminController
+  guard_params :order_id
   before_action :set_order_content, only: [:show, :edit, :update, :destroy]
 
   # GET /order_contents/new

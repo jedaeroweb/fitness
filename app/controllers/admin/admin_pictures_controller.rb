@@ -1,4 +1,5 @@
 class Admin::AdminPicturesController < Admin::AdminController
+  guard_params :admin_id
   before_action :set_admin_picture, only: [:show, :destroy]
 
   # GET /user_content/new

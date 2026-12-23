@@ -45,6 +45,9 @@ class AdminAbility
       # 왼쪽 "설정" 메뉴의 화면
       cannot :manage, [Branch, Job, VisitRoute] unless admin.settings_manager?
 
+      # 직업, 방문경로는 모든 회사가 같이 쓰므로 누구나 가입할 수 있는 무료 회사는 바꿀 수 없다.
+      cannot :manage, [Job, VisitRoute] if admin.branch.company.service_level_id == ServiceLevel::FREE_ID
+
       # 상담수정기록은 관리자 이상만 지울 수 있다.
       cannot :destroy, CounselEditLog unless admin.role?(:super_administrator) || admin.role?(:administrator)
     else

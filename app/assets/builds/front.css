@@ -12158,11 +12158,11 @@ h2 {
 }
 
 .form-control, .form-select {
-  background: var(--surface);
+  background-color: var(--surface);
   border-color: var(--control-border);
 }
 .form-control:focus, .form-select:focus {
-  background: var(--surface);
+  background-color: var(--surface);
 }
 
 .form-control-lg {
@@ -12228,6 +12228,63 @@ a.panel:hover {
   color: var(--muted);
   font-size: 1.0625rem;
   word-break: keep-all;
+}
+
+.hero .free-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+}
+
+.hero p {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.hero .free-note {
+  margin: 1rem auto 0;
+  font-size: 0.9375rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.features .material-icons {
+  color: var(--accent);
+}
+.features p {
+  margin: 0;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.plans .panel {
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.plans .panel:hover {
+  border-color: var(--accent);
+}
+
+.plans .panel.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.plans .panel {
+  display: flex;
+  flex-direction: column;
+}
+.plans .panel .btn {
+  margin-top: auto;
+}
+.plans .panel ul {
+  margin-bottom: 1rem;
 }
 
 .plans {

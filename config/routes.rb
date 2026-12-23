@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   resources :check_ins
   resources :pts
   resources :user_branches
-  resources :user_weights
+  resources :user_weights, only: [:new, :create]
 
   # 로그인, 비밀번호 재설정, 회원정보
   scope '/users', module: 'users' do
@@ -80,6 +80,8 @@ Rails.application.routes.draw do
       patch :field, on: :member
     end
     resources :user_contents
+    resources :user_heights, only: [:create, :update, :destroy]
+    resources :user_weights, only: [:create, :destroy]
     resources :temp_users
     resources :check_ins, except: [:edit, :update]
     resources :analysis
