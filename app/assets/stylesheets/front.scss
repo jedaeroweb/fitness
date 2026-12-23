@@ -148,7 +148,12 @@ a.panel { text-decoration: none; &:hover { border-color: var(--foreground); colo
   .body { width: 100%; color: var(--muted); overflow-wrap: anywhere; p:last-child { margin: 0; } }
 }
 #error_explanation { h2 { margin: 0 0 0.5rem; font-size: 1rem; } ul { margin: 0; padding-left: 1.25rem; } }
-#sl-ad { margin-top: 2.5rem; }
+#sl-ad { margin-bottom: 1.5rem; }
+#sl-ad:last-child { margin: 2.5rem 0 0; }
+.adsbygoogle { width: 100%; }
+/* 넓은 화면에서 광고가 본문을 많이 밀어내지 않게 한다. pamphlet 과 같은 높이 */
+@media (min-width: 1200px) { .adsbygoogle { height: 100px; } }
+@media (min-width: 1500px) { .adsbygoogle { height: 140px; } }
 .ad-placeholder { padding: 1.5rem; border: 1px dashed var(--control-border); border-radius: 8px; color: var(--muted); text-align: center; }
 
 /* 고객지원. 구성은 ~/Projects/company 의 FAQ, 사용법과 같다. */

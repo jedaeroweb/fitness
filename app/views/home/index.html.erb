@@ -1,4 +1,5 @@
 <% content_for :full_title, t('front.seo_title') %>
+<% content_for :ad_below, 'true' %>
 <%= software_json_ld %>
 <section class="hero">
   <strong class="free-badge"><%= t('front.free_badge', count: number_with_delimiter(1_000)) %></strong>

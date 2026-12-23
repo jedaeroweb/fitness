@@ -14,9 +14,11 @@
 <body>
 <%= render 'layouts/header' %>
 <main id="main" class="container">
+  <%# 광고는 맨 위에 둔다. 첫 화면은 소개가 먼저 보이게 아래에 둔다. %>
+  <%= render 'layouts/ad' unless session[:premium] || content_for?(:ad_below) %>
   <%= render 'layouts/notice', notice: notice, alert: alert %>
   <%= yield %>
-  <%= render 'layouts/ad' unless session[:premium] %>
+  <%= render 'layouts/ad' if content_for?(:ad_below) && !session[:premium] %>
 </main>
 <%= render 'layouts/footer' %>
 <div class="modal fade" id="myModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true"></div>

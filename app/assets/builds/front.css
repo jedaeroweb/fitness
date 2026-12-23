@@ -12428,9 +12428,28 @@ a.panel:hover {
 }
 
 #sl-ad {
-  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
+#sl-ad:last-child {
+  margin: 2.5rem 0 0;
+}
+
+.adsbygoogle {
+  width: 100%;
+}
+
+/* 넓은 화면에서 광고가 본문을 많이 밀어내지 않게 한다. pamphlet 과 같은 높이 */
+@media (min-width: 1200px) {
+  .adsbygoogle {
+    height: 100px;
+  }
+}
+@media (min-width: 1500px) {
+  .adsbygoogle {
+    height: 140px;
+  }
+}
 .ad-placeholder {
   padding: 1.5rem;
   border: 1px dashed var(--control-border);

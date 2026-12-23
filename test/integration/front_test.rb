@@ -85,6 +85,21 @@ class FrontTest < ActionDispatch::IntegrationTest
     assert_equal %w[스쿼트], css_select('.tiles strong').map(&:text)
   end
 
+  test 'the ad is on top, but under the introduction on the landing page' do
+    get root_path
+    assert_select '#sl-ad', 1
+    assert_select '#main > #sl-ad:last-child'
+    log_in = -> { log_in_as @member }
+    [new_user_session_path, new_user_registration_path, manual_path, faqs_path, log_in, root_path, trainers_path].each do |path|
+      next path.call if path.respond_to?(:call)
+
+      get path
+      assert_response :success
+      assert_select '#sl-ad', 1
+      assert_select '#main > #sl-ad:first-child', 1, path
+    end
+  end
+
   test 'a failed sign up keeps a usable language link' do
     post user_registration_path, params: { user: { name: 'x', email: 'bad', password: '' } }
     assert_response :unprocessable_entity
