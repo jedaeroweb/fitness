@@ -1,0 +1,9 @@
+ko:
+  home_messages:
+    total_html: '총 <strong class="mark">%{count}개</strong>의 메세지가 있습니다'
+    add: '메세지 보내기'
+    empty: '보낸 메세지가 없습니다.'
+    type: '전송형태'
+    message: '메세지'
+    sent_at: '전송일'
+    delete_confirm: '이 회원의 메세지 목록에서 삭제합니까? 전체 메세지 목록에는 그대로 남습니다.'

@@ -1,0 +1,24 @@
+<% open = search_params.any? %>
+<article id="employee_people_search" class="card" data-controller="card-toggle">
+  <button type="button" class="card-header d-flex align-items-center justify-content-between w-100 border-0 text-start text-body" aria-expanded="<%= open %>" aria-controls="employee_people_search_body"
+          data-card-toggle-target="header" data-action="card-toggle#toggle">
+    <%= t(:search) %>
+    <i class="material-icons" aria-hidden="true" data-card-toggle-target="icon"><%= open ? 'keyboard_arrow_up' : 'keyboard_arrow_down' %></i>
+  </button>
+  <%= tag.div id: 'employee_people_search_body', class: 'card-body', hidden: !open, data: { card_toggle_target: 'body' } do %>
+    <%= form_with url: url_for(action: action_name, id: @admin.id, only_path: true), method: :get do %>
+      <% list_params.each do |key, value| %>
+        <%= hidden_field_tag key, value, id: nil %>
+      <% end %>
+      <div class="row">
+        <% fields.each do |name, label, options| %>
+          <div class="col-12 col-md-6 col-xl-4 form-group">
+            <%= label_tag "s_#{name}", label %>
+            <%= select_tag name, options_for_select(options, search_params[name]), include_blank: t(:all), id: "s_#{name}", class: 'form-select' %>
+          </div>
+        <% end %>
+      </div>
+      <%= submit_tag t(:search), name: nil, class: 'btn btn-primary' %>
+    <% end %>
+  <% end %>
+</article>

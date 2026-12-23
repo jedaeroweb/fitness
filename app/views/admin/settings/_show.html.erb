@@ -1,0 +1,20 @@
+<%# 지점, 직업, 방문경로의 상세. locals: item %>
+<% model = item.class %>
+<section id="show-<%= model.model_name.singular.dasherize %>" class="catalog catalog-form">
+  <%= link_to polymorphic_path([:admin, model]), class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= setting_t(:list, model) %><% end %>
+  <article class="card info-card">
+    <div class="card-header">
+      <h2><i class="material-icons" aria-hidden="true"><%= setting_icon(model) %></i><%= item.title %></h2>
+      <%= render 'admin/settings/tools', item: item %>
+    </div>
+    <div class="card-body">
+      <dl class="info-list">
+        <% setting_facts(item).each do |label, value| %><%= info_item label, value %><% end %>
+        <% if item.is_a?(Branch) %>
+          <%= info_item Branch.human_attribute_name(:use_group), t(item.use_group? ? 'branches.used' : 'branches.unused') if item.company.use_groups? %>
+        <% end %>
+        <%= info_item t('settings.created_on'), get_dt_format(item.created_at) %>
+      </dl>
+    </div>
+  </article>
+</section>

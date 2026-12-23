@@ -1,0 +1,10 @@
+<%# 처음에는 닫혀 있고, 검색 중이면 조건이 보이게 열어 둔다. %>
+<%= render layout: 'admin/people/search', locals: { url: admin_employees_path, name: 'employee_search', open: list_search? } do %>
+  <%# 칸이 넉넉하면 한 줄에 둘, 좁으면 위아래로 놓인다. %>
+  <div class="search-selects">
+    <%= select_tag :duty, options_for_select([[t(:is_fc), 'fc'], [t(:is_trainer), 'trainer']], list_params[:duty]), include_blank: t('people.all_duties'), id: 'people_search_duty',
+                   class: 'form-select', 'aria-label': t('employees.duties'), data: { action: 'auto-submit#submit' } %>
+    <%= select_tag :employee_status, options_for_select(employee_status_options, list_params[:employee_status]), include_blank: t('people.all_statuses'), id: 'people_search_status',
+                   class: 'form-select', 'aria-label': Admin.human_attribute_name(:status), data: { action: 'auto-submit#submit' } %>
+  </div>
+<% end %>

@@ -1,0 +1,20 @@
+en:
+  settings:
+    created_on: 'Created on'
+    delete_confirm: 'Delete %{title}?'
+    delete_used: 'Members who use this: %{count}. It will appear blank in their information after deletion.'
+    edit_company: 'Edit company'
+    plan: 'Plan'
+    branch_count: 'Branches'
+    remove_picture: 'Delete image'
+    picture_hint: 'Shown next to the company name at the top left. jpg, png or gif, up to 10MB.'
+  activerecord:
+    attributes:
+      company:
+        picture: 'Company image'
+    errors:
+      models:
+        company:
+          attributes:
+            picture:
+              invalid_file: 'could not be uploaded. Please use a jpg, png or gif image up to 10MB.'

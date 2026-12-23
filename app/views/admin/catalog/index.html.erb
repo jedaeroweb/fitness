@@ -1,0 +1,47 @@
+<section class="catalog" id="<%= model_class.model_name.plural %>">
+  <div class="catalog-bar">
+    <h2><%= catalog_t :list %> <span class="badge"><%= t('catalog.count', count: number_with_delimiter(@total)) %></span></h2>
+    <%= form_with url: catalog_url(search_word: nil, page: nil, category: nil), method: :get, role: 'search', class: 'catalog-search' do %>
+      <%= hidden_field_tag :category, catalog_params[:category], id: nil if catalog_params[:category] %>
+      <div class="input-group">
+        <%= search_field_tag :search_word, catalog_params[:search_word], class: 'form-control', placeholder: t('catalog.search'), 'aria-label': t('catalog.search') %>
+        <button type="submit" class="btn btn-primary d-inline-flex align-items-center" title="<%= t(:search) %>" aria-label="<%= t(:search) %>"><i class="material-icons" aria-hidden="true">search</i></button>
+      </div>
+    <% end %>
+    <div class="view-switch" role="group">
+      <% [['list', 'view_list', :table_view, !cards?], ['module', 'view_module', :card_view, cards?]].each do |type, icon, label, active| %>
+        <%= link_to catalog_url(list_type: type, page: params[:page]), class: ('active' if active), title: t("catalog.#{label}"), 'aria-label': t("catalog.#{label}"), 'aria-current': ('true' if active) do %>
+          <i class="material-icons" aria-hidden="true"><%= icon %></i>
+        <% end %>
+      <% end %>
+    </div>
+    <% if can?(:create, model_class) %>
+      <%= link_to catalog_url(model_class.model_name.singular.to_sym, :new, search_word: nil, page: nil), class: 'btn btn-primary catalog-add' do %>
+        <i class="material-icons" aria-hidden="true">add</i><%= catalog_t :add %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <% if @categories.any? %>
+    <nav class="catalog-categories" aria-label="<%= t('catalog.category') %>">
+      <% current = catalog_params[:category].to_i %>
+      <%= link_to catalog_url(category: nil, page: nil), class: ('active' if current.zero?) do %><%= t(:all) %> <small><%= @total %></small><% end %>
+      <% @categories.each do |category| %>
+        <%= link_to catalog_url(category: category.id, page: nil), class: ('active' if current == category.id) do %><%= category.title %> <small><%= @category_counts[category.id] %></small><% end %>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <% if @items.empty? %>
+    <div class="card card-body text-center text-body-secondary py-5">
+      <i class="material-icons d-block fs-1 mb-2" aria-hidden="true"><%= catalog_icon %></i>
+      <%= catalog_t(catalog_params.any? ? :not_found : :empty) %>
+      <% if catalog_params.any? %>
+        <div class="mt-2"><%= link_to t('catalog.clear'), polymorphic_path([:admin, model_class]) %></div>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render cards? ? 'admin/catalog/cards' : 'admin/catalog/table' %>
+    <div class="mt-3"><%= paginate @items, params: { list_type: nil } %></div>
+  <% end %>
+</section>

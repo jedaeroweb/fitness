@@ -1,0 +1,11 @@
+<%# 사용상품. special 과 premium 은 아이콘과 전용 배경이 있다. locals: level %>
+<div class="company-plan <%= level.plan %>">
+  <% if level.icon %>
+    <%= image_tag level.icon, alt: '', width: 72, height: 72 %>
+  <% end %>
+  <div>
+    <small><%= t('settings.plan') %></small>
+    <strong><%= level.plan ? t("plans.names.#{level.plan}") : level.title %></strong>
+    <span><%= level.price.zero? ? t('plans.no_charge') : t('plans.monthly', price: number_to_currency(level.price)) %></span>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<% enroll = @reservation.enroll; writable = writable_on?(@reservation.date) %>
+<section id="show-reservation">
+  <h2 class="di-title"><%= t('reservations.show') %></h2>
+  <article class="card">
+    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <h3 class="fs-5 mb-0"><%= @reservation.date.year %>. <%= l(@reservation.date, format: :month_day_weekday) %> <%= reservation_time(@reservation) %></h3>
+      <%= reservation_status_badge(@reservation) %>
+    </div>
+    <div class="card-body">
+      <dl class="row row-cols-2 row-cols-md-4 g-3 mb-0">
+        <% { user: link_to_if(@reservation.user.enable?, @reservation.user.name, admin_home_reservations_path(@reservation.user)),
+             phone: add_hyphen(@reservation.user.phone).presence,
+             manager: @reservation.manager&.name,
+             type: t("reservations.types.#{@reservation.reservation_type}"),
+             progress_time: t('reservations.minutes', count: @reservation.progress_time),
+             course: (enroll.order.order_products.map { |line| line.product.title }.join(', ') if enroll),
+             remaining: (t('reservations.sessions', count: enroll.remaining, total: enroll.quantity) if enroll),
+             commission: (number_to_currency(@reservation.commission) if @reservation.commission) }.each do |name, value| %>
+          <div class="col">
+            <dt class="small fw-normal text-body-secondary"><%= t("reservations.columns.#{name}") %></dt>
+            <dd class="mb-0 text-break"><%= value || '-' %></dd>
+          </div>
+        <% end %>
+      </dl>
+      <% if @reservation.content %>
+        <h4 class="small fw-normal text-body-secondary mt-3 mb-0"><%= t('reservations.columns.memo') %></h4>
+        <%= simple_format h(@reservation.content), class: 'mb-0' %>
+      <% end %>
+    </div>
+    <% if can_finish? %>
+      <div class="card-footer d-flex flex-wrap gap-2">
+        <% if @reservation.waiting? %>
+          <%= button_to t('reservations.finish'), finish_admin_reservation_path(@reservation), method: :patch, params: { status: 'complete' }, class: 'btn btn-success' %>
+          <%= button_to t('reservations.no_show'), finish_admin_reservation_path(@reservation), method: :patch, params: { status: 'no_show' }, class: 'btn btn-outline-danger',
+                        form: { data: { turbo_confirm: t('reservations.no_show_confirm') } } %>
+        <% else %>
+          <%= button_to t('reservations.reopen'), finish_admin_reservation_path(@reservation), method: :patch, params: { status: 'waiting' }, class: 'btn btn-outline-secondary',
+                        form: { data: { turbo_confirm: t('reservations.reopen_confirm') } } %>
+        <% end %>
+      </div>
+    <% end %>
+  </article>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <%= link_to t(:link_list), admin_reservations_path(date: @reservation.date), class: 'btn btn-secondary' %>
+    <% if writable %>
+      <%= link_to t(:edit), edit_admin_reservation_path(@reservation), class: 'btn btn-primary' if @reservation.waiting? && can?(:update, @reservation) %>
+      <%= button_to t(:delete), admin_reservation_path(@reservation), method: :delete, class: 'btn btn-danger', form: { data: { turbo_confirm: t('reservations.delete_confirm') } } if can?(:destroy, @reservation) %>
+    <% end %>
+  </div>
+</section>

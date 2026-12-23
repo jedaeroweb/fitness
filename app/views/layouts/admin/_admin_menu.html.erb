@@ -1,0 +1,15 @@
+<%# 접고 펴는 메뉴 묶음. locals: id, title, icon, items %>
+<li id="<%= id %>" class="nav-item">
+  <%= tag.details open: items.any? { |name, _| admin_menu_current?(name) } do %>
+    <summary class="nav-link"><i class="material-icons" aria-hidden="true"><%= icon %></i><span class="flex-grow-1"><%= title %></span><i class="material-icons menu-arrow" aria-hidden="true">expand_more</i></summary>
+    <ul class="sub-menu">
+      <% items.each do |name, item_icon| %>
+        <li class="<%= 'active' if admin_menu_current?(name) %>">
+          <%= link_to public_send("admin_#{name}_path"), class: 'nav-link' do %>
+            <i class="material-icons" aria-hidden="true"><%= item_icon %></i><span><%= t("admin_menu.#{name}") %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</li>

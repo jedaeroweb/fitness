@@ -1,0 +1,15 @@
+<%= form_with url: admin_counsels_path, method: :get, id: 'search_counsel_field_form', class: 'search_form' do %>
+  <%= hidden_field_tag :search_type, 'field', id: nil %>
+  <div class="row align-items-center">
+    <%= label_tag :s_search_field, t('counsels.check_classification'), class: 'col-auto' %>
+    <div class="col-auto">
+      <%= select_tag :search_field, options_for_select([[t('counsels.columns.user'), 'name'], [t('counsels.columns.phone'), 'phone']], search_params[:search_field]), id: 's_search_field', class: 'form-control' %>
+    </div>
+    <div class="col-auto">
+      <div class="input-group">
+        <%= search_field_tag :search_word, search_params[:search_word], id: 's_search_word', maxlength: 20, placeholder: t(:search_word), class: 'form-control' %>
+        <%= submit_tag t(:search), name: nil, class: 'btn btn-primary' %>
+      </div>
+    </div>
+  </div>
+<% end %>

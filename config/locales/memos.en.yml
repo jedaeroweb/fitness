@@ -1,0 +1,17 @@
+en:
+  memos:
+    tabs:
+      user: Member memos
+      order: Order memos
+    add: New
+    add_memo: Add memo
+    show_all: Show full memo
+    show_all_count: Show all memos (%{count})
+    empty: No memos.
+    empty_order: No memos on orders.
+    placeholder: Enter a memo
+    created_at: Created on
+    updated: Edited
+    product: Product
+    content: Content
+    delete_confirm: Delete this memo?

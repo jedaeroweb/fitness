@@ -1,0 +1,14 @@
+<div class="col-12 col-md-6">
+  <span class="form-label d-block" id="gender_label"><%= t('catalog.gender') %></span>
+  <div class="btn-group" role="group" aria-labelledby="gender_label">
+    <% [[true, :male], [false, :female]].each do |value, label| %>
+      <%= form.radio_button :gender, value, class: 'btn-check' %>
+      <%= form.label :gender, t(label), value: value, class: 'btn btn-outline-primary px-4' %>
+    <% end %>
+  </div>
+</div>
+<div class="col-12 col-md-6">
+  <%= product.label :order_no, t('catalog.order_no'), class: 'form-label' %>
+  <%= product.number_field :order_no, required: true, class: 'form-control' %>
+  <p class="form-text mb-0"><%= t('catalog.order_hint') %></p>
+</div>

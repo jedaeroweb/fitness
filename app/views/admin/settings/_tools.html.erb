@@ -1,0 +1,4 @@
+<span class="card-tools">
+  <%= card_tool 'edit', t(:edit), polymorphic_path([:edit, :admin, item]) if can?(:update, item) %>
+  <%= card_tool 'delete', t(:delete), polymorphic_path([:admin, item]), class: 'danger', data: { turbo_method: :delete, turbo_confirm: setting_delete_confirm(item) } if setting_deletable?(item) %>
+</span>

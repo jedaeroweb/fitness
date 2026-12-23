@@ -1,0 +1,39 @@
+<article class="card info-card">
+  <div class="card-header"><h2><i class="material-icons" aria-hidden="true"><%= catalog_icon %></i><%= heading %></h2></div>
+  <div class="card-body">
+    <div class="row g-3">
+      <% if @categories.any? %>
+        <div class="col-12">
+          <%= product.label :product_category_id, t('catalog.category'), class: 'form-label' %>
+          <%= product.collection_select :product_category_id, @categories, :id, :title, { include_blank: t('catalog.no_category') }, class: 'form-select' %>
+        </div>
+      <% end %>
+      <div class="col-12 col-md-6">
+        <%= product.label :title, catalog_t(:title), class: 'form-label' %>
+        <%= product.text_field :title, required: true, maxlength: 60, class: 'form-control' %>
+      </div>
+      <div class="col-12 col-md-6">
+        <%= product.label :price, t('catalog.price'), class: 'form-label' %>
+        <div class="input-group">
+          <%= product.number_field :price, required: true, min: 0, class: 'form-control text-end' %>
+          <span class="input-group-text"><%= t(:currency) %></span>
+        </div>
+      </div>
+      <%= render 'fields', form: form, product: product %>
+    </div>
+  </div>
+</article>
+<%= product.fields_for :product_content do |content| %>
+  <%# 처음에는 닫혀 있고, 적어 둔 메모가 있으면 열어 둔다. %>
+  <% open = content.object.content.present? %>
+  <article id="product_memo" class="card" data-controller="card-toggle">
+    <button type="button" class="card-header d-flex align-items-center justify-content-between w-100 border-0 text-start text-body" aria-expanded="<%= open %>" aria-controls="product_memo_body"
+            data-card-toggle-target="header" data-action="card-toggle#toggle">
+      <%= t('catalog.memo') %>
+      <i class="material-icons" aria-hidden="true" data-card-toggle-target="icon"><%= open ? 'keyboard_arrow_up' : 'keyboard_arrow_down' %></i>
+    </button>
+    <%= tag.div id: 'product_memo_body', class: 'card-body', hidden: !open, data: { card_toggle_target: 'body' } do %>
+      <%= content.text_area :content, rows: 4, class: 'form-control', 'aria-label': t('catalog.memo') %>
+    <% end %>
+  </article>
+<% end %>

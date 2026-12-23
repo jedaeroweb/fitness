@@ -1,0 +1,28 @@
+<% color = locker_status_color(cell.status) %>
+<div class="col-6 col-md-4 col-xl-3 mb-3">
+  <article class="card h-100 border-<%= color %>" id="locker-<%= cell.no %>" data-status="<%= cell.status %>">
+    <h3 class="card-header text-bg-<%= color %>">
+      <%= link_to admin_locker_rentals_path(locker_id: @locker.id, no: cell.no, order: params[:order].presence, anchor: "locker-#{cell.no}"), class: 'stretched-link' do %>
+        <span class="badge text-bg-light"><%= cell.no %></span>
+      <% end %>
+      <% if cell == @cell %>
+        <i class="material-icons">done_all</i>
+      <% end %>
+    </h3>
+    <div class="card-body">
+      <% if cell.breakdown %>
+        <%= cell.breakdown.description %>
+      <% elsif cell.rental %>
+        <div><%= cell.rental.user&.name || t('counsels.deleted_user') %></div>
+        <div><%= get_dt_format(cell.rental.end_date) %></div>
+        <div><%= locker_price(cell.rental.order.sell_price) %></div>
+        <div><%= t('locker_rentals.columns.fc') %> : <%= cell.rental.user&.user_fc&.admin&.name || '-' %></div>
+      <% end %>
+      <% if cell.reservations.any? %>
+        <div class="text-info">
+          <%= cell.reservations.one? ? t('locker_rentals.exist_reservation') : t('locker_rentals.exist_reservations', count: cell.reservations.size) %>
+        </div>
+      <% end %>
+    </div>
+  </article>
+</div>

@@ -1,0 +1,53 @@
+en:
+  enrolls:
+    period: Period
+    course_info: Course
+    enroll_info: Enrollment
+    price_info: Price
+    enroll: Enroll
+    empty: No enrollments.
+    status: Status
+    trainer: Trainer
+    units:
+      month: " mo."
+      week: " wk."
+      day: " d."
+      count: " sessions"
+    statuses:
+      using: Active
+      expired: Expired
+      reserved: Reserved
+    messages:
+      enrolled: Enrollment completed
+  activerecord:
+    attributes:
+      course:
+        lesson_period: Period
+        period_type_id: Period unit
+        period_hint: The price covers this period. e.g. ₩40,000 for 3 months. For PT choose sessions and enter how many
+      enroll:
+        user_id: Member
+        course_id: Course
+        trainer_id: Trainer
+        price: Sale price
+        payment_method: Payment method
+        transaction_date: Transaction date
+        content: Memo
+    errors:
+      models:
+        course:
+          attributes:
+            lesson_period:
+              in: must be in %{count}
+        enroll:
+          attributes:
+            base:
+              mix_mismatch: The payment does not match the sum of cash and card.
+            end_date:
+              before_start_date: cannot be before the start date
+            quantity:
+              in: must be in %{count}
+              multiple: must be a multiple of %{period}
+              less_than_used: cannot be less than the %{count} sessions already reserved
+            trainer_id:
+              invalid: must be selected again

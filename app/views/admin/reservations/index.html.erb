@@ -1,0 +1,9 @@
+<section id="reservations">
+  <div class="row g-4">
+    <div class="col-12 col-xxl-8">
+      <%= render 'toolbar' %>
+      <%= render @view == 'month' ? 'month' : 'slots' %>
+    </div>
+    <aside class="col-12 col-xxl-4"><%= render 'aside' %></aside>
+  </div>
+</section>

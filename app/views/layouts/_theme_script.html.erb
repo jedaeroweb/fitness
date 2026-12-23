@@ -1,0 +1,8 @@
+<script>
+  // 화면이 그려지기 전에 모양(테마)을 정해서 처음에 하얗게 번쩍이지 않게 한다. (common.js 와 같은 규칙)
+  (() => {
+    const saved = localStorage.getItem('theme')
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    document.documentElement.setAttribute('data-bs-theme', saved && saved !== 'auto' ? saved : (dark ? 'dark' : 'light'))
+  })()
+</script>

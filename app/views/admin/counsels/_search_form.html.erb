@@ -1,0 +1,22 @@
+<% open = cookies[:counsel_search_open].presence_in(%w[default field]) %>
+<div id="counsel_search" class="card mb-4" data-controller="counsel-search">
+  <div class="card-header d-flex justify-content-between" style="cursor:pointer" data-action="click->counsel-search#toggle">
+    <ul class="nav nav-pills card-header-pills">
+      <% %w[default field].each do |type| %>
+        <li class="nav-item">
+          <%= link_to t("counsels.#{type}_search"), '#', class: ['nav-link', { active: open == type }],
+                      data: { type: type, counsel_search_target: 'tab', action: 'click->counsel-search#show' } %>
+        </li>
+      <% end %>
+    </ul>
+    <i class="material-icons" data-counsel-search-target="icon"><%= open ? 'keyboard_arrow_up' : 'keyboard_arrow_down' %></i>
+  </div>
+  <%= tag.div class: 'card-body', hidden: open.nil?, data: { counsel_search_target: 'body' } do %>
+    <%= tag.article hidden: open == 'field', data: { type: 'default', counsel_search_target: 'panel' } do %>
+      <%= render 'search_form_default' %>
+    <% end %>
+    <%= tag.article hidden: open != 'field', data: { type: 'field', counsel_search_target: 'panel' } do %>
+      <%= render 'search_form_field' %>
+    <% end %>
+  <% end %>
+</div>

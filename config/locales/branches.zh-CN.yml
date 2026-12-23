@@ -1,0 +1,12 @@
+zh-CN:
+  branches:
+    delete_confirm: '要删除 %{title} 分店吗？分店列表中将不再显示，该分店的员工将无法登录。会员、订单和结算记录会保留。'
+    deleted: '已删除 %{title} 分店。'
+    own_delete: '不能删除自己所属的分店。'
+    mine: '我的分店'
+    payments: '付款方式'
+    switch: '切换分店'
+    switched: '已切换到 %{title} 分店。'
+    used: '使用'
+    unused: '不使用'
+    use_group_hint: '关闭后,此分店的会员页面不再显示小组菜单和标签。已创建的小组会保留。'

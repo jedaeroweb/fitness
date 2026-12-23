@@ -1,0 +1,27 @@
+en:
+  counsel_edit_logs:
+    list: Consultation edit log
+    summary_html: 'Total edits: <strong class="mark">%{count}</strong>'
+    changes: Changes to %{title} made at %{time}
+    period: Edited on
+    columns:
+      user: Member
+      counsel: Consultation
+      field_count: Changed fields
+      revision: Revision
+      content: Reason
+      editor: Edited by
+      updated_at: Edited on
+      field: Field
+      origin: Before
+      changed_value: After
+    fields:
+      user_name: Member
+      user_phone: Phone
+      counsel_type: Type
+      question_course: Enquiry
+      admin_id: Consultant
+      manager_id: Manager
+      registered_date: Date
+      complete: Result
+      content: Content

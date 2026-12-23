@@ -1,0 +1,15 @@
+<%# locals: url(전체 목록), title 과 hint(생략 가능) %>
+<% title = local_assigns[:title] || t(list_search? ? 'people.not_found' : 'people.empty') %>
+<% hint = local_assigns[:hint] || (t('people.not_found_hint') if list_search?) %>
+<div class="card">
+  <div class="card-body text-center py-5">
+    <i class="material-icons text-body-secondary" style="font-size:3rem" aria-hidden="true">person_search</i>
+    <p class="h5 mt-2"><%= title %></p>
+    <% if hint %>
+      <p class="text-body-secondary"><%= hint %></p>
+    <% end %>
+    <% if list_search? %>
+      <%= link_to t('people.show_all'), url, class: 'btn btn-secondary' %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+en:
+  admin_messages:
+    new: 'Send a message'
+    message: 'Message'
+    empty: 'No messages sent.'
+    no_prepared: 'No templates yet. Save messages you send often and load them when sending.'
+    waiting: 'Sending'
+    success: '%{count} sent'
+    failure: '%{count} failed'
+    sender: 'Sent by'
+    preview: 'Preview'
+    no_receiver: 'No members selected.'
+    types:
+      sms: 'Text message'
+      push: 'Push'
+      push_or_sms: 'Push first, otherwise text'

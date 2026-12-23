@@ -1,0 +1,16 @@
+<%# 회원 목록과 그룹 회원 사이에서 옮기기. 넓으면 좌우로, 좁으면 위아래로 놓인다. locals: group %>
+<section id="group-transfer" data-controller="transfer" data-action="change->transfer#refresh turbo:submit-end->transfer#refresh">
+  <p class="transfer-hint"><%= t('groups.hint') %></p>
+  <div class="transfer">
+    <%= render 'admin/groups/panel', group: group, side: 'others', people: @others, title: t('groups.others') %>
+    <%= form_with url: members_admin_group_path(group), method: :patch, id: 'group-move', class: 'transfer-arrows' do %>
+      <% { 'add' => ['others', 'arrow_forward', t('groups.add')], 'remove' => ['members', 'arrow_back', t('groups.remove')] }.each do |move, (from, icon, label)| %>
+        <%= button_tag type: 'submit', name: 'move', value: move, class: "btn #{move == 'add' ? 'btn-primary' : 'btn-secondary'}", disabled: true, data: { transfer_target: 'button', from: from } do %>
+          <i class="material-icons" aria-hidden="true"><%= icon %></i><span><%= label %> <b data-count></b></span>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render 'admin/groups/panel', group: group, side: 'members', people: @members, title: t('groups.members', title: group.title) %>
+  </div>
+  <p id="group-move-result" class="transfer-result" role="status"></p>
+</section>

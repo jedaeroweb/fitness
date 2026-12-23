@@ -1,0 +1,11 @@
+ko:
+  sales:
+    pick_again: '다시 선택'
+    date: '거래일'
+    category: '분류'
+    user: '회원'
+    product: '상품'
+    price: '판매가격'
+    payment: '결제'
+    method: '결제방법'
+    amount: '금액'

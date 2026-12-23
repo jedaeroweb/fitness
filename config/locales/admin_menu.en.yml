@@ -1,0 +1,27 @@
+en:
+  admin_menu:
+    main: Main menu
+    open: Open menu
+    title: Administration
+    settings: Settings
+    company: 'Company'
+    notices: Notices
+    error_reports: Branch change requests
+    counsel_requests: App enquiries
+    user_stop_requests: App pause requests
+    products: Products
+    product_categories: Product categories
+    branches: Branches
+    centers: Centers
+    permissions: Permissions
+    roles: Roles
+    role_permissions: Role permissions
+    admin_permissions: User permissions
+    jobs: Jobs
+    visit_routes: Referral sources
+    order_block_excels: Import enrollments (Excel)
+    enroll_pts: PT serial search
+    no_fcs: Members without FC
+    order_edit_logs: Order edit log
+    account_edit_logs: Settlement edit log
+    counsel_edit_logs: Consultation edit log

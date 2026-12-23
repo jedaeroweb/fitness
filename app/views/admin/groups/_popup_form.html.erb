@@ -1,0 +1,20 @@
+<%# 팝업으로 여는 등록과 수정. 저장하면 화면이 바뀌고, 틀리면 팝업 안에 오류가 나온다. locals: group %>
+<%= form_with model: [:admin, group], id: 'group-form', data: { turbo: true, controller: 'modal', action: 'turbo:submit-end->modal#close' } do |form| %>
+  <div class="modal-header">
+    <h2 class="modal-title fs-4"><%= t(group.new_record? ? :new_group : :edit_group) %></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+  </div>
+  <div class="modal-body">
+    <%= render 'admin/sales/errors', sale: group %>
+    <div class="mb-3">
+      <%= form.label :title, class: 'form-label' %>
+      <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60, autofocus: true %>
+    </div>
+    <%= form.label :description, class: 'form-label' %>
+    <%= form.text_field :description, class: 'form-control', maxlength: 200 %>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t(:cancel) %></button>
+    <%= form.submit group.new_record? ? t('catalog.save_new') : t('catalog.save'), class: 'btn btn-primary' %>
+  </div>
+<% end %>

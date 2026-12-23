@@ -1,0 +1,127 @@
+en:
+  activerecord:
+    attributes:
+      locker_rental:
+        'no': Locker no.
+        quantity: Months
+        user_id: Member
+        locker: Locker
+        locker_id: Locker
+        price: Sale price
+        payment_method: Payment method
+        transaction_date: Transaction date
+        content: Memo
+      locker:
+        quantity: Number of lockers
+        start_no: Start no.
+        order_no: Sort order
+        use_not_set: Can be rented without a number
+      locker_breakdown:
+        'no': Locker no.
+        description: Description
+    errors:
+      models:
+        locker:
+          attributes:
+            quantity:
+              in: must be in %{count}
+        locker_rental:
+          attributes:
+            base:
+              mix_mismatch: The payment does not match the sum of cash and card.
+              invalid_refund: Please check the refund amount.
+            end_date:
+              before_start_date: cannot be before the start date
+              invalid: must be between the start date and today (or the end date if already expired)
+            quantity:
+              in: must be in %{count}
+            locker:
+              required: must be selected
+            'no':
+              select: must be selected
+              invalid: is out of range
+              using: "%{no} is already rented or reserved for this period"
+              breakdown: "%{no} is broken"
+  locker_rentals:
+    not_set: Not set
+    select_no: Please select
+    no_select: None
+    guide: Select a locker number
+    free: Free
+    not_inserted: Not set
+    months: "%{count} mo."
+    no_locker: No lockers
+    register_locker_first: Please add a locker first
+    register_locker: Add locker
+    exist_reservation: Reserved
+    exist_reservations: 'Reservations: %{count}'
+    unassigned: Rentals without a number
+    select_user: Select member
+    change_user: Select another member
+    dates_overlap: Another rental overlaps this period. Please select again.
+    statuses:
+      await: Available
+      using: In use
+      expired: Expired
+      breakdown: Broken
+      reserved: Reserved
+      ended: 'Ended'
+    empty: 'No locker rentals.'
+    unavailable:
+      using: in use
+      breakdown: broken
+    actions:
+      rent: Rent
+      reserve: Reserve
+      rent_again: Rent again
+      edit: Edit
+      move: Move
+      finish: End
+      add_breakdown: Mark as broken
+      remove_breakdown: Mark as fixed
+    messages:
+      rented: The locker has been rented
+      moved: The rental has been moved to another locker
+      ended: The rental has ended
+      breakdown_added: The locker has been marked as broken
+      breakdown_removed: The locker is no longer marked as broken
+    titles:
+      user_info: Member
+      locker_info: Locker
+      rental_info: Rental
+      price_info: Price
+      order_info: Order
+      end_info: End of rental
+      current_locker: Current locker no.
+      move_locker: New locker no.
+    columns:
+      user: Member
+      fc: FC
+      phone: Phone
+      transaction_date: Transaction date
+      period: Period
+      start_date: Start date
+      end_date: End date
+      sell_price: Sale price
+      payment: Payment
+      memo: Memo
+      locker: Locker
+      'no': Locker no.
+      description: Description
+      original_price: List price
+      dc_rate: Discount (%)
+      dc_price: Discount (KRW)
+      payment_method: Payment method
+    payment_methods:
+      cash: Cash
+      card: Card
+      mix: Cash + card
+    refund:
+      insert: Enter refund
+      total_payment: Total paid
+      type: Refund type
+      all: Full refund
+      calculated: Calculated refund
+      etc: Other
+      amount: Refund amount
+      method: Refund method

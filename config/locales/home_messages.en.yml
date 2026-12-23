@@ -1,0 +1,9 @@
+en:
+  home_messages:
+    total_html: 'Messages: <strong class="mark">%{count}</strong>'
+    add: Send message
+    empty: No messages sent.
+    type: Type
+    message: Message
+    sent_at: Sent on
+    delete_confirm: Remove it from this member's messages? It stays in the full message list.

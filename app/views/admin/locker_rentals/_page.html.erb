@@ -1,0 +1,16 @@
+<%# 등록/수정 화면: 왼쪽은 회원, 오른쪽은 대여 폼 (enrolls/new 와 같은 배치) %>
+<% user = sale_user(locker_rental); locker = locker_rental.locker || @lockers.first %>
+<%= tag.div class: 'row', data: {
+      controller: 'sale-form locker-rental-form',
+      action: 'turbo:frame-load->sale-form#setUser sale-form:period->locker-rental-form#refresh locker-rental-form:price->sale-form#setUnitPrice',
+      sale_form_zero_price_value: number_to_currency(0), sale_form_unit_price_value: locker.price, sale_form_editing_value: locker_rental.persisted?,
+      locker_rental_form_url_value: available_admin_locker_rentals_path, locker_rental_form_rental_id_value: locker_rental.id,
+      locker_rental_form_overlap_message_value: t('locker_rentals.dates_overlap')
+    } do %>
+  <aside class="col-12 col-xl-4 col-xxl-3 mb-3">
+    <%= render 'admin/sales/user', user: user, changeable: locker_rental.new_record? %>
+  </aside>
+  <div class="col-12 col-xl-8 col-xxl-9">
+    <%= render 'form', locker_rental: locker_rental, locker: locker, user: user %>
+  </div>
+<% end %>

@@ -1,0 +1,27 @@
+<%# 회원을 찾아서 바로 등록한다. 등록 버튼은 검색 결과에 있고 #new_check_in 폼을 보낸다. %>
+<article id="check_in_register" class="card my-3">
+  <h3 class="card-header fs-5"><%= t('check_ins.new') %></h3>
+  <div class="card-body">
+    <%= form_with url: admin_check_ins_path, method: :get, role: 'search', data: { turbo_frame: 'check_in_candidates' } do %>
+      <%= hidden_field_tag :date, @date.iso8601, id: nil %>
+      <div class="input-group">
+        <%= search_field_tag :search_word, @search_word, id: 'check_in_search_word', class: 'form-control', required: true, autocomplete: 'off', autofocus: true,
+                             placeholder: t('people.search_placeholder'), 'aria-label': t('people.search_placeholder') %>
+        <button type="submit" class="btn btn-primary d-inline-flex align-items-center" title="<%= t(:search) %>" aria-label="<%= t(:search) %>">
+          <i class="material-icons" style="font-size:1.25rem" aria-hidden="true">search</i>
+        </button>
+      </div>
+    <% end %>
+    <%= form_with model: [:admin, CheckIn.new], id: 'new_check_in' do |form| %>
+      <%= hidden_field_tag :from, 'daily', id: nil %>
+      <% if @date.today? %>
+        <p class="form-text mb-0"><%= t('check_ins.register_now') %></p>
+      <% else %>
+        <%= hidden_field_tag :date, @date.iso8601, id: nil %>
+        <%= form.label :in_time, t('check_ins.time_on', date: l(@date, format: :month_day)), class: 'form-label mt-3' %>
+        <%= form.time_field :in_time, value: Time.current.strftime('%H:%M'), required: true, class: 'form-control' %>
+      <% end %>
+    <% end %>
+  </div>
+  <%= render 'candidates' %>
+</article>

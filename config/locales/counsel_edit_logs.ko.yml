@@ -1,0 +1,27 @@
+ko:
+  counsel_edit_logs:
+    list: '상담수정기록 목록'
+    summary_html: '총 <strong class="mark">%{count}개</strong>의 상담수정기록이 있습니다'
+    changes: '%{time}에 수정한 %{title}의 변경사항'
+    period: '수정일'
+    columns:
+      user: '회원'
+      counsel: '상담'
+      field_count: '변경항목 수'
+      revision: '수정버젼'
+      content: '수정사유'
+      editor: '수정자'
+      updated_at: '수정일'
+      field: '항목'
+      origin: '원래값'
+      changed_value: '변경값'
+    fields:
+      user_name: '상담회원'
+      user_phone: '전화번호'
+      counsel_type: '구분'
+      question_course: '문의유형'
+      admin_id: '상담자'
+      manager_id: '담당자'
+      registered_date: '상담일'
+      complete: '상담결과'
+      content: '내용'

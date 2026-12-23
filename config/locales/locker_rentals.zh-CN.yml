@@ -1,0 +1,127 @@
+zh-CN:
+  activerecord:
+    attributes:
+      locker_rental:
+        'no': 储物柜编号
+        quantity: 租用月数
+        user_id: 会员
+        locker: 储物柜
+        locker_id: 储物柜
+        price: 销售价格
+        payment_method: 付款方式
+        transaction_date: 交易日期
+        content: 备注
+      locker:
+        quantity: 储物柜数量
+        start_no: 起始编号
+        order_no: 排序
+        use_not_set: 可不指定编号租用
+      locker_breakdown:
+        'no': 储物柜编号
+        description: 说明
+    errors:
+      models:
+        locker:
+          attributes:
+            quantity:
+              in: 必须在 %{count} 之间
+        locker_rental:
+          attributes:
+            base:
+              mix_mismatch: 付款金额与现金+信用卡之和不一致。
+              invalid_refund: 请确认退款金额。
+            end_date:
+              before_start_date: 不能早于开始日期
+              invalid: 必须在开始日期与今天（已到期则为结束日期）之间
+            quantity:
+              in: 必须在 %{count} 之间
+            locker:
+              required: 请选择
+            'no':
+              select: 请选择
+              invalid: 超出储物柜范围
+              using: "%{no} 在该期间已有租用或预约"
+              breakdown: "%{no} 处于故障状态"
+  locker_rentals:
+    not_set: 未定
+    select_no: 请选择
+    no_select: 不选择
+    guide: 请选择储物柜编号
+    free: 免费
+    not_inserted: 未输入
+    months: "%{count} 个月"
+    no_locker: 没有储物柜
+    register_locker_first: 请先添加储物柜
+    register_locker: 添加储物柜
+    exist_reservation: 有预约
+    exist_reservations: 有 %{count} 个预约
+    unassigned: 编号未定的租用
+    select_user: 选择会员
+    change_user: 重新选择会员
+    dates_overlap: 该期间有重叠的租用，请重新选择。
+    statuses:
+      await: 空闲
+      using: 使用中
+      expired: 已到期
+      breakdown: 故障
+      reserved: 预约
+      ended: '已结束'
+    empty: '没有储物柜租用记录。'
+    unavailable:
+      using: 使用中
+      breakdown: 故障
+    actions:
+      rent: 租用
+      reserve: 预约租用
+      rent_again: 再次租用
+      edit: 修改
+      move: 移动
+      finish: 结束
+      add_breakdown: 登记故障
+      remove_breakdown: 解除故障
+    messages:
+      rented: 储物柜已租用
+      moved: 储物柜租用已移动
+      ended: 已结束租用
+      breakdown_added: 已登记为故障储物柜
+      breakdown_removed: 已解除储物柜故障
+    titles:
+      user_info: 会员信息
+      locker_info: 储物柜信息
+      rental_info: 租用基本信息
+      price_info: 租用价格信息
+      order_info: 订单信息
+      end_info: 结束信息
+      current_locker: 当前储物柜编号
+      move_locker: 目标储物柜编号
+    columns:
+      user: 会员姓名
+      fc: 负责 FC
+      phone: 电话号码
+      transaction_date: 交易日期
+      period: 期间
+      start_date: 开始日期
+      end_date: 结束日期
+      sell_price: 销售价格
+      payment: 付款
+      memo: 备注
+      locker: 储物柜
+      'no': 储物柜编号
+      description: 说明
+      original_price: 原价
+      dc_rate: 折扣率（%）
+      dc_price: 折扣金额（韩元）
+      payment_method: 付款方式
+    payment_methods:
+      cash: 现金
+      card: 信用卡
+      mix: 混合
+    refund:
+      insert: 输入退款
+      total_payment: 付款总额
+      type: 退款方式
+      all: 全额退款
+      calculated: 按比例退款
+      etc: 其他
+      amount: 退款金额
+      method: 退款付款方式

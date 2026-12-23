@@ -1,0 +1,48 @@
+<%
+  color = @rental ? locker_status_color(@rental.status) : (@cell ? locker_status_color(@cell.status) : 'secondary')
+  color = 'danger' if @cell&.breakdown
+%>
+<div id="selected_locker" class="card border-<%= color %> mb-3">
+  <h3 class="card-header text-bg-<%= color %>">
+    <span class="badge text-bg-light"><%= @cell&.no || (@rental ? t('locker_rentals.not_set') : t('locker_rentals.no_select')) %></span>
+  </h3>
+  <div class="card-body">
+    <% if @cell&.breakdown %>
+      <p><%= t('locker_rentals.columns.description') %> : <%= @cell.breakdown.description.presence || t('locker_rentals.not_inserted') %></p>
+    <% end %>
+    <% if @rental %>
+      <% order = @rental.order %>
+      <dl class="row mb-0">
+        <% {
+             user: order.user ? link_to(order.user.name, admin_user_path(order.user)) : t('counsels.deleted_user'),
+             fc: order.user&.user_fc&.admin&.name || t('locker_rentals.not_inserted'),
+             phone: add_hyphen(order.user&.phone).presence || t('locker_rentals.not_inserted'),
+             transaction_date: get_dt_format(order.last_transaction_date),
+             period: t('locker_rentals.months', count: @rental.quantity),
+             start_date: get_dt_format(@rental.start_date),
+             end_date: tag.span(get_dt_format(@rental.end_date), class: @rental.status == :expired ? 'text-danger' : 'text-success'),
+             sell_price: locker_price(order.sell_price),
+             payment: number_to_currency(order.total_payment),
+             memo: order.order_content ? simple_format(h(order.order_content.content)) : t('locker_rentals.not_inserted')
+           }.each do |column, value| %>
+          <dt class="col-5"><%= t("locker_rentals.columns.#{column}") %></dt>
+          <dd class="col-7"><%= value %></dd>
+        <% end %>
+      </dl>
+    <% elsif @cell.nil? %>
+      <p class="mb-0"><%= t('locker_rentals.guide') %></p>
+    <% elsif @cell.breakdown.nil? %>
+      <p class="mb-0 text-center"><%= t('locker_rentals.statuses.await') %></p>
+    <% end %>
+  </div>
+</div>
+<% (@cell&.reservations || []).each do |rental| %>
+  <%= link_to admin_locker_rentals_path(rental_id: rental.id), class: 'card border-info mb-3 text-decoration-none reservation' do %>
+    <h3 class="card-header text-bg-info"><%= t('locker_rentals.statuses.reserved') %><% if rental == @rental %> <i class="material-icons">done_all</i><% end %></h3>
+    <div class="card-body">
+      <div><%= rental.user&.name || t('counsels.deleted_user') %></div>
+      <div><%= get_dt_format(rental.start_date) %> ~ <%= get_dt_format(rental.end_date) %></div>
+      <div><%= t('locker_rentals.months', count: rental.quantity) %></div>
+    </div>
+  <% end %>
+<% end %>

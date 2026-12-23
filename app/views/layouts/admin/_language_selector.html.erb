@@ -1,0 +1,21 @@
+<% languages = Admin::FooterHelper::SITE_LANGUAGES %>
+<% current = I18n.locale.to_s %>
+<div class="dropup">
+  <button type="button" class="footer-lang-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<%= t('footer.language_select') %>">
+    <%= footer_icon(:languages) %>
+    <%= flag_icon(current) %>
+    <span><%= languages[current] %></span>
+    <%= footer_icon(:chevron_up, size: 14, css: 'footer-lang-caret') %>
+  </button>
+  <ul class="dropdown-menu footer-lang-menu">
+    <% languages.each do |code, label| %>
+      <% active = code == current %>
+      <li>
+        <%= link_to switch_locale_path(code), class: ['dropdown-item', { active: active }], hreflang: code, lang: code, 'aria-current': ('true' if active), data: { turbo: false } do %>
+          <span class="d-flex align-items-center gap-2"><%= flag_icon(code) %><%= label %></span>
+          <%= footer_icon(:check, size: 16) if active %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

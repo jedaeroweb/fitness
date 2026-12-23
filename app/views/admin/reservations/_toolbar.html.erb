@@ -1,0 +1,30 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <div class="btn-group" role="group" aria-label="<%= t('reservations.view') %>">
+    <% Admin::ReservationsController::VIEWS.each do |view| %>
+      <%= link_to t("reservations.views.#{view}"), admin_reservations_path(calendar_params(view: view)), class: ['btn', @view == view ? 'btn-primary' : 'btn-outline-secondary'], 'aria-current': ('page' if @view == view) %>
+    <% end %>
+  </div>
+  <div class="d-flex align-items-center gap-1" id="reservation_date">
+    <%= link_to admin_reservations_path(calendar_params(date: @previous)), class: 'btn btn-outline-secondary px-1 lh-1', title: t('reservations.previous'), 'aria-label': t('reservations.previous') do %>
+      <i class="material-icons" aria-hidden="true">chevron_left</i>
+    <% end %>
+    <%# 날짜를 누르면 달력이 열린다. %>
+    <%= form_with url: admin_reservations_path, method: :get, class: 'reservation-date', data: { controller: 'auto-submit' } do %>
+      <% calendar_params(date: nil).each do |name, value| %><%= hidden_field_tag name, value, id: nil %><% end %>
+      <strong aria-hidden="true"><%= reservation_period_title(@view, @dates) %></strong>
+      <%= date_field_tag :date, @date, id: 'reservation_list_date', required: true, 'aria-label': t('reservations.columns.date'), data: { action: 'click->auto-submit#openPicker change->auto-submit#submitIfValid' } %>
+    <% end %>
+    <%= link_to admin_reservations_path(calendar_params(date: @next)), class: 'btn btn-outline-secondary px-1 lh-1', title: t('reservations.next'), 'aria-label': t('reservations.next') do %>
+      <i class="material-icons" aria-hidden="true">chevron_right</i>
+    <% end %>
+    <% unless @dates.cover?(Date.current) %>
+      <%= link_to t(:today), admin_reservations_path(calendar_params.except(:date)), class: 'btn btn-outline-secondary ms-1' %>
+    <% end %>
+  </div>
+  <% unless own_only? %>
+    <%= form_with url: admin_reservations_path, method: :get, data: { controller: 'auto-submit' } do %>
+      <% calendar_params(trainer: nil).each do |name, value| %><%= hidden_field_tag name, value, id: nil %><% end %>
+      <%= select_tag :trainer, options_from_collection_for_select(trainers, :id, :name, @trainer&.id), include_blank: t('reservations.all_trainers'), class: 'form-select', 'aria-label': t('reservations.trainers'), data: { action: 'change->auto-submit#submit' } %>
+    <% end %>
+  <% end %>
+</div>

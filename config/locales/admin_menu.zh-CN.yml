@@ -1,0 +1,27 @@
+zh-CN:
+  admin_menu:
+    main: 主菜单
+    open: 打开菜单
+    title: 管理菜单
+    settings: 设置
+    company: '公司信息'
+    notices: 公告管理
+    error_reports: 分店修改申请
+    counsel_requests: App 咨询
+    user_stop_requests: App 停课申请
+    products: 商品管理
+    product_categories: 商品分类管理
+    branches: 分店管理
+    centers: 中心管理
+    permissions: 权限管理
+    roles: 角色管理
+    role_permissions: 角色权限管理
+    admin_permissions: 用户权限管理
+    jobs: 职业管理
+    visit_routes: 来访途径管理
+    order_block_excels: Excel 导入课程
+    enroll_pts: PT 编号查询
+    no_fcs: 未指定 FC 的会员
+    order_edit_logs: 订单修改记录
+    account_edit_logs: 结算修改记录
+    counsel_edit_logs: 咨询修改记录

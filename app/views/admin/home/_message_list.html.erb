@@ -1,0 +1,39 @@
+<% if @message_receivers.empty? %>
+  <div class="card-body text-center text-body-secondary py-5">
+    <i class="material-icons d-block fs-1 mb-2">chat</i>
+    <%= t('home_messages.empty') %>
+  </div>
+<% else %>
+  <div class="table-responsive">
+    <table id="user_message_list" class="table table-hover align-middle mb-0">
+      <thead class="thead-default">
+      <tr>
+        <th class="text-nowrap ps-3"><%= t('home_messages.type') %></th>
+        <th class="w-100"><%= t('home_messages.message') %></th>
+        <th class="text-nowrap"><%= t('home_messages.sent_at') %></th>
+        <% if can?(:destroy, MessageReceiver) %>
+          <th class="text-center"><%= t(:manage) %></th>
+        <% end %>
+      </tr>
+      </thead>
+      <tbody>
+      <% @message_receivers.each do |receiver| %>
+        <% message = receiver.message %>
+        <tr>
+          <td class="text-nowrap ps-3"><%= message_type_badge(message) %></td>
+          <td class="text-break">
+            <%= link_to message.title, admin_message_content_path(message), class: 'text-decoration-none', data: { action: 'click->modal#open' } %>
+            <div class="small text-body-secondary"><%= message.message_content.content.to_s.squish.truncate(80) %></div>
+          </td>
+          <td class="text-nowrap"><%= l(message.created_at, format: :short) %></td>
+          <% if can?(:destroy, receiver) %>
+            <td class="text-center text-nowrap pe-3">
+              <%= link_to t(:delete), admin_message_receiver_path(receiver), class: 'btn btn-sm btn-danger', data: { turbo_method: :delete, turbo_confirm: t('home_messages.delete_confirm') } %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

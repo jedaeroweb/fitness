@@ -1,0 +1,74 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+  <h3 class="h5 mb-0"><%= t('searches.all_users') %> <strong id="search_count" class="text-primary ms-1"><%= t('people.count', count: number_with_delimiter(@user_count)) %></strong></h3>
+  <% if can?(:create, Message) %>
+    <%= link_to new_admin_message_path, class: 'btn btn-sm btn-secondary d-inline-flex align-items-center gap-1' do %>
+      <i class="material-icons" style="font-size:1.1rem" aria-hidden="true">mail</i><%= t('searches.send_message') %>
+    <% end %>
+  <% end %>
+</div>
+<% if @users.empty? %>
+  <div class="card">
+    <div class="card-body text-center text-body-secondary py-5">
+      <i class="material-icons d-block fs-1 mb-2" aria-hidden="true">person_search</i><%= t('people.empty') %>
+    </div>
+  </div>
+<% else %>
+  <div class="card overflow-hidden">
+    <div class="table-responsive">
+      <table id="search_list" class="table table-hover align-middle mb-0" data-controller="click-redirect">
+        <thead class="thead-default">
+        <tr class="text-nowrap">
+          <th class="ps-3"><%= t('searches.columns.user') %></th>
+          <th><%= t(:phone) %></th>
+          <th><%= t('searches.columns.product') %></th>
+          <th><%= t('enrolls.period') %></th>
+          <th class="text-end"><%= t('searches.columns.quantity') %></th>
+          <th><%= t('enrolls.trainer') %></th>
+          <th><%= t(:admin_id, scope: 'activerecord.attributes.user_fc') %></th>
+          <th><%= Enroll.human_attribute_name(:transaction_date) %></th>
+          <th class="text-end pe-3"><%= t('searches.columns.payment') %></th>
+        </tr>
+        </thead>
+        <tbody>
+        <% none = tag.span('-', class: 'text-body-secondary') %>
+        <% @users.each do |user| %>
+          <% sale = @sales.main(user) %>
+          <% others = @sales.others(user) %>
+          <tr class="text-nowrap" style="cursor:pointer" data-action="click->click-redirect#rowClick">
+            <td class="ps-3">
+              <div class="d-flex align-items-center gap-2">
+                <%= member_thumb(user) %>
+                <div>
+                  <%= link_to user.name, admin_user_path(user), class: 'd-block fw-semibold text-truncate', style: 'max-width:10rem', title: user.name, data: { action: 'click->click-redirect#rowLink' } %>
+                  <small class="text-body-secondary"><%= person_summary(user) %></small>
+                </div>
+              </div>
+            </td>
+            <td><%= add_hyphen(user.phone.presence) || none %></td>
+            <% if sale %>
+              <td>
+                <%= MemberSales.title(sale) %>
+                <%= sale_status_badge(sale) %>
+                <% if others.any? %>
+                  <small class="d-block text-body-secondary" title="<%= others.map { |other| MemberSales.title(other) }.join(', ') %>"><%= t('searches.others', count: others.size) %></small>
+                <% end %>
+              </td>
+              <td><%= sale.start_date %><small class="d-block text-body-secondary">~ <%= sale.end_date %></small></td>
+              <td class="text-end"><%= sale_quantity(sale) %></td>
+            <% else %>
+              <td><span class="text-body-secondary"><%= t('searches.no_sale') %></span></td>
+              <td><%= none %></td>
+              <td class="text-end"><%= none %></td>
+            <% end %>
+            <td><%= user.user_trainer&.admin&.name || none %></td>
+            <td><%= user.user_fc&.admin&.name || none %></td>
+            <td><%= sale&.order&.last_transaction_date || none %></td>
+            <td class="text-end pe-3"><%= sale ? number_to_currency(sale.order.sell_price) : none %></td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="mt-3"><%= paginate @users %></div>
+<% end %>

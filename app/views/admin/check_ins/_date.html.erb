@@ -1,0 +1,17 @@
+<%# 하루씩 옮기거나 날짜를 고른다. %>
+<div class="d-flex align-items-center gap-1 mt-3" id="check_in_date">
+  <%= link_to admin_check_ins_path(date: @date - 1), class: 'btn btn-outline-secondary px-1 lh-1', title: t('check_ins.prev_day'), 'aria-label': t('check_ins.prev_day') do %>
+    <i class="material-icons" aria-hidden="true">chevron_left</i>
+  <% end %>
+  <%= form_with url: admin_check_ins_path, method: :get, class: 'flex-grow-1', style: 'min-width:0', data: { controller: 'auto-submit' } do %>
+    <%= date_field_tag :date, @date, id: 'check_in_list_date', min: '2000-01-01', max: Date.current, required: true, class: 'form-control px-2', 'aria-label': t('check_ins.date'),
+                       data: { action: 'change->auto-submit#submitIfValid' } %>
+  <% end %>
+  <% if @date.today? %>
+    <button type="button" class="btn btn-outline-secondary px-1 lh-1" disabled aria-label="<%= t('check_ins.next_day') %>"><i class="material-icons" aria-hidden="true">chevron_right</i></button>
+  <% else %>
+    <%= link_to admin_check_ins_path(date: @date + 1), class: 'btn btn-outline-secondary px-1 lh-1', title: t('check_ins.next_day'), 'aria-label': t('check_ins.next_day') do %>
+      <i class="material-icons" aria-hidden="true">chevron_right</i>
+    <% end %>
+  <% end %>
+</div>

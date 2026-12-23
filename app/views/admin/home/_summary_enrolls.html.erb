@@ -1,0 +1,56 @@
+<%# 끝나지 않은 수강. PT 는 있을 때만 따로 보여준다. %>
+<% add = ([t(:new_enroll), new_admin_enroll_path(user_id: @user, member: 1)] if can?(:create, Enroll)) %>
+<% { enrolls: @summary_enrolls, pts: @summary_pts }.each do |kind, enrolls| %>
+  <% next if kind == :pts && enrolls.empty? %>
+  <div class="col-12">
+    <article id="user_<%= kind %>_card" class="card info-card">
+      <%= render 'admin/home/summary_header', icon: kind == :pts ? 'directions_run' : 'fitness_center', title: t("member_summary.#{kind}"), all_path: admin_home_enrolls_path(@user), add: add, count: nil %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="thead-default">
+          <tr>
+            <th><%= Enroll.human_attribute_name(:transaction_date) %></th>
+            <th><%= t('enrolls.status') %></th>
+            <th><%= Enroll.human_attribute_name(:course_id) %></th>
+            <th><%= t('enrolls.trainer') %></th>
+            <% if kind == :pts %>
+              <% %w[total used remaining commission].each do |name| %><th class="text-end"><%= t("member_summary.#{name}") %></th><% end %>
+            <% else %>
+              <th><%= t('locker_rentals.columns.start_date') %></th>
+              <th><%= t('locker_rentals.columns.end_date') %></th>
+              <th><%= t('enrolls.period') %></th>
+            <% end %>
+            <th class="text-end"><%= Enroll.human_attribute_name(:price) %></th>
+            <th class="text-end"><%= t('member_summary.payment') %></th>
+          </tr>
+          </thead>
+          <tbody>
+          <% if enrolls.empty? %>
+            <tr><td colspan="9" class="text-center text-body-secondary py-4"><%= t('member_summary.no_enroll') %></td></tr>
+          <% end %>
+          <% enrolls.each do |enroll| %>
+            <% order = enroll.order; trainer = enroll.enroll_trainer&.admin %>
+            <tr>
+              <td><%= order.last_transaction_date %></td>
+              <td><%= enroll_status_badge(enroll.status) %></td>
+              <td><%= order.order_products.map { |line| [line.product.product_category&.title, line.product.title].compact.join(' / ') }.join(', ') %></td>
+              <td><%= trainer&.name || '-' %></td>
+              <% if kind == :pts %>
+                <% remaining = enroll.remaining; commission = enroll.session_commission(trainer) %>
+                <% [enroll.quantity, enroll.quantity - remaining, remaining].each do |count| %><td class="text-end"><%= t('member_summary.times', count: count) %></td><% end %>
+                <td class="text-end"><%= commission ? number_to_currency(commission) : '-' %></td>
+              <% else %>
+                <td><%= enroll.start_date %></td>
+                <td><%= enroll.end_date %></td>
+                <td><%= enroll.quantity %><%= t("enrolls.units.#{enroll.period_unit}") %></td>
+              <% end %>
+              <td class="text-end"><%= number_to_currency(order.sell_price) %></td>
+              <td class="text-end"><span class="<%= order.total_payment < order.sell_price ? 'text-danger' : 'text-success' %>"><%= number_to_currency(order.total_payment) %></span></td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+<% end %>

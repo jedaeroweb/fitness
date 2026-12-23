@@ -1,0 +1,30 @@
+<%# 회원을 고르기 전에는 검색 목록, 고른 다음에는 사용자정보. 이 frame 만 바뀌므로 입력하던 내용은 남는다. %>
+<%= turbo_frame_tag 'sale_user' do %>
+  <h3><%= t(user ? 'locker_rentals.titles.user_info' : 'locker_rentals.select_user') %></h3>
+  <div class="card">
+    <div class="card-body">
+      <% if user %>
+        <%= tag.div id: 'user_info', class: 'row', data: { user_id: user.id } do %>
+          <div class="col-6"><%= render 'admin/users/profile_photo', user: user %></div>
+          <div class="col-6">
+            <label><%= t('locker_rentals.columns.user') %></label>
+            <p id="user_name"><%= user.name %></p>
+            <label><%= t(:birthday, scope: [:activerecord, :attributes, :user]) %></label>
+            <p id="user_birthday"><%= user.birthday ? get_dt_format(user.birthday) : t('locker_rentals.not_inserted') %></p>
+          </div>
+          <div class="col-12 mt-3">
+            <label><%= t('locker_rentals.columns.phone') %></label>
+            <p id="user_phone" class="mb-0"><%= add_hyphen(user.phone).presence || t('locker_rentals.not_inserted') %></p>
+          </div>
+          <% if changeable %>
+            <div class="col-12 mt-3 d-grid">
+              <%= link_to t('locker_rentals.change_user'), admin_user_pick_path, id: 'change_user', class: 'btn btn-secondary' %>
+            </div>
+          <% end %>
+        <% end %>
+      <% else %>
+        <%= render 'admin/sales/user_search' %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

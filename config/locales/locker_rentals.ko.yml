@@ -1,0 +1,127 @@
+ko:
+  locker_rentals:
+    not_set: '미정'
+    select_no: '선택하세요'
+    no_select: '선택안함'
+    guide: '락커 번호를 선택하세요'
+    free: '무료'
+    not_inserted: '입력안됨'
+    months: '%{count}개월'
+    no_locker: '락커가 없습니다'
+    register_locker_first: '먼저 락커를 등록하세요'
+    register_locker: '락커등록'
+    exist_reservation: '예약있음'
+    exist_reservations: '예약 %{count}개 있음'
+    unassigned: '번호 미정 대여'
+    select_user: '회원선택'
+    change_user: '회원 다시 선택'
+    dates_overlap: '해당기간에 겹치는 대여항목이 있어서 다시 선택해야합니다.'
+    statuses:
+      await: '대기'
+      using: '사용'
+      expired: '만료'
+      breakdown: '고장'
+      reserved: '예약'
+      ended: '종료'
+    empty: '락커 대여 내역이 없습니다.'
+    unavailable:
+      using: '사용중인 락커'
+      breakdown: '고장난 락커'
+    actions:
+      rent: '대여'
+      reserve: '대여 예약'
+      rent_again: '재대여'
+      edit: '수정'
+      move: '이동'
+      finish: '종료'
+      add_breakdown: '고장등록'
+      remove_breakdown: '고장해제'
+    messages:
+      rented: '락커가 대여되었습니다'
+      moved: '락커대여 시설,번호가 이동되었습니다'
+      ended: '종료처리 되었습니다'
+      breakdown_added: '고장락커로 등록되었습니다'
+      breakdown_removed: '고장락커가 해제되었습니다'
+    titles:
+      user_info: '사용자정보'
+      locker_info: '락커정보'
+      rental_info: '대여기본정보'
+      price_info: '대여가격정보'
+      order_info: '주문정보'
+      end_info: '종료정보'
+      current_locker: '현재 락커 번호'
+      move_locker: '이동 락커 번호'
+    columns:
+      user: '회원명'
+      fc: '담당FC'
+      phone: '전화번호'
+      transaction_date: '거래일'
+      period: '기간'
+      start_date: '시작일'
+      end_date: '종료일'
+      sell_price: '판매가격'
+      payment: '결제'
+      memo: '메모'
+      locker: '락커'
+      'no': '락커번호'
+      description: '설명'
+      original_price: '원가격'
+      dc_rate: '할인률(%)'
+      dc_price: '할인가격(원)'
+      payment_method: '결제방법'
+    payment_methods:
+      cash: '현금'
+      card: '신용카드'
+      mix: '혼합'
+    refund:
+      insert: '환불입력'
+      total_payment: '총 결제금액'
+      type: '환불방법'
+      all: '전액환불'
+      calculated: '계산환불'
+      etc: '기타'
+      amount: '환불금액'
+      method: '환불결제방법'
+  activerecord:
+    attributes:
+      locker:
+        quantity: '락커 수'
+        start_no: '시작번호'
+        order_no: '정렬순서'
+        use_not_set: '번호를 정하지 않고 대여할 수 있음'
+      locker_breakdown:
+        'no': '락커번호'
+        description: '설명'
+      locker_rental:
+        user_id: '회원'
+        locker: '락커'
+        locker_id: '락커'
+        'no': '락커번호'
+        quantity: '대여월수'
+        price: '판매가격'
+        payment_method: '결제방법'
+        transaction_date: '거래일'
+        content: '메모'
+    errors:
+      models:
+        locker:
+          attributes:
+            quantity:
+              in: '는 %{count} 사이로 입력하세요'
+        locker_rental:
+          attributes:
+            base:
+              mix_mismatch: '결제값과 현금+카드 입력합이 일치하지 않습니다.'
+              invalid_refund: '환불금액을 확인하세요.'
+            end_date:
+              before_start_date: '은 시작일보다 빠를 수 없습니다'
+              invalid: '은 시작일부터 오늘(이미 만료됐으면 종료일)까지만 됩니다'
+            quantity:
+              in: '는 %{count} 사이로 입력하세요'
+            locker:
+              required: '를 선택하세요'
+            'no':
+              select: '를 선택하세요'
+              invalid: '가 락커 범위를 벗어났습니다'
+              using: '%{no}번은 해당 기간에 다른 대여나 예약이 있습니다'
+              breakdown: '%{no}번은 고장상태입니다'

@@ -1,0 +1,31 @@
+<%# locals: headers. 블록은 사람(상담)마다 이름과 가운데 칸들을 그린다. %>
+<div class="table-responsive" data-people-select-target="page" data-page="<%= @people.current_page %>">
+  <table id="employee_people_table" class="table table-hover align-middle">
+    <thead class="thead-default">
+    <tr>
+      <th class="text-nowrap"><%= t(:increment_number) %></th>
+      <th><%= t('employees.columns.person') %></th>
+      <% headers.each do |header| %>
+        <th class="text-end text-nowrap"><%= header %></th>
+      <% end %>
+      <th class="text-end" style="width:50px">
+        <input type="checkbox" class="form-check-input" autocomplete="off" aria-label="<%= t('employees.select_page') %>" data-people-select-target="header" data-action="people-select#choosePage">
+      </th>
+    </tr>
+    </thead>
+    <tbody>
+    <% if @people.empty? %>
+      <tr><td colspan="<%= headers.size + 3 %>" class="text-center"><%= t(:no_data) %></td></tr>
+    <% end %>
+    <% @people.each_with_index do |record, index| %>
+      <tr style="cursor:pointer" data-action="click->people-select#clickRow">
+        <td><%= number_with_delimiter(@people_count - @people.offset_value - index) %></td>
+        <%= yield record %>
+        <td class="text-end">
+          <input type="checkbox" value="<%= record.id %>" class="form-check-input" autocomplete="off" aria-label="<%= t('employees.select_person') %>" data-people-select-target="person" data-action="people-select#choose">
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,74 @@
+zh-CN:
+  age: "%{count} 岁"
+  employee_detail_info: 员工详细信息
+  admin_detail: 员工详细信息
+  employees:
+    account: 登录账户
+    account_hint: 填写电子邮件后可用其登录。不需要登录的员工请留空。
+    password_hint: 仅在更改时输入
+    duties: 负责业务
+    own_role: 不能更改自己的权限
+    own_status: '不能更改自己的在职状态'
+    delete_confirm: '要删除 %{name} 员工吗？员工列表中将不再显示，并且无法登录。销售和咨询记录会保留。'
+    delete_charges: '该员工还负责 %{count} 名会员，请在删除前更换负责人。'
+    deleted: '已删除 %{name} 员工。'
+    own_delete: '不能删除自己。'
+    status_hint: '离职或停职的员工无法登录，已登录的也会被退出。'
+    work_statuses:
+      H: '在职'
+      R: '离职'
+      L: '停职'
+    no_account: 无账户
+    tabs:
+      users: 负责会员
+      counsels: 咨询会员
+    users_list: 负责会员列表
+    counsels_list: 咨询会员列表
+    there_are_n_users: 共有 <strong class="mark">%{count}</strong> 名负责会员
+    there_are_n_counsels: 共有 <strong class="mark">%{count}</strong> 条咨询
+    changed: 会员的负责人已更改
+    change: 更改
+    select_people: 请选择会员
+    selected_people: 将选中的 %{count} 人
+    set_to_none: 设为未指定
+    change_to: 更改为 FC %{name}
+    select_all: 全选
+    select_page: 选择本页全部
+    select_person: 选择
+    pages:
+      label: 选择页面
+      none: 未选择
+      odd: 选择奇数页
+      even: 选择偶数页
+    statuses:
+      available: 有效
+      expired: 已到期
+    periods:
+      m1: 不足 3 个月
+      m3: 3 个月以上~不足 6 个月
+      m6: 6 个月以上~不足 12 个月
+      m12: 12 个月以上~不足 24 个月
+      m24: 24 个月以上
+    columns:
+      person: 姓名 / 电话号码
+      status: 状态
+      period: 期间
+      transaction_date: 交易日期
+  activerecord:
+    attributes:
+      admin:
+        status: '在职状态'
+        role_id: 权限
+        is_fc: FC
+        is_trainer: 教练
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: 不能更改自己的
+              too_high: 不能高于自己的权限
+            status:
+              own: '不能更改自己的'
+            commission_rate:
+              in: 必须在 %{count} 之间

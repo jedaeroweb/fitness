@@ -1,0 +1,18 @@
+<article id="check_in_rentals" class="card h-100">
+  <h3 class="card-header fs-5"><%= t('check_ins.rentals') %></h3>
+  <% if @rentals.empty? %>
+    <div class="card-body text-body-secondary"><%= t('check_ins.no_rental') %></div>
+  <% else %>
+    <ul class="list-group list-group-flush">
+      <% @rentals.each do |rental| %>
+        <li class="list-group-item bg-transparent d-flex align-items-center justify-content-between gap-2">
+          <div>
+            <div><%= rental.locker.product.title %> <strong><%= rental.no ? t('check_ins.locker_no', no: rental.no) : t('check_ins.locker_no_unset') %></strong></div>
+            <small class="text-body-secondary"><%= t('check_ins.until', date: rental.end_date) %></small>
+          </div>
+          <%= rental.status == :reserved ? tag.span(t('enrolls.statuses.reserved'), class: 'badge text-bg-info') : days_left_badge(rental.end_date) %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</article>

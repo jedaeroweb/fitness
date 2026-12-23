@@ -1,0 +1,4 @@
+<span class="card-tools">
+  <%= card_tool 'edit', t(:edit), edit_admin_prepared_message_path(prepared_message) if can?(:update, prepared_message) %>
+  <%= card_tool 'delete', t(:delete), admin_prepared_message_path(prepared_message), class: 'danger', data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } if can?(:destroy, prepared_message) %>
+</span>

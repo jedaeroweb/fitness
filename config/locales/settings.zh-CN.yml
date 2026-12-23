@@ -1,0 +1,20 @@
+zh-CN:
+  settings:
+    created_on: '登记日期'
+    delete_confirm: '要删除 %{title} 吗？'
+    delete_used: '有 %{count} 名会员选择了此项，删除后其信息中将显示为空。'
+    edit_company: '修改公司信息'
+    plan: '使用套餐'
+    branch_count: '分店数'
+    remove_picture: '删除图片'
+    picture_hint: '显示在左上角公司名称旁边。可上传 10MB 以内的 jpg、png、gif 文件。'
+  activerecord:
+    attributes:
+      company:
+        picture: '公司图片'
+    errors:
+      models:
+        company:
+          attributes:
+            picture:
+              invalid_file: '无法上传，请使用 10MB 以内的 jpg、png、gif 图片。'

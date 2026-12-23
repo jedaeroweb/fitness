@@ -1,0 +1,52 @@
+ko:
+  auth:
+    sessions:
+      admin_only: "관리자 권한이 없습니다"
+      blocked:
+        R: "퇴사 처리된 계정이라 로그인할 수 없습니다. 관리자에게 문의해 주세요."
+        L: "휴직 상태인 계정이라 로그인할 수 없습니다. 관리자에게 문의해 주세요."
+        deleted: "삭제된 직원의 계정이라 로그인할 수 없습니다. 관리자에게 문의해 주세요."
+        branch_deleted: "삭제된 지점의 계정이라 로그인할 수 없습니다. 관리자에게 문의해 주세요."
+      invalid: "이메일이나 비밀번호가 맞지않습니다."
+      rate_limited: "로그인 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요."
+      signed_out: "정상적으로 로그아웃 되었습니다."
+    passwords:
+      confirmation: "비밀번호 확인"
+      forgot: "비밀번호를 잊으셨나요?"
+      send: "비밀번호 재설정 메일 받기"
+      sent: "등록된 이메일 주소인 경우, 잠시 후 비밀번호 재설정 링크를 이메일로 받으시게 됩니다."
+      invalid_token: "비밀번호 재설정 링크가 올바르지 않거나 만료되었습니다."
+      change: "비밀번호 변경"
+      updated: "비밀번호를 변경했습니다. 다시 로그인해 주세요."
+    registrations:
+      password_help: "비밀번호 변경을 원하지 않으면 비워 두세요."
+      current_password: "현재 비밀번호"
+      current_password_help: "정보를 변경하려면 입력하세요."
+      save: "저장"
+      signed_up: "회원가입이 완료되었습니다."
+      updated: "당신의 계정을 성공적으로 업데이트 하였습니다."
+      destroyed: "계정이 성공적으로 제거 되었습니다."
+    oauth:
+      sign_in: "%{provider}(으)로 로그인"
+      link: "%{provider} 계정 연결"
+      failure: "소셜 로그인에 실패했습니다. 다시 시도해 주세요."
+      not_linked: "연결된 계정이 없습니다. 비밀번호로 로그인한 뒤 회원정보 화면에서 계정을 연결해 주세요."
+      linked: "계정을 연결했습니다."
+      linked_to_other: "이미 다른 회원에게 연결된 계정입니다."
+      providers:
+        kakao: "카카오"
+        naver: "네이버"
+        google_oauth2: "구글"
+        facebook: "페이스북"
+        github: "깃허브"
+        twitter: "트위터"
+        apple: "애플"
+    mailer:
+      subject: "비밀번호 재설정 안내"
+      instruction: "아래 링크에서 비밀번호를 변경할 수 있습니다. 링크는 15분 동안 유효합니다."
+      ignore: "요청하지 않으셨다면 이 메일을 무시해 주세요. 비밀번호는 바뀌지 않습니다."
+  errors:
+    messages:
+      not_saved:
+        one: "오류 1개 때문에 %{resource} 정보를 저장하지 못했습니다:"
+        other: "오류 %{count}개 때문에 %{resource} 정보를 저장하지 못했습니다:"

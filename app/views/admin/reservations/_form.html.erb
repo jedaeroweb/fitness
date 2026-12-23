@@ -1,0 +1,56 @@
+<%= form_with(model: [:admin, reservation], id: 'reservation_form') do |form| %>
+  <%= form.hidden_field :user_id, value: user&.id, data: { reservation_form_target: 'userId' } if reservation.new_record? %>
+  <%= render 'admin/sales/errors', sale: reservation %>
+  <div class="row">
+    <article class="col-12 col-xl-6 mb-3">
+      <h3><%= t('reservations.schedule') %></h3>
+      <div class="card">
+        <div class="card-body"><div class="row">
+          <div class="col-12 form-group">
+            <%= form.label :date %>
+            <%= form.date_field :date, required: true, class: 'form-control' %>
+          </div>
+          <div class="col-6 form-group">
+            <%= form.label :time %>
+            <%= form.select :time, reservation_times | [reservation.time.presence].compact, {}, class: 'form-control' %>
+          </div>
+          <div class="col-6 form-group">
+            <%= form.label :progress_time %>
+            <%= form.select :progress_time, Reservation::PROGRESS_TIMES.map { |minutes| [t('reservations.minutes', count: minutes), minutes] }, {}, class: 'form-control' %>
+          </div>
+        </div></div>
+      </div>
+    </article>
+    <article class="col-12 col-xl-6 mb-3">
+      <h3><%= t('reservations.lesson') %></h3>
+      <div class="card">
+        <div class="card-body"><div class="row">
+          <div class="col-6 form-group">
+            <%= form.label :reservation_type %>
+            <%= form.select :reservation_type, Reservation::TYPES.map { |type| [t("reservations.types.#{type}"), type] }, {}, class: 'form-control', data: { reservation_form_target: 'type', action: 'reservation-form#changeType' } %>
+          </div>
+          <div class="col-6 form-group">
+            <%= form.label :manager_id %>
+            <%= form.select :manager_id, reservation_manager_options(managers | [reservation.manager].compact, reservation.manager_id), { include_blank: t(:select) }, class: 'form-control', data: { reservation_form_target: 'manager' } %>
+          </div>
+          <div class="col-12">
+            <%= tag.fieldset hidden: !reservation.pt?, disabled: !reservation.pt?, data: { reservation_form_target: 'enrollArea' } do %>
+              <%= form.label :enroll_id %>
+              <%= render 'enrolls', user_id: user&.id, reservation: reservation %>
+            <% end %>
+          </div>
+        </div></div>
+      </div>
+    </article>
+  </div>
+  <article class="card">
+    <div class="card-body">
+      <%= form.label :content %>
+      <%= form.text_area :content, rows: 3, class: 'form-control' %>
+    </div>
+  </article>
+  <div class="form-submit mt-3">
+    <%= form.submit t(reservation.new_record? ? 'reservations.submit' : :edit), class: 'btn btn-primary btn-block btn-lg', disabled: user.nil?, data: { reservation_form_target: 'submit' } %>
+    <%= link_to t(:link_list), admin_reservations_path({ date: reservation.date }.compact), class: 'btn btn-secondary btn-lg' %>
+  </div>
+<% end %>

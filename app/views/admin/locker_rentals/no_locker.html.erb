@@ -1,0 +1,11 @@
+<section id="locker_rentals">
+  <div class="card border-warning">
+    <h3 class="card-header bg-warning"><%= t('locker_rentals.no_locker') %></h3>
+    <div class="card-body">
+      <%= t('locker_rentals.register_locker_first') %>
+      <% if can?(:create, Locker) %>
+        <%= link_to t('locker_rentals.register_locker'), new_admin_locker_path, class: 'btn btn-secondary ms-2' %>
+      <% end %>
+    </div>
+  </div>
+</section>

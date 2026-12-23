@@ -1,0 +1,16 @@
+<%= form_with model: [:admin, @locker_breakdown], id: 'locker_breakdown_form' do |form| %>
+  <%= form.hidden_field :locker_id %>
+  <%= form.hidden_field :no %>
+  <div class="modal-header">
+    <h2 class="modal-title"><%= t('locker_rentals.actions.add_breakdown') %></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+  </div>
+  <div class="modal-body">
+    <p><%= @locker.title %> / <%= @locker_breakdown.no %></p>
+    <div class="form-group">
+      <%= form.label :description %>
+      <%= form.text_field :description, maxlength: 200, class: 'form-control' %>
+    </div>
+  </div>
+  <div class="modal-footer"><%= form.submit t('locker_rentals.actions.add_breakdown'), class: 'btn btn-primary btn-block' %></div>
+<% end %>

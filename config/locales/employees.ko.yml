@@ -1,0 +1,74 @@
+ko:
+  age: '%{count}세'
+  employee_detail_info: '직원 상세정보'
+  admin_detail: '직원 상세정보'
+  employees:
+    account: '로그인 계정'
+    account_hint: '이메일을 적으면 그 이메일로 로그인할 수 있습니다. 로그인하지 않는 직원은 비워 두세요.'
+    password_hint: '바꿀 때만 입력하세요'
+    duties: '담당업무'
+    own_role: '자기 권한은 바꿀 수 없습니다'
+    own_status: '자기 재직상태는 바꿀 수 없습니다'
+    delete_confirm: '%{name} 직원을 삭제할까요? 직원 목록에서 사라지고 로그인할 수 없게 됩니다. 판매와 상담 기록은 남습니다.'
+    delete_charges: '담당하는 회원이 %{count}명 있습니다. 삭제하기 전에 담당자를 바꿔 주세요.'
+    deleted: '%{name} 직원이 삭제되었습니다.'
+    own_delete: '자기 자신은 삭제할 수 없습니다.'
+    status_hint: '퇴사나 휴직이면 로그인할 수 없고, 이미 되어 있는 로그인도 끊깁니다.'
+    work_statuses:
+      H: '재직'
+      R: '퇴사'
+      L: '휴직'
+    no_account: '계정 없음'
+    tabs:
+      users: '담당회원'
+      counsels: '상담회원'
+    users_list: '담당회원 목록'
+    counsels_list: '상담회원 목록'
+    there_are_n_users: '총 <strong class="mark">%{count}명</strong>의 담당회원이 있습니다'
+    there_are_n_counsels: '총 <strong class="mark">%{count}건</strong>의 상담이 있습니다'
+    changed: '회원의 담당자가 변경되었습니다'
+    change: '변경'
+    select_people: '회원을 선택해주세요'
+    selected_people: '선택된 %{count}명을'
+    set_to_none: '입력안됨으로 처리'
+    change_to: '%{name} FC로 변경합니다'
+    select_all: '전체선택'
+    select_page: '이 페이지 모두 선택'
+    select_person: '선택'
+    pages:
+      label: '페이지 선택'
+      none: '미선택'
+      odd: '홀수 페이지 선택'
+      even: '짝수 페이지 선택'
+    statuses:
+      available: '유효'
+      expired: '만료'
+    periods:
+      m1: '3개월 미만'
+      m3: '3개월 이상~6개월 미만'
+      m6: '6개월 이상~12개월 미만'
+      m12: '12개월 이상~24개월 미만'
+      m24: '24개월 이상'
+    columns:
+      person: '이름 / 전화번호'
+      status: '상태'
+      period: '기간'
+      transaction_date: '거래일'
+  activerecord:
+    attributes:
+      admin:
+        status: '재직상태'
+        role_id: '권한'
+        is_fc: 'FC'
+        is_trainer: '트레이너'
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: '은 자기 것을 바꿀 수 없습니다'
+              too_high: '은 자기 권한보다 높게 줄 수 없습니다'
+            status:
+              own: '는 자기 것을 바꿀 수 없습니다'
+            commission_rate:
+              in: '은 %{count} 사이로 입력하세요'

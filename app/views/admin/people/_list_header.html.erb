@@ -1,0 +1,14 @@
+<%# 왼쪽 목록 바로 위의 인원수와 추가 버튼. locals: model, title, count, url(전체 목록), new_path, add_label %>
+<div class="d-flex align-items-center justify-content-between mt-3 mb-2 people-list-header">
+  <div>
+    <h3 class="h6 mb-0"><%= list_search? ? t('people.found') : title %> <span class="text-body-secondary fw-normal ms-1"><%= t('people.count', count: number_with_delimiter(count.to_i)) %></span></h3>
+    <% if list_search? %>
+      <%= link_to t('people.show_all'), url, class: 'small' %>
+    <% end %>
+  </div>
+  <% if can?(:create, model) %>
+    <%= link_to new_path, class: 'btn btn-sm btn-primary d-inline-flex align-items-center gap-1 py-1 ps-2 pe-3 rounded-pill' do %>
+      <i class="material-icons" style="font-size:1.1rem" aria-hidden="true">add</i><%= add_label %>
+    <% end %>
+  <% end %>
+</div>

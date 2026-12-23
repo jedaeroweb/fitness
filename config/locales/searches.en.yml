@@ -1,0 +1,66 @@
+en:
+  searches:
+    not_ready: Filtering is not ready yet. All members are shown regardless of the conditions.
+    reset: Clear conditions
+    all_users: All members
+    send_message: Send message
+    no_sale: No purchases
+    no_category: No category
+    others: and %{count} more
+    order_type: Order type
+    locker: Locker
+    all_lockers: All lockers
+    any_no: Any number
+    rent_option: Locker number assigned
+    payment_status: Payment status
+    status: Status
+    reference_date: Reference date
+    include_reserved: Include reservations
+    period: Period
+    birthday_type: Birthday search
+    birthday_from: Birthday from
+    birthday_to: Birthday to
+    birthday_year: Birth year
+    birthday_month: Birth month
+    include_year: Match the year too
+    month: Month %{month}
+    columns:
+      user: Member
+      product: Product
+      quantity: Quantity
+      payment: Payment
+    user_types:
+      all: All members
+      default: Paying members
+      free: Free members
+    rent_options:
+      empty_no: No number
+      not_empty_no: Number assigned
+    payments:
+      refund: Refund
+      cash: Paid in cash
+      credit: Paid by card
+    statuses:
+      new: New
+      renew: Renewed
+      stop_start: Pause started
+      stop_end: Pause ended
+      attended: Attended
+      not_attended: Not attended
+      enroll_start: Enrollment started
+      enroll_end: Enrollment ended
+      rent_start: Locker started
+      rent_end: Locker ended
+      transfer_out: Transferred out
+      transfer_in: Transferred in
+      transaction_date: Transaction date
+    fields:
+      name: Name
+      phone: Phone
+      birthday: Birthday
+      visit_route: Referral source
+      company: Company
+    birthday_types:
+      period: By period
+      year: By birth year
+      month: By month

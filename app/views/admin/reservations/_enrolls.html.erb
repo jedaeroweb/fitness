@@ -1,0 +1,12 @@
+<%# 회원을 고르면 이 frame 만 다시 불러온다. %>
+<%= turbo_frame_tag 'reservation_enrolls', data: { reservation_form_target: 'enrolls', action: 'turbo:frame-load->reservation-form#fillManager' } do %>
+  <% enrolls = usable_enrolls(user_id, reservation) %>
+  <% if enrolls.any? %>
+    <%= select_tag 'reservation[enroll_id]', reservation_enroll_options(enrolls, reservation), id: 'reservation_enroll_id', class: 'form-control', data: { action: 'reservation-form#fillManager' } %>
+  <% elsif user_id %>
+    <p class="text-danger mb-0"><%= t('reservations.no_enroll') %>
+      <%= link_to t(:new_enroll), new_admin_enroll_path(user_id: user_id, member: 1), data: { turbo_frame: '_top' } if can?(:create, Enroll) %></p>
+  <% else %>
+    <p class="text-body-secondary mb-0"><%= t('reservations.pick_user') %></p>
+  <% end %>
+<% end %>

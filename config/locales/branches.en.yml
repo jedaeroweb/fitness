@@ -1,0 +1,12 @@
+en:
+  branches:
+    delete_confirm: 'Delete branch %{title}? It disappears from the branch list and its employees can no longer sign in. Member, order and settlement records are kept.'
+    deleted: 'Branch %{title} has been deleted.'
+    own_delete: 'You cannot delete your own branch.'
+    mine: 'My branch'
+    payments: 'Payment methods'
+    switch: 'Switch branch'
+    switched: 'You are now working in branch %{title}.'
+    used: 'In use'
+    unused: 'Not in use'
+    use_group_hint: 'When off, the group menu and tabs are hidden on the member pages of this branch. Existing groups are kept.'

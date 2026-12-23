@@ -1,0 +1,14 @@
+<%= render layout: 'tab', locals: { tab: 'counsels', fields: [[:complete, t('counsels.columns.result'), counsel_complete_options], [:counsel_type, t('counsels.columns.type'), counsel_type_options]] } do %>
+  <%= render layout: 'table', locals: { headers: %w[result type date].map { |column| t("counsels.columns.#{column}") } } do |counsel| %>
+    <td>
+      <% if counsel.person %>
+        <%= link_to employee_person_label(counsel.person), counsel.user ? admin_user_path(counsel.user) : admin_temp_user_path(counsel.temp_user), target: '_blank' %>
+      <% else %>
+        <%= t('counsels.deleted_user') %>
+      <% end %>
+    </td>
+    <td class="text-end text-nowrap"><%= tag.span counsel.complete? ? t('counsels.complete') : t('counsels.processing'), class: ('text-success' if counsel.complete?) %></td>
+    <td class="text-end text-nowrap"><%= t("counsels.types.#{counsel.counsel_type}") %></td>
+    <td class="text-end text-nowrap"><%= get_dt_format(counsel.registered_date) %></td>
+  <% end %>
+<% end %>

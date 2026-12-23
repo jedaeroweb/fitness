@@ -1,0 +1,9 @@
+<%# 지점 목록의 그룹 사용 스위치. 누르면 바로 저장한다. locals: branch %>
+<% id = dom_id(branch, :use_group_input) %>
+<%= form_with url: use_group_admin_branch_path(branch), method: :patch, id: dom_id(branch, :use_group), class: 'form-check form-switch mb-0 text-nowrap',
+              data: { controller: 'auto-submit', action: 'turbo:submit-end->auto-submit#revert' } do %>
+  <%= hidden_field_tag 'branch[use_group]', 0, id: nil, autocomplete: 'off' %>
+  <%= check_box_tag 'branch[use_group]', 1, branch.use_group?, id: id, class: 'form-check-input', role: 'switch', autocomplete: 'off',
+                    'aria-label': "#{branch.title} #{Branch.human_attribute_name(:use_group)}", data: { action: 'auto-submit#submit' } %>
+  <%= label_tag id, t(branch.use_group? ? 'branches.used' : 'branches.unused'), class: 'form-check-label' %>
+<% end %>

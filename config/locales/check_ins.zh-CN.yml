@@ -1,0 +1,59 @@
+zh-CN:
+  time:
+    formats:
+      check_in: "%Y年%-m月%-d日（%a）%H:%M"
+  activerecord:
+    errors:
+      models:
+        check_in:
+          attributes:
+            in_time:
+              blank: 不能为空
+              taken: 已经登记过
+              future: 不能晚于今天
+  check_ins:
+    calendar: 选择日期 / 查看出入
+    list: 出入记录列表
+    new: 登记出入
+    submit: 登记
+    empty: 本月没有出入记录。
+    today: 今天
+    prev_month: 上个月
+    next_month: 下个月
+    attended: 来过的日子
+    hint: 点击上方日历中的日期即可更改登记日期，时间可直接修改。
+    delete_confirm: 要删除这条出入记录吗？
+    daily: 每日出入列表
+    date: 日期
+    prev_day: 前一天
+    next_day: 后一天
+    go_today: 回到今天
+    count: "%{count} 条"
+    empty_day: 没有会员出入
+    empty_hint: 请按姓名或电话号码查找会员后登记。
+    register_now: 点击登记将以当前时间记录。
+    created: 已登记 %{name} 会员的出入
+    entered: 已出入
+    entered_at: "%{time} 已出入"
+    again_confirm: "%{name} 会员已在 %{time} 出入过。要再登记一次吗？"
+    more_candidates: 还有更多结果，请输入更具体的姓名或电话号码。
+    delete: 删除出入记录
+    total: 总出入次数
+    times: "%{count} 次"
+    previous: 上次出入
+    time_on: "%{date} 出入时间"
+    first_time: 首次出入
+    show_member: 会员信息
+    show_history: 出入记录
+    enrolls: 课程信息
+    left: 剩余时间
+    days_left: 剩余 %{count} 天
+    ends_today: 今天到期
+    overdue: 已过期 %{count} 天
+    no_enroll: 没有使用中的课程
+    last_enroll: "（上次课程于 %{date} 结束）"
+    rentals: 储物柜信息
+    no_rental: 没有使用中的储物柜
+    locker_no: "%{no} 号"
+    locker_no_unset: 编号未定
+    until: 至 %{date}

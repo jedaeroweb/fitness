@@ -1,0 +1,16 @@
+<%# text 가 있으면 글자와 x 버튼, 없으면 블록의 입력 칸을 그대로 보여준다. %>
+<% if text.present? %>
+  <div data-controller="picked-field" data-action="change->picked-field#reveal">
+    <div data-picked-field-target="text">
+      <div class="d-flex align-items-center gap-2">
+        <span class="picked-text form-control-plaintext w-auto text-break"><%= text %></span>
+        <button type="button" class="btn btn-sm btn-link text-danger p-0 lh-1" title="<%= label %> <%= t('sales.pick_again') %>" aria-label="<%= label %> <%= t('sales.pick_again') %>" data-action="picked-field#edit">
+          <i class="material-icons" aria-hidden="true">close</i>
+        </button>
+      </div>
+    </div>
+    <div data-picked-field-target="field" hidden><%= yield %></div>
+  </div>
+<% else %>
+  <%= yield %>
+<% end %>

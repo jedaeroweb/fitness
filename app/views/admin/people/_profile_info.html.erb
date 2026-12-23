@@ -1,0 +1,10 @@
+<%# 사진 아래의 이름, 나이, 전화번호. locals: person, summary %>
+<div id="user_profile_info">
+  <div class="d-flex align-items-baseline gap-2">
+    <h3 class="profile-name text-truncate" title="<%= person&.name %>"><%= person&.name.presence || '-' %></h3>
+    <% if summary.present? %>
+      <span class="small text-body-secondary text-nowrap"><%= summary %></span>
+    <% end %>
+  </div>
+  <p class="text-nowrap mb-0 <%= 'text-body-secondary' if person&.phone.blank? %>"><%= add_hyphen(person&.phone.presence) || t(:not_inserted) %></p>
+</div>

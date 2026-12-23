@@ -1,0 +1,101 @@
+<% editable = can?(:update, Counsel) %>
+<div class="row">
+  <div class="col-12 col-lg-6">
+    <p class="summary">
+      <span id="list_count" style="display:none"><%= @counsel_count %></span>
+      <%= raw t(:there_are_n_counsels, count: @counsel_count) %>
+    </p>
+  </div>
+  <div class="col-12 col-lg-6 text-end mb-2">
+    <%= link_to t('counsels.export_excel'), admin_counsels_path(search_params.merge(format: :xlsx)), class: 'btn btn-secondary', data: { turbo: false } %>
+  </div>
+  <div class="col-12 table-responsive">
+    <table id="counsel_list" class="table table-bordered table-hover">
+      <thead class="thead-default">
+      <tr>
+        <% %w[manager counselor user phone type question_course content show_content date result].each do |column| %>
+          <th class="text-nowrap"><%= t("counsels.columns.#{column}") %></th>
+        <% end %>
+        <% if editable %>
+          <th class="text-center"><%= t(:manage) %></th>
+        <% end %>
+      </tr>
+      </thead>
+      <tbody data-controller="modal counsel-manager">
+      <% if @counsels.empty? %>
+        <tr>
+          <td colspan="11" class="text-center"><%= t(:no_data) %></td>
+        </tr>
+      <% end %>
+      <% @counsels.each do |counsel| %>
+        <tr>
+          <%= tag.td class: 'manager-td', style: ('cursor:pointer' if editable), data: ({ counsel_manager_target: 'cell', action: 'click->counsel-manager#open' } if editable) do %>
+            <span class="manager-name text-nowrap"><%= counsel_value(counsel.manager&.name) %></span>
+            <% if editable %>
+              <%= form_with url: change_manager_admin_counsel_path(counsel, search_params.merge(page: params[:page].presence)), method: :patch, class: 'counsel_manager_form', html: { hidden: true, style: 'min-width:120px' } do %>
+                <%= select_tag :manager_id, options_from_collection_for_select(managers, :id, :name, counsel.manager_id), include_blank: t('counsels.not_inserted'), id: nil, class: 'form-control', 'aria-label': t('counsels.columns.manager') %>
+                <%= submit_tag t('counsels.change'), name: nil, class: 'btn btn-primary w-100 mt-1' %>
+              <% end %>
+            <% end %>
+          <% end %>
+          <td class="text-nowrap"><%= counsel_value(counsel.admin&.name) %></td>
+          <td>
+            <% if counsel.user %>
+              <%= link_to counsel.user.name, admin_user_path(counsel.user) %>
+            <% elsif counsel.temp_user %>
+              <%= link_to counsel.temp_user.name, admin_temp_user_path(counsel.temp_user) %>
+            <% else %>
+              <%= t('counsels.deleted_user') %>
+            <% end %>
+          </td>
+          <td class="phone text-nowrap"><%= add_hyphen(counsel.person&.phone) %></td>
+          <td class="text-nowrap"><%= t("counsels.types.#{counsel.counsel_type}") %></td>
+          <td class="text-nowrap"><%= t("counsels.question_courses.#{counsel.question_course}") %></td>
+          <td style="min-width:90px"><%= link_to counsel.title, admin_counsel_path(counsel) %></td>
+          <td class="text-nowrap"><%= link_to t(:show_content), admin_counsel_path(counsel), class: 'btn btn-sm btn-secondary btn-modal', data: { action: 'click->modal#open' } %></td>
+          <td class="text-nowrap"><%= get_dt_format(counsel.registered_date) %></td>
+          <td class="text-nowrap">
+            <% if counsel.complete? %>
+              <span class="text-success"><%= t('counsels.complete') %></span>
+            <% else %>
+              <%= t('counsels.processing') %>
+            <% end %>
+          </td>
+          <% if editable %>
+            <td class="text-center text-nowrap">
+              <%= link_to t(:edit), edit_admin_counsel_path(counsel, page: params[:page].presence), class: 'btn btn-sm btn-secondary' %>
+              <%= link_to t(:delete), admin_counsel_path(counsel), data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) }, class: 'btn btn-sm btn-danger' %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="col-12">
+    <%= paginate @counsels %>
+  </div>
+  <div class="col-12 col-lg-6">
+    <% if can?(:create, Counsel) %>
+      <%= link_to t(:add), new_admin_counsel_path, class: 'btn btn-primary' %>
+    <% end %>
+    <% if can?(:create, Message) %>
+      <% receiver = search_params.any? ? t('counsels.count_people', count: @counsel_count) : t(:all) %>
+      <%= link_to new_admin_message_path(search_params.any? ? search_params.merge(counsel_search: 1) : {}), class: 'btn btn-primary ms-2', target: '_blank' do %>
+        <i class="material-icons" style="vertical-align:bottom">mail</i>
+        <span style="vertical-align:bottom"><%= t('counsels.send_message', receiver: receiver) %></span>
+      <% end %>
+    <% end %>
+  </div>
+  <% if editable && search_params[:no_manager].present? && @counsel_count.positive? && managers.any? %>
+    <div class="col-12 col-lg-6">
+      <%= form_with url: assign_manager_admin_counsels_path(search_params), id: 'assign_manager_form' do %>
+        <%= label_tag :assign_manager_id, t('counsels.assign_manager') %>
+        <div class="input-group">
+          <%= select_tag :manager_id, options_from_collection_for_select(managers, :id, :name), id: 'assign_manager_id', class: 'form-control' %>
+          <%= submit_tag t('counsels.insert'), name: nil, class: 'btn btn-primary' %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

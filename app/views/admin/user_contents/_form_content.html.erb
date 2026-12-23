@@ -1,0 +1,8 @@
+<%= f.fields_for :user_contents do |content| %>
+  <div class="card mt-3">
+    <div class="card-body form-group">
+      <%= content.label :content %>
+      <%= content.text_area :content, rows: 4, class: 'form-control' %>
+    </div>
+  </div>
+<% end %>

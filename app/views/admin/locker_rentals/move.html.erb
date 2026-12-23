@@ -1,0 +1,24 @@
+<%= form_with url: move_admin_locker_rental_path(@locker_rental), method: :patch, id: 'rental_move_form', data: {
+      controller: 'locker-rental-form', locker_rental_form_url_value: available_admin_locker_rentals_path, locker_rental_form_rental_id_value: @locker_rental.id
+    } do %>
+  <div class="modal-header">
+    <h2 class="modal-title"><%= t('locker_rentals.actions.move') %></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+  </div>
+  <div class="modal-body">
+    <h3><%= t('locker_rentals.titles.current_locker') %></h3>
+    <p><%= @locker_rental.locker.title %> / <%= @locker_rental.no || t('locker_rentals.not_set') %></p>
+    <h3><%= t('locker_rentals.titles.move_locker') %></h3>
+    <div class="row">
+      <div class="col-6 form-group">
+        <%= label_tag :move_locker_id, t('locker_rentals.columns.locker') %>
+        <%= select_tag :locker_id, options_from_collection_for_select(@lockers, :id, :title, @locker_rental.locker_id), id: 'move_locker_id', class: 'form-control', data: { locker_rental_form_target: 'locker', action: 'locker-rental-form#refresh' } %>
+      </div>
+      <div class="col-6 form-group">
+        <%= label_tag :move_no, t('locker_rentals.columns.no') %>
+        <%= select_tag :no, locker_no_options(@locker_rental.locker, @locker_rental.start_date, @locker_rental.end_date, except: @locker_rental, selected: @locker_rental.no || 0), id: 'move_no', class: 'form-control', required: true, data: { locker_rental_form_target: 'no' } %>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer"><%= submit_tag t('locker_rentals.actions.move'), name: nil, class: 'btn btn-primary btn-block' %></div>
+<% end %>

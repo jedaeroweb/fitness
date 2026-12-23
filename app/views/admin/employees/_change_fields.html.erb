@@ -1,0 +1,24 @@
+<div class="row align-items-end mt-3">
+  <div class="col-12 col-lg-5 form-group">
+    <label for="change_fc_id">
+      <span data-people-select-target="none"><%= t('employees.select_people') %></span>
+      <span data-people-select-target="some" hidden><%= raw t('employees.selected_people', count: tag.span(0, data: { people_select_target: 'count' })) %></span>
+    </label>
+    <%= select_tag :change_fc_id, options_for_select([[t('employees.set_to_none'), 0]] + other_fcs.map { |fc| [t('employees.change_to', name: fc.name), fc.id] }), class: 'form-select' %>
+  </div>
+  <div class="col-12 col-lg-7 form-group d-flex justify-content-lg-end align-items-center gap-3">
+    <% if @people_count > Admin::EmployeesController::PER_PAGE %>
+      <%= select_tag nil, options_for_select([[t('employees.pages.none'), ''], [t('employees.pages.odd'), 'odd'], [t('employees.pages.even'), 'even']]),
+                     id: 'select_pages', class: 'form-select w-auto', autocomplete: 'off', 'aria-label': t('employees.pages.label'),
+                     data: { people_select_target: 'pages', action: 'people-select#choosePages' } %>
+    <% end %>
+    <div class="form-check mb-0">
+      <input type="checkbox" id="select_everyone" class="form-check-input" autocomplete="off" data-people-select-target="everyone" data-action="people-select#chooseEveryone">
+      <label for="select_everyone" class="form-check-label"><%= t('employees.select_all') %></label>
+    </div>
+  </div>
+  <div class="col-12">
+    <div data-people-select-target="fields"></div>
+    <%= submit_tag t('employees.change'), name: nil, class: 'btn btn-primary', disabled: true, data: { people_select_target: 'submit', disable_with: nil } %>
+  </div>
+</div>

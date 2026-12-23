@@ -1,0 +1,59 @@
+en:
+  time:
+    formats:
+      check_in: "%a, %b %-d, %Y %H:%M"
+  activerecord:
+    errors:
+      models:
+        check_in:
+          attributes:
+            in_time:
+              blank: is required
+              taken: is already registered
+              future: cannot be later than today
+  check_ins:
+    calendar: Pick a date / check visits
+    list: Check-in list
+    new: New check-in
+    submit: Check in
+    empty: No check-ins this month.
+    today: Today
+    prev_month: Previous month
+    next_month: Next month
+    attended: Visited
+    hint: Pick a day on the calendar above to change the date. The time can be edited directly.
+    delete_confirm: Delete this check-in?
+    daily: Daily check-ins
+    date: Date
+    prev_day: Previous day
+    next_day: Next day
+    go_today: Go to today
+    count: "%{count}"
+    empty_day: No members visited
+    empty_hint: Find a member by name or phone number to check them in.
+    register_now: Checking in records the current time.
+    created: "%{name} has been checked in"
+    entered: Checked in
+    entered_at: Checked in at %{time}
+    again_confirm: "%{name} already checked in at %{time}. Check in again?"
+    more_candidates: There are more. Try a more specific name or phone number.
+    delete: Delete check-in
+    total: Total visits
+    times: "%{count}"
+    previous: Last visit
+    time_on: Check-in time on %{date}
+    first_time: First visit
+    show_member: Member info
+    show_history: Check-in history
+    enrolls: Enrollments
+    left: Time left
+    days_left: 'Days left: %{count}'
+    ends_today: Ends today
+    overdue: 'Days overdue: %{count}'
+    no_enroll: No active enrollment
+    last_enroll: "(last enrollment ended %{date})"
+    rentals: Locker
+    no_rental: No locker in use
+    locker_no: No. %{no}
+    locker_no_unset: No number yet
+    until: Until %{date}

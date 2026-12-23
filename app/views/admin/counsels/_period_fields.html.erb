@@ -1,0 +1,20 @@
+<div class="form-group">
+  <%= label_tag :s_start_date, label %>
+  <div class="row">
+    <div class="col-12 col-lg-6">
+      <div class="input-group">
+        <%= date_field_tag :start_date, search_params[:start_date], id: 's_start_date', class: 'form-control', data: { counsel_search_target: 'startDate' } %>
+        <span class="input-group-text">~</span>
+        <%= date_field_tag :end_date, search_params[:end_date], id: 's_end_date', class: 'form-control', data: { counsel_search_target: 'endDate' } %>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <% %w[0 7 30 90 180 365 all].each do |period| %>
+        <div class="form-check form-check-inline">
+          <%= radio_button_tag :date_p, period, (search_params[:date_p] || 'all') == period, class: 'form-check-input', data: { action: 'counsel-search#changePeriod' } %>
+          <%= label_tag "date_p_#{period}", t("counsels.periods.#{period}"), class: 'form-check-label' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

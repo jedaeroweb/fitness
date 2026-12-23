@@ -1,0 +1,33 @@
+<%# 회원의 결제 내역. 나간 돈은 빨간색 - 로 보여준다. locals: accounts %>
+<div class="table-responsive">
+  <table id="user_account_list" class="table table-hover align-middle mb-0">
+    <thead class="thead-default">
+    <tr>
+      <th><%= t('member_summary.type') %></th>
+      <th><%= Account.human_attribute_name(:transaction_date) %></th>
+      <th><%= t('member_summary.content') %></th>
+      <th><%= t(:product) %></th>
+      <th class="text-end"><%= t('member_summary.payment') %></th>
+      <th class="text-end"><%= Account.human_attribute_name(:cash) %></th>
+      <th class="text-end"><%= Account.human_attribute_name(:credit) %></th>
+    </tr>
+    </thead>
+    <tbody>
+    <% if accounts.empty? %>
+      <tr><td colspan="7" class="text-center text-body-secondary py-4"><%= t('member_summary.no_account') %></td></tr>
+    <% end %>
+    <% accounts.each do |account| %>
+      <% income = account.income == 1 %>
+      <tr>
+        <td><span class="<%= income ? 'text-success' : 'text-danger' %>"><%= t(income ? 'member_summary.income' : 'member_summary.outcome') %></span></td>
+        <td class="text-nowrap"><%= account.transaction_date %></td>
+        <td><%= account.account_category.title %></td>
+        <td><%= account.products.map(&:title).join(', ').presence || '-' %></td>
+        <% [account.account, account.cash, account.card].each do |amount| %>
+          <td class="text-end text-nowrap<%= ' text-danger' if !income && amount.positive? %>"><%= number_to_currency(income ? amount : -amount) %></td>
+        <% end %>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

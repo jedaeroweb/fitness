@@ -1,0 +1,17 @@
+<% name = ->(field) { prefix ? "#{prefix}[#{field}]" : field } %>
+<div class="col-12 form-group">
+  <%= label_tag :payment_method, label %>
+  <%= select_tag name.('payment_method'), options_for_select(LockerRental::PAYMENT_METHODS.map { |m| [t("locker_rentals.payment_methods.#{m}"), m] }, method), id: 'payment_method', class: 'form-control', data: { payment_target: 'method', action: 'payment#change' } %>
+</div>
+<%= tag.div class: 'col-12', hidden: method != 'mix', data: { payment_target: 'mix' } do %>
+  <div class="row">
+    <div class="col-6 form-group">
+      <%= label_tag :mix_card, t('locker_rentals.payment_methods.card') %>
+      <%= number_field_tag name.('mix_card'), card, id: 'mix_card', min: 0, class: 'form-control', data: { payment_target: 'card', action: 'payment#fillCash' } %>
+    </div>
+    <div class="col-6 form-group">
+      <%= label_tag :mix_cash, t('locker_rentals.payment_methods.cash') %>
+      <%= number_field_tag name.('mix_cash'), cash, id: 'mix_cash', min: 0, class: 'form-control', data: { payment_target: 'cash', action: 'payment#fillCard' } %>
+    </div>
+  </div>
+<% end %>

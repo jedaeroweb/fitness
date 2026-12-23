@@ -1,0 +1,4 @@
+<%= button_to path, method: :delete, class: 'btn profile-photo-delete', title: t('people.delete_photo'), 'aria-label': t('people.delete_photo'),
+              form: { data: { turbo_confirm: t('people.delete_photo_confirm') } } do %>
+  <i class="material-icons" aria-hidden="true">delete</i>
+<% end %>

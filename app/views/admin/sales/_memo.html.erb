@@ -1,0 +1,12 @@
+<%# 처음에는 닫혀 있고, 적어 둔 메모가 있으면 놓치지 않게 열어 둔다. %>
+<% open = sale.content.present? %>
+<article id="sale_memo" class="card" data-controller="card-toggle">
+  <button type="button" class="card-header d-flex align-items-center justify-content-between w-100 border-0 text-start text-body" aria-expanded="<%= open %>" aria-controls="sale_memo_body"
+          data-card-toggle-target="header" data-action="card-toggle#toggle">
+    <%= sale.class.human_attribute_name(:content) %>
+    <i class="material-icons" aria-hidden="true" data-card-toggle-target="icon"><%= open ? 'keyboard_arrow_up' : 'keyboard_arrow_down' %></i>
+  </button>
+  <%= tag.div id: 'sale_memo_body', class: 'card-body', hidden: !open, data: { card_toggle_target: 'body' } do %>
+    <%= form.text_area :content, rows: 3, class: 'form-control', 'aria-label': sale.class.human_attribute_name(:content) %>
+  <% end %>
+</article>

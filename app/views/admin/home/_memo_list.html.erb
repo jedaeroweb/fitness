@@ -1,0 +1,41 @@
+<% if @memos.empty? %>
+  <div class="card-body text-center text-body-secondary py-5">
+    <i class="material-icons d-block fs-1 mb-2">sticky_note_2</i>
+    <%= t('memos.empty') %>
+  </div>
+<% else %>
+  <div class="table-responsive">
+    <table id="memo_list" class="table table-hover align-middle mb-0">
+      <thead class="thead-default">
+      <tr>
+        <th class="w-100 ps-3"><%= t('memos.content') %></th>
+        <th class="text-nowrap"><%= t('memos.created_at') %></th>
+        <% if can?(:update, UserContent) %>
+          <th class="text-center"><%= t(:manage) %></th>
+        <% end %>
+      </tr>
+      </thead>
+      <tbody>
+      <% @memos.each do |memo| %>
+        <tr>
+          <td class="ps-3 text-break">
+            <%= link_to memo.content.squish.truncate(100), admin_user_content_path(memo), class: 'text-decoration-none', data: { action: 'click->modal#open' } %>
+          </td>
+          <td class="text-nowrap">
+            <%= l(memo.created_at, format: :short) %>
+            <% if memo.updated_at > memo.created_at + 1 %>
+              <small class="text-body-secondary"><%= t('memos.updated') %></small>
+            <% end %>
+          </td>
+          <% if can?(:update, memo) %>
+            <td class="text-center text-nowrap pe-3">
+              <%= link_to t(:edit), edit_admin_user_content_path(memo), class: 'btn btn-sm btn-secondary', data: { action: 'click->modal#open' } %>
+              <%= link_to t(:delete), admin_user_content_path(memo), class: 'btn btn-sm btn-danger', data: { turbo_method: :delete, turbo_confirm: t('memos.delete_confirm') } %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

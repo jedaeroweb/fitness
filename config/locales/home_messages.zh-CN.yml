@@ -1,0 +1,9 @@
+zh-CN:
+  home_messages:
+    total_html: 共有 <strong class="mark">%{count}</strong> 条短信
+    add: 发送短信
+    empty: 没有发送过的短信。
+    type: 发送方式
+    message: 短信
+    sent_at: 发送日期
+    delete_confirm: 要从该会员的短信列表中删除吗？全部短信列表中仍会保留。

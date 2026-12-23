@@ -1,0 +1,21 @@
+<%# 그룹 고르기와 관리 아이콘. locals: group(없으면 nil), groups %>
+<div id="group-bar">
+  <div class="catalog-bar">
+    <h2><%= t(:group_list) %> <span class="badge"><%= t('catalog.count', count: number_with_delimiter(groups.size)) %></span></h2>
+    <span class="card-tools">
+      <%= card_tool 'add', t(:new_group), new_admin_group_path, data: { action: 'modal#open' } if can?(:create, Group) %>
+      <% if group %>
+        <%= card_tool 'edit', t(:edit_group), edit_admin_group_path(group), data: { action: 'modal#open' } if can?(:update, group) %>
+        <%= card_tool 'delete', t(:delete), admin_group_path(group), class: 'danger', data: { turbo_method: :delete, turbo_confirm: setting_delete_confirm(group) } if can?(:destroy, group) %>
+      <% end %>
+    </span>
+  </div>
+  <% if group %>
+    <nav class="catalog-categories" aria-label="<%= t(:group_list) %>">
+      <% groups.each do |item| %>
+        <%= link_to admin_group_path(item), class: ('active' if item == group), 'aria-current': ('true' if item == group) do %><%= item.title %> <small><%= number_with_delimiter(group_people[item.id].to_i) %></small><% end %>
+      <% end %>
+    </nav>
+    <% if group.description.present? %><p class="group-description"><%= group.description %></p><% end %>
+  <% end %>
+</div>

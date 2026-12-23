@@ -1,0 +1,27 @@
+zh-CN:
+  counsel_edit_logs:
+    list: 咨询修改记录列表
+    summary_html: 共有 <strong class="mark">%{count}</strong> 条咨询修改记录
+    changes: "%{title} 于 %{time} 的修改内容"
+    period: 修改日期
+    columns:
+      user: 会员
+      counsel: 咨询
+      field_count: 修改项数
+      revision: 版本
+      content: 修改原因
+      editor: 修改人
+      updated_at: 修改日期
+      field: 项目
+      origin: 原值
+      changed_value: 新值
+    fields:
+      user_name: 咨询会员
+      user_phone: 电话号码
+      counsel_type: 类型
+      question_course: 咨询内容类型
+      admin_id: 咨询人
+      manager_id: 负责人
+      registered_date: 咨询日期
+      complete: 咨询结果
+      content: 内容

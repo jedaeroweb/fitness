@@ -1,0 +1,38 @@
+<%# 일간, 주간: 시간마다 예약을 보여주고 빈 곳을 누르면 등록한다. %>
+<% now = Time.current; writable = @dates.index_with { |date| can?(:create, Reservation) && writable_on?(date) } %>
+<div class="table-responsive">
+  <table class="reservation-table <%= @view %>">
+    <thead>
+    <tr>
+      <th scope="col"><%= t('reservations.columns.time') %></th>
+      <% @dates.each do |date| %>
+        <th scope="col" class="<%= 'today' if date.today? %>">
+          <%= link_to_if @view == 'week', l(date, format: :month_day_weekday), admin_reservations_path(calendar_params(view: nil, date: date)) %>
+        </th>
+      <% end %>
+    </tr>
+    </thead>
+    <tbody>
+    <% Reservation::HOURS.each do |hour| %>
+      <% time = format('%02d:00', hour) %>
+      <tr class="<%= 'now' if @dates.cover?(now.to_date) && hour == now.hour %>">
+        <th scope="row"><%= time %></th>
+        <% @dates.each do |date| %>
+          <td>
+            <% @slots.fetch([date, hour], []).each do |reservation| %>
+              <%= link_to admin_reservation_path(reservation), class: "slot #{reservation.status}", title: "#{reservation_time(reservation)} #{t("reservations.types.#{reservation.reservation_type}")} #{t("reservations.statuses.#{reservation.status}")}" do %>
+                <strong><%= reservation.user.name %></strong> <small><%= reservation.manager&.name || t("reservations.types.#{reservation.reservation_type}") %></small>
+              <% end %>
+            <% end %>
+            <% if writable[date] %>
+              <%= link_to new_admin_reservation_path({ date: date, time: time, manager_id: @trainer&.id }.compact), class: 'slot-add', title: t('reservations.new'), 'aria-label': "#{l(date, format: :month_day)} #{time} #{t('reservations.new')}" do %>
+                <i class="material-icons" aria-hidden="true">add</i>
+              <% end %>
+            <% end %>
+          </td>
+        <% end %>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

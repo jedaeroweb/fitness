@@ -1,0 +1,57 @@
+<% birthday = search_params[:search_field] == 'birthday' %>
+<% mode = search_params[:birthday_search_type].presence_in(%w[period year month]) || 'period' %>
+<%= form_with url: admin_searches_path, method: :get, id: 'search_field_form' do %>
+  <%= hidden_field_tag :search_type, 'field', id: nil %>
+  <div class="row g-3">
+    <div class="col-12 col-sm-5 col-lg-3">
+      <%= label_tag :s_search_field, t('counsels.check_classification'), class: 'form-label' %>
+      <%= select_tag :search_field, options_for_select(search_options(:fields), search_params[:search_field]), id: 's_search_field', class: 'form-select', data: { member_search_target: 'field', action: 'member-search#update' } %>
+    </div>
+    <%= tag.fieldset class: 'col-12 col-sm-7 col-lg-5', hidden: birthday, disabled: birthday, data: { member_search_target: 'word' } do %>
+      <%= label_tag :s_search_word, t(:search_word), class: 'form-label' %>
+      <%= search_field_tag :search_word, search_params[:search_word], id: 's_search_word', maxlength: 60, class: 'form-control', placeholder: t(:insert_search_word) %>
+    <% end %>
+    <%= tag.fieldset class: 'col-12 col-lg-9', hidden: !birthday, disabled: !birthday, data: { member_search_target: 'birthday' } do %>
+      <span class="form-label d-block"><%= t('searches.birthday_type') %></span>
+      <div class="mb-2">
+        <% search_options(:birthday_types).each do |label, value| %>
+          <div class="form-check form-check-inline">
+            <%= radio_button_tag :birthday_search_type, value, mode == value, class: 'form-check-input', data: { member_search_target: 'birthdayType', action: 'member-search#update' } %>
+            <%= label_tag "birthday_search_type_#{value}", label, class: 'form-check-label' %>
+          </div>
+        <% end %>
+      </div>
+      <%= tag.fieldset hidden: mode != 'period', disabled: mode != 'period', data: { member_search_target: 'birthdayInput', type: 'period' } do %>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div class="input-group" style="max-width:28rem">
+            <%= date_field_tag :start_birthday, search_params[:start_birthday], class: 'form-control', 'aria-label': t('searches.birthday_from') %>
+            <span class="input-group-text">~</span>
+            <%= date_field_tag :end_birthday, search_params[:end_birthday], class: 'form-control', 'aria-label': t('searches.birthday_to') %>
+          </div>
+          <div class="form-check mb-0">
+            <%= check_box_tag :include_year, 1, search_params[:include_year].present?, class: 'form-check-input' %>
+            <%= label_tag :include_year, t('searches.include_year'), class: 'form-check-label' %>
+          </div>
+        </div>
+      <% end %>
+      <%= tag.fieldset hidden: mode != 'year', disabled: mode != 'year', data: { member_search_target: 'birthdayInput', type: 'year' } do %>
+        <%= number_field_tag :birthday_year, search_params[:birthday_year], in: 1900..Date.current.year, class: 'form-control', style: 'max-width:10rem', placeholder: t('searches.birthday_year'), 'aria-label': t('searches.birthday_year') %>
+      <% end %>
+      <%= tag.fieldset hidden: mode != 'month', disabled: mode != 'month', data: { member_search_target: 'birthdayInput', type: 'month' } do %>
+        <%= select_tag :birthday_month, options_for_select((1..12).map { |month| [t('searches.month', month: month), month.to_s] }, search_params[:birthday_month]), class: 'form-select', style: 'max-width:10rem', 'aria-label': t('searches.birthday_month') %>
+      <% end %>
+    <% end %>
+  </div>
+  <div class="d-flex flex-wrap align-items-center justify-content-end gap-2 mt-3">
+    <% if current_admin.is_fc? || current_admin.is_trainer? %>
+      <div class="form-check me-auto mb-0">
+        <%= check_box_tag :mine, 1, search_params[:mine].present?, id: 's_mine', class: 'form-check-input' %>
+        <%= label_tag :s_mine, t('people.only_mine'), class: 'form-check-label' %>
+      </div>
+    <% end %>
+    <%= link_to t('searches.reset'), admin_searches_path, class: 'btn btn-secondary' %>
+    <%= button_tag type: 'submit', name: nil, class: 'btn btn-primary d-inline-flex align-items-center gap-1 px-4' do %>
+      <i class="material-icons" style="font-size:1.25rem" aria-hidden="true">search</i><%= t(:search) %>
+    <% end %>
+  </div>
+<% end %>

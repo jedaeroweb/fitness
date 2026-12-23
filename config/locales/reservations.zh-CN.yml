@@ -1,0 +1,125 @@
+zh-CN:
+  date:
+    formats:
+      reservation_month: '%Y年%m月'
+  time:
+    formats:
+      reservation_push: '%Y年%-m月%-d日 %H:%M'
+  reservations:
+    push:
+      sending: '正在向会员发送推送通知'
+      created:
+        lesson:
+          title: '课程预约'
+          content: '已为您预约 %{time} 的课程'
+        other:
+          title: '预约'
+          content: '已为您预约 %{time}'
+      changed:
+        lesson:
+          title: '课程预约变更'
+          content: '课程时间已从 %{previous} 改为 %{time}'
+        other:
+          title: '预约变更'
+          content: '预约时间已从 %{previous} 改为 %{time}'
+      canceled:
+        lesson:
+          title: '课程预约取消'
+          content: '%{time} 的课程已取消'
+        other:
+          title: '预约取消'
+          content: '%{time} 的预约已取消'
+    view: '视图'
+    previous: '上一页'
+    next: '下一页'
+    all_trainers: '全部教练'
+    trainers: '教练'
+    staff: '员工'
+    list: '预约列表'
+    count: '%{count} 条'
+    empty: '没有预约。'
+    new: '登记预约'
+    edit: '修改预约'
+    show: '预约信息'
+    submit: '登记'
+    schedule: '预约时间'
+    lesson: '课程信息'
+    minutes: '%{count} 分钟'
+    remaining: '剩余 %{count} 次'
+    sessions: '%{count} / %{total} 次'
+    no_enroll: '没有剩余次数的 PT 课程。'
+    pick_user: '请先选择会员。'
+    finish: '完成'
+    finish_confirm: '要将 %{name} 的预约标记为完成吗？'
+    no_show: '缺席'
+    no_show_confirm: '要标记为缺席吗？次数将视为已使用。'
+    reopen: '撤销处理'
+    reopen_confirm: '要撤销处理并恢复为预约中吗？'
+    delete_confirm: '要删除此预约吗？已使用的次数将返还。'
+    views:
+      day: '日'
+      week: '周'
+      month: '月'
+    types:
+      PT: 'PT'
+      FPT: '免费 PT'
+      OT: 'OT'
+      Counsel: '咨询'
+      Etc: '其他'
+    statuses:
+      waiting: '预约中'
+      complete: '已完成'
+      no_show: '缺席'
+    columns:
+      time: '时间'
+      date: '日期'
+      start_time: '预约时间'
+      type: '类型'
+      course: '课程'
+      manager: '负责人'
+      user: '会员'
+      phone: '电话'
+      progress_time: '时长'
+      status: '状态'
+      memo: '备注'
+      remaining: '剩余次数'
+      commission: '佣金'
+    messages:
+      created: '预约成功'
+      overlapping: '负责人在同一时间有其他预约，请确认。'
+      closed_date: '过去的预约无法更改。'
+      finished: '已处理的预约须先撤销处理才能修改。'
+  activerecord:
+    attributes:
+      reservation:
+        date: '日期'
+        time: '时间'
+        progress_time: '时长'
+        reservation_type: '类型'
+        manager_id: '负责人'
+        enroll_id: 'PT 课程'
+        content: '备注'
+        user_id: '会员'
+        user: '会员'
+        start_time: '时间'
+    errors:
+      models:
+        reservation:
+          attributes:
+            base:
+              no_period_enroll: '%{name} 没有当日有效的期限课程'
+            user_id:
+              blank: '请选择'
+            user:
+              required: '请选择'
+            manager_id:
+              blank: '请选择'
+              not_trainer: '必须是教练'
+              invalid: '请重新选择'
+            enroll_id:
+              blank: '请选择'
+              used_up: '没有剩余次数'
+            date:
+              closed: '已过期，无法更改'
+            start_time:
+              blank: '请选择'

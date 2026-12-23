@@ -1,0 +1,17 @@
+ko:
+  memos:
+    tabs:
+      user: '회원 메모'
+      order: '주문 메모'
+    add: '신규'
+    add_memo: '메모 추가'
+    show_all: '메모 전체보기'
+    show_all_count: '메모 %{count}개 모두 보기'
+    empty: '등록된 메모가 없습니다.'
+    empty_order: '주문에 적은 메모가 없습니다.'
+    placeholder: '메모 내용을 입력하세요'
+    created_at: '등록일'
+    updated: '수정됨'
+    product: '상품'
+    content: '내용'
+    delete_confirm: '정말로 메모를 삭제합니까?'

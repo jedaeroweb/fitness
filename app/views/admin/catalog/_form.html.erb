@@ -1,0 +1,23 @@
+<section class="catalog catalog-form">
+  <%= link_to back, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t('catalog.back') %><% end %>
+  <%= form_with model: [:admin, @item] do |form| %>
+    <% errors = catalog_errors(@item) %>
+    <% if errors.any? %>
+      <div id="error_explanation" class="alert alert-danger" role="alert">
+        <strong><%= t('catalog.errors') %></strong>
+        <ul class="mb-0"><% errors.each do |message| %><li><%= message %></li><% end %></ul>
+      </div>
+    <% end %>
+    <% if @item.is_a?(Product) %>
+      <%= render 'admin/catalog/form_cards', form: form, product: form, heading: heading %>
+    <% else %>
+      <%= form.fields_for :product do |product| %>
+        <%= render 'admin/catalog/form_cards', form: form, product: product, heading: heading %>
+      <% end %>
+    <% end %>
+    <div class="form-submit d-flex gap-2">
+      <%= form.submit @item.new_record? ? t('catalog.save_new') : t('catalog.save'), class: 'btn btn-primary btn-lg flex-grow-1' %>
+      <%= link_to t(:cancel), back, class: 'btn btn-secondary btn-lg' %>
+    </div>
+  <% end %>
+</section>

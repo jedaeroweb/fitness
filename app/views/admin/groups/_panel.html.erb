@@ -1,0 +1,44 @@
+<%# 옮기기의 한쪽 목록. locals: group, side('others' 그룹에 없는 회원, 'members' 그룹 회원), people, title %>
+<% word = params.dig(side, :word).to_s.strip %>
+<%= turbo_frame_tag "group-#{side}", class: 'transfer-panel' do %>
+  <article class="card" data-transfer-target="panel" data-side="<%= side %>">
+    <div class="card-header">
+      <h3><%= title %> <span class="badge"><%= t('people.count', count: number_with_delimiter(people.total_count)) %></span></h3>
+      <%= form_with url: admin_group_path(group), method: :get, class: 'input-group', role: 'search' do %>
+        <%= search_field_tag "#{side}[word]", word, id: "#{side}_word", class: 'form-control', placeholder: t('people.search_placeholder'), 'aria-label': "#{title} #{t('people.search_placeholder')}" %>
+        <%= button_tag type: 'submit', name: nil, class: 'btn btn-secondary', 'aria-label': t(:search, scope: [:activerecord, :models]) do %><i class="material-icons" aria-hidden="true">search</i><% end %>
+      <% end %>
+    </div>
+    <%# 옮긴 뒤에도 보던 검색과 쪽이 남게 한다. %>
+    <%= hidden_field_tag "#{side}[word]", word, id: nil, form: 'group-move' %>
+    <%= hidden_field_tag "#{side}[page]", people.current_page, id: nil, form: 'group-move' %>
+    <% if people.empty? %>
+      <p class="transfer-empty"><%= word.present? ? t('people.not_found') : t("groups.no_#{side}") %></p>
+    <% else %>
+      <label class="transfer-all"><input type="checkbox" class="form-check-input" data-all data-action="transfer#toggleAll"><%= t('groups.choose_all', count: people.size) %></label>
+      <ul class="transfer-list">
+        <% people.each do |person| %>
+          <li>
+            <label>
+              <input type="checkbox" class="form-check-input" name="user_ids[<%= side %>][]" value="<%= person.id %>" form="group-move" data-person autocomplete="off">
+              <span class="transfer-name"><%= person.name %><small><%= add_hyphen(person.phone.presence) || '-' %></small></span>
+              <% if side == 'others' && person.group %><span class="badge"><%= person.group.title %></span><% end %>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+    <% if people.total_pages > 1 %>
+      <nav class="transfer-pages" aria-label="<%= title %>">
+        <% [[people.prev_page, 'chevron_left', t('groups.previous')], [people.next_page, 'chevron_right', t('groups.next')]].each_with_index do |(page, icon, label), index| %>
+          <% if index == 1 %><span><%= people.current_page %> / <%= people.total_pages %></span><% end %>
+          <% if page %>
+            <%= link_to admin_group_path(group, side => { word: word.presence, page: page }.compact), class: 'btn btn-sm btn-secondary', title: label, 'aria-label': label do %><i class="material-icons" aria-hidden="true"><%= icon %></i><% end %>
+          <% else %>
+            <span class="btn btn-sm btn-secondary disabled" aria-hidden="true"><i class="material-icons"><%= icon %></i></span>
+          <% end %>
+        <% end %>
+      </nav>
+    <% end %>
+  </article>
+<% end %>

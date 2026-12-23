@@ -1,0 +1,32 @@
+<%= form_with url: admin_counsels_path, method: :get, id: 'search_counsel_default_form', class: 'search_form' do %>
+  <div class="row">
+    <div class="col-12 col-lg-3 form-group">
+      <%= label_tag :s_manager, t('counsels.columns.manager') %>
+      <%= tag.div hidden: search_params[:no_manager].present?, data: { counsel_search_target: 'managerField' } do %>
+        <%= select_tag :manager, options_from_collection_for_select(managers, :id, :name, search_params[:manager].to_i), include_blank: t(:all), id: 's_manager', class: 'form-control', data: { counsel_search_target: 'manager' } %>
+      <% end %>
+      <div class="form-check mt-2">
+        <%= check_box_tag :no_manager, 1, search_params[:no_manager].present?, id: 's_no_manager', class: 'form-check-input', data: { counsel_search_target: 'noManager', action: 'counsel-search#toggleManager' } %>
+        <%= label_tag :s_no_manager, t('counsels.search_no_manager'), class: 'form-check-label' %>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6 col-lg-3 form-group">
+      <%= label_tag :s_counsel_type, t('counsels.columns.type') %>
+      <%= select_tag :counsel_type, options_for_select(counsel_type_options, search_params[:counsel_type]), include_blank: t(:all), id: 's_counsel_type', class: 'form-control' %>
+    </div>
+    <div class="col-6 col-lg-3 form-group">
+      <%= label_tag :s_complete, t('counsels.columns.result') %>
+      <%= select_tag :complete, options_for_select(counsel_complete_options, search_params[:complete]), include_blank: t(:all), id: 's_complete', class: 'form-control' %>
+    </div>
+    <div class="col-6 col-lg-3 form-group">
+      <%= label_tag :s_question_course, t('counsels.columns.question_course') %>
+      <%= select_tag :question_course, options_for_select(counsel_question_course_options, search_params[:question_course]), include_blank: t(:all), id: 's_question_course', class: 'form-control' %>
+    </div>
+  </div>
+  <%= render 'admin/counsels/period_fields', label: t('counsels.columns.date') %>
+  <div class="form-group">
+    <%= submit_tag t(:search), name: nil, class: 'btn btn-primary' %>
+  </div>
+<% end %>

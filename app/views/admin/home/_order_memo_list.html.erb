@@ -1,0 +1,24 @@
+<% if @memos.empty? %>
+  <div class="card-body text-center text-body-secondary py-5"><%= t('memos.empty_order') %></div>
+<% else %>
+  <div class="table-responsive">
+    <table id="order_memo_list" class="table table-hover align-middle mb-0">
+      <thead class="thead-default">
+      <tr>
+        <th class="text-nowrap ps-3"><%= t('memos.product') %></th>
+        <th class="w-100"><%= t('memos.content') %></th>
+        <th class="text-nowrap"><%= t('memos.created_at') %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @memos.each do |memo| %>
+        <tr>
+          <td class="text-nowrap ps-3"><%= memo.order.products.map(&:title).join(', ') %></td>
+          <td class="text-break"><%= simple_format(h(memo.content), class: 'mb-0') %></td>
+          <td class="text-nowrap pe-3"><%= l(memo.created_at, format: :short) %></td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

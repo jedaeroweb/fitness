@@ -1,0 +1,55 @@
+<%# 지금 쓰고 있는 것(없으면 가장 가까운 예약)을 보여주고, 여러 개면 제목 옆에 개수를 붙인다. %>
+<% date = ->(value) { value.to_date.iso8601 }; more = ->(list) { list.size if list.size > 1 } %>
+<% if can?(:read, LockerRental) %>
+  <div class="col-12 col-lg-4">
+    <article id="user_locker_card" class="card info-card summary-card h-100">
+      <%= render 'admin/home/summary_header', icon: 'lock', title: t('member_summary.locker'), all_path: admin_home_locker_rentals_path(@user), count: more.(@summary_rentals),
+                 add: ([t(:new_rent), new_admin_locker_rental_path(user_id: @user, member: 1)] if can?(:create, LockerRental)) %>
+      <div class="card-body">
+        <% if (rental = @summary_rentals.first) %>
+          <dl class="info-list">
+            <div><dt><%= LockerRental.human_attribute_name(:no) %></dt><dd><%= rental.locker.title %> <%= rental.no || t('locker_rentals.not_set') %></dd></div>
+            <div><dt><%= LockerRental.human_attribute_name(:transaction_date) %></dt><dd><%= date.(rental.order.last_transaction_date) %></dd></div>
+            <div class="wide"><dt><%= t('locker_rentals.columns.period') %></dt><dd><%= date.(rental.start_date) %> ~ <%= date.(rental.end_date) %></dd></div>
+          </dl>
+        <% else %>
+          <p class="mb-0 text-body-secondary"><%= t('member_summary.no_locker') %></p>
+        <% end %>
+      </div>
+    </article>
+  </div>
+<% end %>
+<div class="col-12 col-lg-4">
+  <article id="user_check_in_card" class="card info-card summary-card h-100">
+    <%= render 'admin/home/summary_header', icon: 'meeting_room', title: t('member_summary.check_in'), all_path: admin_home_check_ins_path(@user), count: nil,
+               add: ([t('member_summary.add_check_in'), admin_home_check_ins_path(@user, anchor: 'new_check_in')] if can?(:create, CheckIn)) %>
+    <div class="card-body">
+      <% if @last_check_in %>
+        <dl class="info-list">
+          <div><dt><%= t('member_summary.count') %></dt><dd><%= t('member_summary.times', count: @check_in_count) %></dd></div>
+          <div><dt><%= t('member_summary.last') %></dt><dd><%= date.(@last_check_in) %><br><%= @last_check_in.strftime('%H:%M') %></dd></div>
+        </dl>
+      <% else %>
+        <p class="mb-0 text-body-secondary"><%= t('member_summary.no_check_in') %></p>
+      <% end %>
+    </div>
+  </article>
+</div>
+<% if can?(:read, SportsWearRental) %>
+  <div class="col-12 col-lg-4">
+    <article id="user_wear_card" class="card info-card summary-card h-100">
+      <%= render 'admin/home/summary_header', icon: 'checkroom', title: t('member_summary.wear'), all_path: admin_home_sports_wear_rentals_path(@user), count: more.(@summary_wears),
+                 add: ([t(:new_sports_wear_rental), new_admin_sports_wear_rental_path(user_id: @user)] if can?(:create, SportsWearRental)) %>
+      <div class="card-body">
+        <% if (rental = @summary_wears.first) %>
+          <dl class="info-list">
+            <div class="wide"><dt><%= t('locker_rentals.columns.period') %></dt><dd><%= date.(rental.start_date) %> ~ <%= date.(rental.end_date) %></dd></div>
+            <div><dt><%= LockerRental.human_attribute_name(:transaction_date) %></dt><dd><%= date.(rental.order.last_transaction_date) %></dd></div>
+          </dl>
+        <% else %>
+          <p class="mb-0 text-body-secondary"><%= t('member_summary.no_wear') %></p>
+        <% end %>
+      </div>
+    </article>
+  </div>
+<% end %>

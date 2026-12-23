@@ -1,0 +1,28 @@
+<article id="check_in_calendar" class="card">
+  <h3 class="card-header fs-5"><%= t('check_ins.calendar') %></h3>
+  <div class="card-body">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-action="check-in-calendar#prev" aria-label="<%= t('check_ins.prev_month') %>">
+        <i class="material-icons align-middle">chevron_left</i>
+      </button>
+      <strong class="fs-5" data-check-in-calendar-target="title" aria-live="polite"></strong>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-check-in-calendar-target="next" data-action="check-in-calendar#next" aria-label="<%= t('check_ins.next_month') %>">
+        <i class="material-icons align-middle">chevron_right</i>
+      </button>
+    </div>
+    <table class="table table-borderless text-center mb-2" style="table-layout:fixed;--bs-table-bg:transparent">
+      <thead>
+      <tr>
+        <% t('date.abbr_day_names').each_with_index do |name, index| %>
+          <th class="p-1 <%= { 0 => 'text-danger', 6 => 'text-primary' }[index] %>"><%= name %></th>
+        <% end %>
+      </tr>
+      </thead>
+      <tbody data-check-in-calendar-target="days"></tbody>
+    </table>
+    <div class="d-flex align-items-center justify-content-between">
+      <small class="text-body-secondary"><span class="badge text-bg-success">&nbsp;</span> <%= t('check_ins.attended') %></small>
+      <button type="button" class="btn btn-sm btn-secondary" data-action="check-in-calendar#goToday"><%= t('check_ins.today') %></button>
+    </div>
+  </div>
+</article>

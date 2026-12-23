@@ -1,0 +1,35 @@
+<%# 회원, 직원 화면 왼쪽 위의 사진과 기본 정보
+    locals: person, picture(새 사진 모델), badges, summary, shoot_path. 블록은 사진 %>
+<article class="card profile-card mb-3">
+  <div class="profile-main">
+    <div class="profile-photo"><%= yield %></div>
+    <div class="card-body profile-info">
+      <%= render 'admin/people/profile_info', person: person, summary: summary %>
+      <% if badges.any? %>
+        <div class="d-flex flex-wrap gap-1 mt-2">
+          <% badges.each do |badge| %>
+            <span class="badge text-bg-secondary fw-normal mw-100 text-truncate" title="<%= badge %>"><%= badge %></span>
+          <% end %>
+        </div>
+      <% end %>
+      <% if person %>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <div class="flex-fill" data-controller="modal">
+            <%= link_to shoot_path, target: '_blank', class: 'btn btn-sm btn-outline-secondary btn-popup w-100 profile-button', data: { action: 'click->modal#open' } do %>
+              <i class="material-icons" aria-hidden="true">photo_camera</i><%= t(:photo_shoot) %>
+            <% end %>
+          </div>
+          <div class="flex-fill" data-controller="photo-upload">
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100 profile-button" data-action="photo-upload#open">
+              <i class="material-icons" aria-hidden="true">image</i><%= t(:select_photo) %>
+            </button>
+            <%= form_with model: [:admin, picture], html: { hidden: true, multipart: true } do |form| %>
+              <%= form.hidden_field "#{person.model_name.element}_id", value: person.id %>
+              <%= form.file_field :picture, accept: 'image/*', data: { photo_upload_target: 'fileInput', action: 'change->photo-upload#submit' } %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</article>

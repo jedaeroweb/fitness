@@ -1,0 +1,11 @@
+zh-CN:
+  sales:
+    pick_again: 重新选择
+    date: 交易日期
+    category: 分类
+    user: 会员
+    product: 商品
+    price: 销售价格
+    payment: 付款
+    method: 付款方式
+    amount: 金额

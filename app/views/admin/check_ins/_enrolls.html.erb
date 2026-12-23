@@ -1,0 +1,38 @@
+<article id="check_in_enrolls" class="card h-100">
+  <h3 class="card-header fs-5"><%= t('check_ins.enrolls') %></h3>
+  <% if @enrolls.none? { |enroll| enroll.status == :using } %>
+    <div class="alert alert-danger d-flex flex-wrap align-items-center gap-2 m-3 mb-0" role="alert">
+      <i class="material-icons" aria-hidden="true">error_outline</i>
+      <span class="flex-grow-1"><%= t('check_ins.no_enroll') %><% if @last_enroll_end %> <%= t('check_ins.last_enroll', date: get_dt_format(@last_enroll_end)) %><% end %></span>
+      <% if can?(:create, Enroll) && @member.enable? %>
+        <%= link_to t(:new_enroll), new_admin_enroll_path(user_id: @member.id, member: 1), class: 'btn btn-sm btn-danger' %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @enrolls.empty? %>
+    <div class="pb-3"></div>
+  <% else %>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="thead-default">
+        <tr>
+          <th class="ps-3"><%= Enroll.human_attribute_name(:course_id) %></th>
+          <th><%= t('enrolls.period') %></th>
+          <th><%= t('check_ins.left') %></th>
+          <th><%= t('enrolls.trainer') %></th>
+        </tr>
+        </thead>
+        <tbody>
+        <% @enrolls.each do |enroll| %>
+          <tr>
+            <td class="ps-3"><%= enroll.order.order_products.map { |line| line.product.title }.join(', ') %></td>
+            <td class="text-nowrap"><%= enroll.start_date %> ~ <%= enroll.end_date %></td>
+            <td><%= enroll.status == :using ? days_left_badge(enroll.end_date) : enroll_status_badge(enroll.status) %></td>
+            <td><%= enroll.enroll_trainer&.admin&.name || '-' %></td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</article>

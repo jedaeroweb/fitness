@@ -1,0 +1,29 @@
+<div class="table-responsive">
+  <table class="reservation-table month">
+    <thead>
+    <tr>
+      <% t('date.abbr_day_names').each_with_index do |name, index| %>
+        <th scope="col" class="<%= { 0 => 'text-danger', 6 => 'text-primary' }[index] %>"><%= name %></th>
+      <% end %>
+    </tr>
+    </thead>
+    <tbody>
+    <% (@dates.first.beginning_of_week(:sunday)..@dates.last.end_of_week(:sunday)).each_slice(7) do |week| %>
+      <tr>
+        <% week.each do |date| %>
+          <% if @dates.cover?(date) %>
+            <td class="<%= 'today' if date.today? %>">
+              <%= link_to admin_reservations_path(calendar_params(view: nil, date: date)), class: 'month-day' do %>
+                <span class="<%= { 0 => 'text-danger', 6 => 'text-primary' }[date.wday] %>"><%= date.day %></span>
+                <% if @counts[date] %><strong><%= t('reservations.count', count: @counts[date]) %></strong><% end %>
+              <% end %>
+            </td>
+          <% else %>
+            <td class="outside"></td>
+          <% end %>
+        <% end %>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

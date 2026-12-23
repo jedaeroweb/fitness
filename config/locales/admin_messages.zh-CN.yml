@@ -1,0 +1,16 @@
+zh-CN:
+  admin_messages:
+    new: '发送短信'
+    message: '短信'
+    empty: '没有已发送的短信。'
+    no_prepared: '没有预设短信。保存常用内容后，发送时即可调用。'
+    waiting: '发送中'
+    success: '成功 %{count}'
+    failure: '失败 %{count}'
+    sender: '发送员工'
+    preview: '预览'
+    no_receiver: '未选择会员。'
+    types:
+      sms: '短信'
+      push: '推送'
+      push_or_sms: '优先推送，否则短信'

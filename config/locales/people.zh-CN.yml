@@ -1,0 +1,41 @@
+zh-CN:
+  people:
+    inline:
+      choose: '选择%{label}'
+      enter: '输入%{label}'
+      change: '更换%{label}'
+      remove: '取消%{label}'
+      no_staff: '没有可选为%{label}的员工。'
+      none: '没有可选项目。'
+      saved: '已保存'
+      removed: '已取消'
+    count: "%{count} 人"
+    users: 会员
+    employees: 员工
+    add_user: 添加会员
+    add_employee: 添加员工
+    additional_info: 查看更多信息
+    delete_user_confirm: 要删除 %{name} 会员吗？会员列表中将不再显示，但付款和报名记录会保留。
+    delete_user_locker: 使用中的储物柜不会自动清空。
+    user_deleted: 已删除 %{name} 会员。
+    employee_account: 该会员是员工的登录账户，无法删除。
+    deleted: 已删除会员
+    view_photo: '查看大图'
+    zoom_photo: '放大'
+    photo_error: '无法加载照片。'
+    delete_photo: 删除照片
+    delete_photo_confirm: 要删除照片吗？删除后无法恢复。
+    photo_deleted: 照片已删除。
+    search_placeholder: 姓名、电话号码
+    only_mine: 只看我的会员
+    my_users: 我的会员
+    no_my_users: 没有负责的会员
+    not_found_in_mine: 我的会员中没有找到
+    no_my_users_hint: 关闭“只看我的会员”即可显示所有会员。
+    all_duties: 全部业务
+    all_statuses: '全部在职状态'
+    found: 搜索结果
+    show_all: 查看全部
+    not_found: 没有找到
+    not_found_hint: 请更换搜索词后重试。
+    empty: 还没有登记的人

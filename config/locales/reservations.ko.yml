@@ -1,0 +1,125 @@
+ko:
+  date:
+    formats:
+      reservation_month: '%Y년 %m월'
+  time:
+    formats:
+      reservation_push: '%Y년 %-m월 %-d일 %H:%M'
+  reservations:
+    push:
+      sending: '회원에게 푸시 알림을 보냅니다'
+      created:
+        lesson:
+          title: '수업예약'
+          content: '%{time}에 수업이 예약되었습니다'
+        other:
+          title: '예약'
+          content: '%{time}에 예약되었습니다'
+      changed:
+        lesson:
+          title: '수업예약 변경'
+          content: '수업 시간이 %{previous}에서 %{time}(으)로 변경되었습니다'
+        other:
+          title: '예약 변경'
+          content: '예약 시간이 %{previous}에서 %{time}(으)로 변경되었습니다'
+      canceled:
+        lesson:
+          title: '수업예약 취소'
+          content: '%{time} 수업이 취소되었습니다'
+        other:
+          title: '예약 취소'
+          content: '%{time} 예약이 취소되었습니다'
+    view: '보기'
+    previous: '이전'
+    next: '다음'
+    all_trainers: '전체 강사'
+    trainers: '강사'
+    staff: '직원'
+    list: '예약목록'
+    count: '%{count}건'
+    empty: '예약이 없습니다.'
+    new: '예약 등록'
+    edit: '예약 수정'
+    show: '예약 정보'
+    submit: '등록'
+    schedule: '예약 시간'
+    lesson: '수업 정보'
+    minutes: '%{count}분'
+    remaining: '남은 횟수 %{count}회'
+    sessions: '%{count} / %{total}회'
+    no_enroll: '횟수가 남은 PT 수강이 없습니다.'
+    pick_user: '회원을 먼저 선택하세요.'
+    finish: '완료처리'
+    finish_confirm: '%{name} 회원의 예약을 완료처리합니까?'
+    no_show: '미출석'
+    no_show_confirm: '미출석으로 처리합니까? 횟수는 사용한 것으로 계산됩니다.'
+    reopen: '처리 취소'
+    reopen_confirm: '처리를 취소하고 예약중으로 되돌립니까?'
+    delete_confirm: '이 예약을 삭제합니까? 사용한 횟수는 돌아옵니다.'
+    views:
+      day: '일간'
+      week: '주간'
+      month: '월간'
+    types:
+      PT: 'PT'
+      FPT: '무료 PT'
+      OT: 'OT'
+      Counsel: '상담'
+      Etc: '기타'
+    statuses:
+      waiting: '예약중'
+      complete: '완료'
+      no_show: '미출석'
+    columns:
+      time: '시간'
+      date: '날짜'
+      start_time: '예약시간'
+      type: '구분'
+      course: '과목'
+      manager: '담당자'
+      user: '회원'
+      phone: '전화번호'
+      progress_time: '진행시간'
+      status: '상태'
+      memo: '메모'
+      remaining: '남은 횟수'
+      commission: '수수료'
+    messages:
+      created: '예약했습니다'
+      overlapping: '담당자에게 같은 시간에 다른 예약이 있습니다. 확인하세요.'
+      closed_date: '지난 예약은 바꿀 수 없습니다.'
+      finished: '끝난 예약은 처리를 취소한 다음에 고칠 수 있습니다.'
+  activerecord:
+    attributes:
+      reservation:
+        date: '날짜'
+        time: '시간'
+        progress_time: '진행시간'
+        reservation_type: '구분'
+        manager_id: '담당자'
+        enroll_id: 'PT 수강'
+        content: '메모'
+        user_id: '회원'
+        user: '회원'
+        start_time: '시간'
+    errors:
+      models:
+        reservation:
+          attributes:
+            base:
+              no_period_enroll: '%{name} 회원은 그날까지 이용할 수 있는 기간제 수강이 없습니다'
+            user_id:
+              blank: '를 선택하세요'
+            user:
+              required: '를 선택하세요'
+            manager_id:
+              blank: '를 선택하세요'
+              not_trainer: '는 강사 중에서 선택하세요'
+              invalid: '를 다시 선택하세요'
+            enroll_id:
+              blank: '를 선택하세요'
+              used_up: '의 남은 횟수가 없습니다'
+            date:
+              closed: '는 지난 예약이라 바꿀 수 없습니다'
+            start_time:
+              blank: '를 선택하세요'

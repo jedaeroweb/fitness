@@ -1,0 +1,35 @@
+<div class="table-responsive">
+  <table id="enroll_list" class="table table-hover align-middle mb-0">
+    <thead class="thead-default">
+    <tr>
+      <% if show_user %><th><%= Enroll.human_attribute_name(:user_id) %></th><% end %>
+      <th><%= Enroll.human_attribute_name(:course_id) %></th>
+      <th><%= t('enrolls.trainer') %></th>
+      <th><%= t('enrolls.period') %></th>
+      <th><%= t('enrolls.status') %></th>
+      <th class="text-end"><%= Enroll.human_attribute_name(:price) %></th>
+      <% if can?(:update, Enroll) %><th class="text-center"><%= t(:manage) %></th><% end %>
+    </tr>
+    </thead>
+    <tbody>
+    <% if enrolls.empty? %>
+      <tr><td colspan="7" class="text-center text-body-secondary py-4"><%= t('enrolls.empty') %></td></tr>
+    <% end %>
+    <% enrolls.each do |enroll| %>
+      <tr>
+        <% if show_user %>
+          <td><%= enroll.order.user ? link_to(enroll.order.user.name, admin_home_enrolls_path(enroll.order.user)) : t('counsels.deleted_user') %></td>
+        <% end %>
+        <td><%= enroll.order.order_products.map { |line| line.product.title }.join(', ') %></td>
+        <td><%= enroll.enroll_trainer&.admin&.name || t('locker_rentals.not_inserted') %></td>
+        <td class="text-nowrap"><%= enroll.quantity %><%= t("enrolls.units.#{enroll.period_unit}") %><% if enroll.counted? %> <small class="text-body-secondary">(<%= t('reservations.remaining', count: enroll.remaining) %>)</small><% end %><br><small class="text-body-secondary"><%= enroll.start_date %> ~ <%= enroll.end_date %></small></td>
+        <td><%= enroll_status_badge(enroll.status) %></td>
+        <td class="text-end text-nowrap"><%= number_to_currency(enroll.order.sell_price) %></td>
+        <% if can?(:update, enroll) %>
+          <td class="text-center"><%= link_to t(:edit), edit_admin_enroll_path(enroll, member: (1 unless show_user)), class: 'btn btn-sm btn-secondary' %></td>
+        <% end %>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

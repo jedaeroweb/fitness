@@ -1,0 +1,4 @@
+<%= turbo_stream.replace 'group-bar' do %><%= render 'admin/groups/bar', group: @group, groups: @groups %><% end %>
+<%= turbo_stream.replace 'group-others' do %><%= render 'admin/groups/panel', group: @group, side: 'others', people: @others, title: t('groups.others') %><% end %>
+<%= turbo_stream.replace 'group-members' do %><%= render 'admin/groups/panel', group: @group, side: 'members', people: @members, title: t('groups.members', title: @group.title) %><% end %>
+<%= turbo_stream.update 'group-move-result', @message %>

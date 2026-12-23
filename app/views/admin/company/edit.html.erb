@@ -1,0 +1,31 @@
+<section id="edit-company" class="catalog catalog-form">
+  <%= link_to admin_company_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t('admin_menu.company') %><% end %>
+  <%= form_with(model: @company, scope: :company, url: admin_company_path, method: :patch) do |form| %>
+    <%= render 'admin/sales/errors', sale: @company %>
+    <article class="card info-card">
+      <div class="card-header"><h2><i class="material-icons" aria-hidden="true">business</i><%= t('settings.edit_company') %></h2></div>
+      <div class="card-body">
+        <div class="mb-3">
+          <%= form.label :title, class: 'form-label' %>
+          <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
+        </div>
+        <%= form.label :picture, class: 'form-label' %>
+        <% if @company.company_picture %>
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <%= image_tag @company.company_picture.picture.small_thumb.url, alt: '', class: 'company-picture' %>
+            <div class="form-check mb-0">
+              <%= check_box_tag 'company[remove_picture]', '1', false, id: 'company_remove_picture', class: 'form-check-input' %>
+              <%= label_tag 'company_remove_picture', t('settings.remove_picture'), class: 'form-check-label' %>
+            </div>
+          </div>
+        <% end %>
+        <%= form.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif', 'aria-describedby': 'company_picture_hint' %>
+        <p id="company_picture_hint" class="form-text mb-0"><%= t('settings.picture_hint') %></p>
+      </div>
+    </article>
+    <div class="form-submit d-flex gap-2">
+      <%= form.submit t('catalog.save'), class: 'btn btn-primary btn-lg flex-grow-1' %>
+      <%= link_to t(:cancel), admin_company_path, class: 'btn btn-secondary btn-lg' %>
+    </div>
+  <% end %>
+</section>

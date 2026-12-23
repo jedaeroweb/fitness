@@ -1,0 +1,11 @@
+<%# 등록/수정 화면: 왼쪽은 회원(또는 비회원), 오른쪽은 상담 폼. 수강신청과 같은 구조 %>
+<% user = sale_user(counsel); visitor = counsel.user_id.nil? && !counsel.user_name.nil?; optional = counsel.persisted? && counsel.person.nil? && !counsel.user_id_changed? %>
+<%= tag.div class: 'row', data: { controller: 'counsel-form', action: 'turbo:frame-load->counsel-form#setUser', counsel_form_optional_value: optional } do %>
+  <aside class="col-12 col-xl-4 col-xxl-3 mb-3">
+    <%= render 'admin/sales/user', user: user, changeable: true %>
+    <%= render 'visitor', counsel: counsel, open: visitor, hidden: user.present? %>
+  </aside>
+  <div class="col-12 col-xl-8 col-xxl-9">
+    <%= render 'form', counsel: counsel, user: user, ready: user.present? || visitor || optional %>
+  </div>
+<% end %>

@@ -1,0 +1,66 @@
+zh-CN:
+  searches:
+    not_ready: 搜索功能尚在准备中。无论选择什么条件，都会显示全部会员。
+    reset: 清除条件
+    all_users: 全部会员
+    send_message: 发送短信
+    no_sale: 没有使用记录
+    no_category: 未分类
+    others: 另有 %{count} 项使用中
+    order_type: 订单类型
+    locker: 储物柜
+    all_lockers: 全部储物柜
+    any_no: 全部编号
+    rent_option: 是否指定储物柜编号
+    payment_status: 付款状态
+    status: 状态
+    reference_date: 基准日期
+    include_reserved: 包含预约
+    period: 查询期间
+    birthday_type: 生日搜索方式
+    birthday_from: 生日开始
+    birthday_to: 生日结束
+    birthday_year: 出生年份
+    birthday_month: 出生月份
+    include_year: 包含年份搜索
+    month: "%{month}月"
+    columns:
+      user: 会员
+      product: 商品
+      quantity: 数量
+      payment: 付款
+    user_types:
+      all: 全部会员
+      default: 付费会员
+      free: 免费会员
+    rent_options:
+      empty_no: 编号未定
+      not_empty_no: 已指定编号
+    payments:
+      refund: 退款
+      cash: 现金付款
+      credit: 信用卡付款
+    statuses:
+      new: 新登记
+      renew: 重新登记
+      stop_start: 停课开始
+      stop_end: 停课结束
+      attended: 出席
+      not_attended: 未出席
+      enroll_start: 课程开始
+      enroll_end: 课程结束
+      rent_start: 储物柜开始
+      rent_end: 储物柜结束
+      transfer_out: 转出
+      transfer_in: 转入
+      transaction_date: 交易日期
+    fields:
+      name: 姓名
+      phone: 电话号码
+      birthday: 生日
+      visit_route: 来访途径
+      company: 公司
+    birthday_types:
+      period: 按期间搜索
+      year: 按出生年份搜索
+      month: 按月搜索

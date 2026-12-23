@@ -1,0 +1,441 @@
+en:
+  title: Jedaeroweb Fitness
+  login_title: Log in
+  choose_file: Choose file
+  browse: Browse
+  setting: Settings
+  sign: Sign up
+  not_inserted: Not set
+  not_inserted_memo: No memo
+  message_success_recommend: Recommended.
+  select_group: Select group
+  select_course: Select course
+  select_facility: Select locker
+  select_enroll_trainer: Select trainer
+  select_course_category: Select course category
+  select_facility_category: Select locker category
+  unique_number: Unique number
+  currency: KRW
+  new_content: Write
+  show_content: View
+  close: Close
+  default_info: Basic info
+  detail_info: Details
+  body_index: Body index
+  stop_order: Pause
+  user_detail: Member details
+  memo: Memo
+  sitemap: Sitemap
+  theme: Theme
+  light: Light
+  dark: Dark
+  auto: Auto
+  user_name: Name
+  increment_number: No.
+  in_time: Check-in time
+  is_fc: FC
+  is_trainer: Trainer
+  male: Male
+  female: Female
+  original_price: List price
+  sell_price: Sale price
+  payment: Payment
+  user_info: Member info
+  user_summary_info: Member summary
+  admin_info: Employee info
+  course_info: Course info
+  enroll_info: Enrollment info
+  photo_shoot: Take photo
+  delete_photo: Delete photo
+  select_photo: Select photo
+  upload_photo: Upload photo
+  save: Save
+  reset: Retry
+  there_are_n_counsels: 'Consultations: <strong class="mark">%{count}</strong>'
+  there_are_n_groups: 'Groups: <strong class="mark">%{count}</strong>'
+  there_are_n_admins: 'Managers: <strong class="mark">%{count}</strong>'
+  there_are_n_lockers: 'Lockers: <strong class="mark">%{count}</strong>'
+  there_are_n_enrolls: 'Enrollments: <strong class="mark">%{count}</strong>'
+  there_are_n_sports_wears: 'Sportswear: <strong class="mark">%{count}</strong>'
+  there_are_n_locker_rentals: 'Locker rentals: <strong class="mark">%{count}</strong>'
+  there_are_n_sports_wear_rentals: 'Sportswear rentals: <strong class="mark">%{count}</strong>'
+  there_are_n_messages: 'Messages: <strong class="mark">%{count}</strong>'
+  there_are_n_prepared_messages: 'Message templates: <strong class="mark">%{count}</strong>'
+  there_are_n_course_categories: 'Course categories: <strong class="mark">%{count}</strong>'
+  there_are_n_courses: 'Courses: <strong class="mark">%{count}</strong>'
+  there_are_n_branches: 'Branches: <strong class="mark">%{count}</strong>'
+  there_are_n_visit_routes: 'Referral sources: <strong class="mark">%{count}</strong>'
+  there_are_n_jobs: 'Jobs: <strong class="mark">%{count}</strong>'
+  there_are_n_notices: 'Notices: <strong class="mark">%{count}</strong>'
+  account_list: Settlements
+  group_list: Groups
+  user_list: Members
+  counsel_list: Consultations
+  course_category_list: Course categories
+  facility_category_list: Locker categories
+  facility_list: Lockers
+  course_list: Courses
+  enroll_list: Enrollments
+  sports_wear_list: Sportswear
+  locker_rental_list: Locker rentals
+  sports_wear_rental_list: Sportswear rentals
+  message_list: Messages
+  message_type_sms: SMS
+  message_type_push: Push notification
+  message_send_all: Send to all
+  message_sms_fee: SMS fee
+  message_etc_users: and %{count} more
+  message_send: Send
+  message_receiver_select: Select members
+  message_result: Result
+  message_picture: Attach image (MMS)
+  message_picture_remove: Remove image
+  message_picture_invalid: The image file could not be read.
+  no_selected_prepared_message: No message selected.
+  message_result_count: 'Sent: %{success} / Failed: %{error}'
+  message_test_mode: Test mode
+  message_test_mode_notice: Test mode is on. Nothing is actually sent.
+  message_sender_phone: Sender number
+  message_sent: 'Message sent. Recipients: %{count}'
+  message_sent_test: 'Checked in test mode. Recipients: %{count}. Nothing was actually sent.'
+  message_sending: 'Sending. Recipients: %{count}. Check the result here in a moment.'
+  message_send_failed: 'Some messages could not be sent: %{reason}'
+  message_no_receiver: There is no one who can receive this message.
+  message_sms_not_configured: The SMS API keys (ALIGO_USER_ID, ALIGO_API_KEY) are not configured.
+  message_push_not_configured: The push credentials file (FCM_CREDENTIALS_FILE) is not configured.
+  message_branch_phone_empty: The branch has no phone number (sender number).
+  message_too_long: The message can be up to %{count} bytes.
+  message_point_short: Not enough SMS points. (needed %{needed} / available %{point})
+  prepared_message_list: Message templates
+  notice_list: Notices
+  branch_list: Branches
+  entrance_list: Check-ins
+  visit_route_list: Referral sources
+  job_list: Jobs
+  insert_from_prepared_message: Use a template
+  new_admin: New employee
+  new_account: New settlement
+  new_entrance: New check-in
+  new_group: New group
+  new_facility: New locker
+  new_course: New course
+  new_enroll: New enrollment
+  new_rent: New locker rental
+  new_message: New message
+  new_prepared_message: New template
+  new_notice: New notice
+  new_user_content: New memo
+  new_branch: New branch
+  new_visit_route: New referral source
+  new_job: New job
+  edit_group: Edit group
+  edit_user: Edit member
+  edit_course_category: Edit course category
+  edit_facility_category: Edit locker category
+  edit_facility: Edit locker
+  edit_course: Edit course
+  edit_message: Edit message
+  edit_prepared_message: Edit template
+  edit_notice: Edit notice
+  edit_user_content: Edit memo
+  show_user: Member info
+  show_admin: Manager info
+  show_user_content: Memo
+  user_content: Memo
+  message_content: Message content
+  prepared_message_content: Template content
+  activerecord:
+    models:
+      admin: Manager
+      counsel: Consultation
+      employee: Employee
+      group: Group
+      job: Job
+      visit_route: Referral source
+      course_category: Course category
+      facility_category: Locker category
+      product_content: Product memo
+      course: Course
+      locker: Locker
+      locker_rental: Locker rental
+      enroll: Enrollment
+      search: Search
+      notice: Notice
+      sports_wear: Sportswear
+      sports_wear_rental: Sportswear rental
+      check_in: Check-in
+      reservation: Reservation
+      message: Message
+      prepared_message: Message template
+      prepared_message_content: Template content
+      body_index: Body index
+      order_content: Order memo
+      stop_order: Pause
+    attributes:
+      branch:
+        phone: Phone (SMS sender number)
+        use_group: 'Use groups'
+      role:
+        title: Role
+      roles_admin:
+        role_id: Role
+        admin_id: Manager
+      admin:
+        current_password: Current password
+        login_id: Login ID
+        phone: Phone
+        birthday: Birthday
+        role: Role
+        gender: Gender
+        commission_rate: Commission rate
+        registration_date: Registered on
+        updated_at: Updated at
+        created_at: Created at
+      admin_content:
+        content: Memo
+      counsel:
+        updated_at: Updated at
+        created_at: Created at
+      product_content:
+        content: Memo
+      point_log:
+        branch_id: Branch
+        point: Points
+        updated_at: Updated at
+        created_at: Created at
+      course:
+        product_category_id: Course category
+        order_no: Sort order
+        title: Course name
+        price: Price
+        memo: Memo
+        updated_at: Updated at
+        created_at: Created at
+      facility:
+        product_category_id: Locker category
+        order_no: Sort order
+        title: Locker
+        gender: Gender
+        quantity: Quantity
+        start_no: Start no.
+        use_not_set: Allow no number
+        price: Price
+        updated_at: Updated at
+        created_at: Created at
+        memo: Memo
+      order:
+        branch_id: Branch
+        total_price: Sale price
+        total_payment: Paid
+        last_transaction_date: Last transaction
+      order_content:
+        content: Memo
+      order_product:
+        product_id: Product
+      group:
+        title: Group name
+        description: Description
+        updated_at: Updated at
+        created_at: Created at
+      enroll:
+        quantity: Period
+        start_date: Start date
+        end_date: End date
+      enroll_trainer:
+        admin_id: Trainer
+      check_in:
+        in_time: Check-in time
+      locker_rental:
+        start_date: Start date
+        end_date: End date
+      user:
+        card_no: Card no.
+        users_fc: FC
+        users_trainer: Trainer
+        registration_date: Registered on
+      user_additional:
+        email: Email
+        is_married: Married
+        wedding_anniversary: Wedding anniversary
+        visit_route: Referral source
+        job: Job
+        company: Company
+      user_unique_number:
+        unique_number: Unique number
+      user_group:
+        group_id: Group
+        user_id: Member
+      user_trainer:
+        admin_id: Trainer
+      user_fc:
+        admin_id: FC
+      user_content:
+        content: Memo
+      message:
+        branch_id: Branch
+        admin_id: Manager
+        send_type: Type
+        title: Title
+        updated_at: Updated at
+        created_at: Created at
+        price: Fee
+        user_id: Member
+      message_content:
+        content: Content
+      message_receiver:
+        user_id: Recipient
+      prepared_message:
+        branch_id: Branch
+        admin_id: Manager
+        title: Title
+        updated_at: Updated at
+        created_at: Created at
+        content: Content
+      prepared_message_content:
+        content: Content
+        updated_at: Updated at
+        created_at: Created at
+      notice:
+        admin: Author
+        title: Title
+        view_count: Views
+        updated_at: Updated at
+        created_at: Created at
+      notice_content:
+        content: Content
+      job:
+        title: Title
+        description: Description
+        user_additionals_count: Used by
+        updated_at: Updated at
+        created_at: Created at
+      visit_route:
+        title: Title
+        description: Description
+        user_additionals_count: Used by
+        updated_at: Updated at
+        created_at: Created at
+      product_category_content:
+        content: Memo
+    errors:
+      models:
+        account:
+          attributes:
+            branch:
+              required: is required
+            user:
+              required: is required
+            account_category:
+              required: is required
+        order:
+          attributes:
+            branch:
+              required: is required
+            user:
+              required: is required
+        user:
+          attributes:
+            email:
+              not_found: does not exist
+      messages:
+        restrict_dependent_destroy:
+          has_one: Cannot delete record because a dependent %{record} exists
+          has_many: Cannot delete record because dependent %{record} exist
+  access_card: Access card
+  account: Settlement
+  commission: Commission
+  dc_price: Discount
+  dc_rate: Discount rate
+  use_default: Default
+  use_default_price: Use default price
+  no_discount: No discount
+  edit_admin: Edit employee
+  edit_account: Edit settlement
+  edit_branch: Edit branch
+  edit_enroll: Edit enrollment
+  edit_job: Edit job
+  edit_locker_category: Edit locker category
+  edit_sports_wear_rental: Edit sportswear rental
+  edit_temp_user: Edit temporary member
+  edit_visit_route: Edit referral source
+  home: Home
+  link_edit: Edit
+  link_more: More
+  new_product_content: New product memo
+  new_sports_wear_rental: New sportswear rental
+  order_list: Orders
+  select_branch: Select branch
+  select_user_fc: Select FC
+  select_user_trainer: Select trainer
+  select_visit_route: Select referral source
+  select_job: Select job
+  show_account: Settlement info
+  show_message: Message info
+  show_notice: Notice
+  show_visit_route: Referral source info
+  trainer: Trainers
+  camera_unavailable: The camera is not accessible.
+  remember_confirm: You will stay signed in for a month. Be careful on shared computers. Remember your login?
+  more_notices: More notices
+  choose_my_branch: Choose my gym
+  enter_my_info: Enter my information
+  login_to_comment: Please log in to comment.
+  signature_list: Signatures against KB
+  more_signatures: More signatures
+  signature_count_html: 'Signatures: <span class="badge bg-secondary">%{count}</span>'
+  required_fields: Required
+  optional_fields: Optional
+  people:
+    photo_uploaded: The photo has been uploaded.
+    photo_failed: The photo could not be saved.
+  check_ins:
+    future: Future dates cannot be selected
+  auth:
+    oauth:
+      quick: Quick sign-in with a social account
+      no_account: I have no social account
+  date:
+    formats:
+      month_day: "%b %-d"
+      month_day_weekday: "%a, %b %-d"
+      year_month: "%B %Y"
+  plans:
+    names:
+      free: Free
+      special: Special
+      premium: Premium
+    basic: Basic features
+    full: Basic features + branches + groups + search
+    no_charge: Free of charge
+    monthly: "%{price} per month"
+    members: Up to %{count} members
+    unlimited: Unlimited members
+  errors:
+    messages:
+      required: must exist
+      present: must be blank
+      in: must be in %{count}
+      other_than: must be other than %{count}
+      password_too_long: is too long
+      model_invalid: 'Validation failed: %{errors}'
+  attributes:
+    branch: Branch
+    branch_id: Branch
+    user: Member
+    user_id: Member
+    admin: Employee
+    admin_id: Employee
+    order: Order
+    product: Product
+    product_id: Product
+    title: Title
+    content: Content
+    description: Description
+    start_date: Start date
+    end_date: End date
+    price: Price
+    quantity: Quantity
+    phone: Phone
+    email: Email
+    name: Name
+    weight: Weight

@@ -1,0 +1,9 @@
+<% providers = Rails.configuration.x.oauth_providers - exclude %>
+<% if providers.any? %>
+  <div class="d-grid gap-2 mb-3">
+    <% providers.each do |provider| %>
+      <%= button_to t(link ? 'auth.oauth.link' : 'auth.oauth.sign_in', provider: t("auth.oauth.providers.#{provider}")),
+                    "/users/auth/#{provider}", form: { class: 'd-grid' }, data: { turbo: false }, class: 'btn btn-outline-secondary' %>
+    <% end %>
+  </div>
+<% end %>

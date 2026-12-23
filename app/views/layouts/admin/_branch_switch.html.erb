@@ -1,0 +1,19 @@
+<% branches = current_admin.switchable_branches.to_a %>
+<%# 옮겨 갈 다른 지점이 있을 때만 보인다. %>
+<% if branches.many? %>
+  <div class="branch-switch dropup">
+    <button type="button" class="branch-switch-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="material-icons" aria-hidden="true">store</i>
+      <span><small><%= t('branches.switch') %></small><strong><%= branches.find { |branch| branch.id == session[:branch_id] }&.title %></strong></span>
+      <i class="material-icons" aria-hidden="true">swap_horiz</i>
+    </button>
+    <div class="dropdown-menu branch-switch-menu">
+      <% branches.each do |branch| %>
+        <% current = branch.id == session[:branch_id] %>
+        <%= button_to admin_branch_switch_path, method: :patch, params: { branch_id: branch.id }, class: ['dropdown-item', { active: current }], disabled: current, 'aria-current': ('true' if current), form_class: 'm-0' do %>
+          <%= branch.title %><% if current %><i class="material-icons" aria-hidden="true">check</i><% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

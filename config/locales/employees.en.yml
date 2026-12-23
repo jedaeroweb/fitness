@@ -1,0 +1,74 @@
+en:
+  age: Age %{count}
+  employee_detail_info: Employee details
+  admin_detail: Employee details
+  employees:
+    account: Login account
+    account_hint: Enter an email to let this employee sign in with it. Leave it blank for employees who do not sign in.
+    password_hint: Only fill in to change it
+    duties: Duties
+    own_role: You cannot change your own role
+    own_status: 'You cannot change your own employment status'
+    delete_confirm: 'Delete employee %{name}? They disappear from the employee list and can no longer sign in. Sales and counsel records are kept.'
+    delete_charges: 'Members still assigned to this employee: %{count}. Please reassign them before deleting.'
+    deleted: 'Employee %{name} has been deleted.'
+    own_delete: 'You cannot delete yourself.'
+    status_hint: 'Employees who have left or are on leave cannot sign in, and are signed out if already signed in.'
+    work_statuses:
+      H: 'Working'
+      R: 'Left'
+      L: 'On leave'
+    no_account: No account
+    tabs:
+      users: Members
+      counsels: Consultations
+    users_list: Assigned members
+    counsels_list: Consultations
+    there_are_n_users: 'Assigned members: <strong class="mark">%{count}</strong>'
+    there_are_n_counsels: 'Consultations: <strong class="mark">%{count}</strong>'
+    changed: The members have been reassigned
+    change: Change
+    select_people: Please select members
+    selected_people: 'Selected: %{count} →'
+    set_to_none: Unassign
+    change_to: Assign to FC %{name}
+    select_all: Select all
+    select_page: Select everyone on this page
+    select_person: Select
+    pages:
+      label: Select pages
+      none: None
+      odd: Odd pages
+      even: Even pages
+    statuses:
+      available: Active
+      expired: Expired
+    periods:
+      m1: Under 3 months
+      m3: 3 to under 6 months
+      m6: 6 to under 12 months
+      m12: 12 to under 24 months
+      m24: 24 months or more
+    columns:
+      person: Name / Phone
+      status: Status
+      period: Period
+      transaction_date: Transaction date
+  activerecord:
+    attributes:
+      admin:
+        status: 'Employment status'
+        role_id: Role
+        is_fc: FC
+        is_trainer: Trainer
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: cannot be changed for yourself
+              too_high: cannot be higher than your own
+            status:
+              own: 'cannot be changed for yourself'
+            commission_rate:
+              in: must be in %{count}

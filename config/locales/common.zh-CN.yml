@@ -1,0 +1,439 @@
+zh-CN:
+  title: Jedaeroweb 健身
+  login_title: 登录
+  choose_file: 选择文件
+  browse: 浏览
+  setting: 设置
+  sign: 注册
+  not_inserted: 未输入
+  not_inserted_memo: 未输入备注
+  message_success_recommend: 已推荐。
+  select_group: 选择小组
+  select_course: 选择课程
+  select_facility: 选择储物柜
+  select_enroll_trainer: 选择负责教练
+  select_course_category: 选择课程分类
+  select_facility_category: 选择储物柜分类
+  unique_number: 会员编号
+  currency: 韩元
+  new_content: 填写内容
+  show_content: 查看内容
+  close: 关闭
+  default_info: 基本信息
+  detail_info: 详细信息
+  body_index: 身体信息
+  stop_order: 停课
+  user_detail: 会员详细信息
+  memo: 备注
+  sitemap: 网站地图
+  theme: 主题
+  light: 浅色
+  dark: 深色
+  auto: 自动
+  user_name: 姓名
+  increment_number: 序号
+  in_time: 入场时间
+  is_fc: FC
+  is_trainer: 教练
+  male: 男
+  female: 女
+  original_price: 原价
+  sell_price: 售价
+  payment: 付款
+  user_info: 会员信息
+  user_summary_info: 会员摘要
+  admin_info: 员工信息
+  course_info: 课程信息
+  enroll_info: 报名信息
+  photo_shoot: 拍照
+  delete_photo: 删除照片
+  select_photo: 选择照片
+  upload_photo: 上传照片
+  save: 保存
+  reset: 重来
+  there_are_n_counsels: 共有 <strong class="mark">%{count}</strong> 条咨询
+  there_are_n_groups: 共有 <strong class="mark">%{count}</strong> 个小组
+  there_are_n_admins: 共有 <strong class="mark">%{count}</strong> 名管理员
+  there_are_n_lockers: 共有 <strong class="mark">%{count}</strong> 个储物柜
+  there_are_n_enrolls: 共有 <strong class="mark">%{count}</strong> 条报名
+  there_are_n_sports_wears: 共有 <strong class="mark">%{count}</strong> 件运动服
+  there_are_n_locker_rentals: 共有 <strong class="mark">%{count}</strong> 条储物柜租用
+  there_are_n_sports_wear_rentals: 共有 <strong class="mark">%{count}</strong> 条运动服租用
+  there_are_n_messages: 共有 <strong class="mark">%{count}</strong> 条短信
+  there_are_n_prepared_messages: 共有 <strong class="mark">%{count}</strong> 条短信模板
+  there_are_n_course_categories: 共有 <strong class="mark">%{count}</strong> 个课程分类
+  there_are_n_courses: 共有 <strong class="mark">%{count}</strong> 个课程
+  there_are_n_branches: 共有 <strong class="mark">%{count}</strong> 家分店
+  there_are_n_visit_routes: 共有 <strong class="mark">%{count}</strong> 个来访途径
+  there_are_n_jobs: 共有 <strong class="mark">%{count}</strong> 个职业
+  there_are_n_notices: 共有 <strong class="mark">%{count}</strong> 条公告
+  account_list: 结算列表
+  group_list: 小组列表
+  user_list: 会员列表
+  counsel_list: 咨询列表
+  course_category_list: 课程分类列表
+  facility_category_list: 储物柜分类列表
+  facility_list: 储物柜列表
+  course_list: 课程列表
+  enroll_list: 报名列表
+  sports_wear_list: 运动服列表
+  locker_rental_list: 储物柜租用列表
+  sports_wear_rental_list: 运动服租用列表
+  message_list: 短信列表
+  message_type_sms: 短信
+  message_type_push: 手机推送
+  message_send_all: 全体发送
+  message_sms_fee: 短信费用
+  message_etc_users: 等另外 %{count} 人
+  message_send: 发送
+  message_receiver_select: 选择会员
+  message_result: 发送结果
+  message_picture: 添加图片（MMS）
+  message_picture_remove: 移除图片
+  message_picture_invalid: 无法读取图片文件。
+  no_selected_prepared_message: 未选择短信。
+  message_result_count: 成功 %{success} 条 / 失败 %{error} 条
+  message_test_mode: 测试模式
+  message_test_mode_notice: 当前为测试模式，不会实际发送。
+  message_sender_phone: 发送号码
+  message_sent: 已向 %{count} 人发送短信。
+  message_sent_test: 已在测试模式下确认向 %{count} 人发送，并未实际发送。
+  message_sending: 正在向 %{count} 人发送短信，请稍后在此页面查看结果。
+  message_send_failed: 有短信发送失败：%{reason}
+  message_no_receiver: 没有可接收的收件人。
+  message_sms_not_configured: 未设置短信 API 密钥（ALIGO_USER_ID、ALIGO_API_KEY）。
+  message_push_not_configured: 未设置推送认证文件（FCM_CREDENTIALS_FILE）。
+  message_branch_phone_empty: 分店没有电话号码（发送号码）。
+  message_too_long: 内容最多可发送 %{count} 字节。
+  message_point_short: 短信点数不足。（需要 %{needed} / 现有 %{point}）
+  prepared_message_list: 短信模板列表
+  notice_list: 公告列表
+  branch_list: 分店列表
+  entrance_list: 出入列表
+  visit_route_list: 来访途径列表
+  job_list: 职业列表
+  insert_from_prepared_message: 使用短信模板
+  new_admin: 添加员工
+  new_account: 添加结算
+  new_entrance: 登记出入
+  new_group: 添加小组
+  new_facility: 添加储物柜
+  new_course: 添加课程
+  new_enroll: 报名
+  new_rent: 租用储物柜
+  new_message: 新建短信
+  new_prepared_message: 新建短信模板
+  new_notice: 添加公告
+  new_user_content: 添加备注
+  new_branch: 添加分店
+  new_visit_route: 添加来访途径
+  new_job: 添加职业
+  edit_group: 修改小组
+  edit_user: 修改会员
+  edit_course_category: 修改课程分类
+  edit_facility_category: 修改储物柜分类
+  edit_facility: 修改储物柜
+  edit_course: 修改课程
+  edit_message: 修改短信
+  edit_prepared_message: 修改短信模板
+  edit_notice: 修改公告
+  edit_user_content: 修改备注
+  show_user: 会员信息
+  show_admin: 管理员信息
+  show_user_content: 备注
+  user_content: 备注
+  message_content: 短信内容
+  prepared_message_content: 短信模板内容
+  activerecord:
+    models:
+      admin: 管理员
+      counsel: 咨询
+      employee: 员工
+      group: 小组
+      job: 职业
+      visit_route: 来访途径
+      course_category: 课程分类
+      facility_category: 储物柜分类
+      product_content: 商品备注
+      course: 课程
+      locker: 储物柜
+      locker_rental: 储物柜租用
+      enroll: 报名
+      search: 搜索
+      notice: 公告
+      sports_wear: 运动服
+      sports_wear_rental: 运动服租用
+      check_in: 出入
+      reservation: 预约
+      message: 短信
+      prepared_message: 短信模板
+      prepared_message_content: 短信模板内容
+      body_index: 身体信息
+      order_content: 订单备注
+      stop_order: 停课
+    attributes:
+      branch:
+        phone: 电话号码（短信发送号码）
+        use_group: '使用小组'
+      role:
+        title: 权限
+      roles_admin:
+        role_id: 权限
+        admin_id: 管理员
+      admin:
+        phone: 电话号码
+        birthday: 生日
+        role: 权限
+        gender: 性别
+        commission_rate: 提成比例
+        registration_date: 登记日期
+        updated_at: 修改时间
+        created_at: 创建时间
+      admin_content:
+        content: 备注
+      counsel:
+        updated_at: 修改时间
+        created_at: 创建时间
+      product_content:
+        content: 备注
+      point_log:
+        branch_id: 分店
+        point: 点数
+        updated_at: 修改时间
+        created_at: 创建时间
+      course:
+        product_category_id: 课程分类
+        order_no: 排序
+        title: 课程名称
+        price: 价格
+        memo: 备注
+        updated_at: 修改时间
+        created_at: 创建时间
+      facility:
+        product_category_id: 储物柜分类
+        order_no: 排序
+        title: 储物柜
+        gender: 性别
+        quantity: 数量
+        start_no: 起始编号
+        use_not_set: 允许未定编号
+        price: 价格
+        updated_at: 修改时间
+        created_at: 创建时间
+        memo: 备注
+      order:
+        branch_id: 分店
+        total_price: 售价
+        total_payment: 付款额
+        last_transaction_date: 最后交易日期
+      order_content:
+        content: 备注
+      order_product:
+        product_id: 商品
+      group:
+        title: 小组名称
+        description: 说明
+        updated_at: 修改时间
+        created_at: 创建时间
+      enroll:
+        quantity: 期间
+        start_date: 开始日期
+        end_date: 结束日期
+      enroll_trainer:
+        admin_id: 负责教练
+      check_in:
+        in_time: 出入时间
+      locker_rental:
+        start_date: 开始日期
+        end_date: 结束日期
+      user:
+        card_no: 卡号
+        users_fc: 负责 FC
+        users_trainer: 负责教练
+        registration_date: 登记日期
+      user_additional:
+        email: 电子邮件
+        is_married: 是否已婚
+        wedding_anniversary: 结婚纪念日
+        visit_route: 来访途径
+        job: 职业
+        company: 公司
+      user_unique_number:
+        unique_number: 会员编号
+      user_group:
+        group_id: 小组
+        user_id: 会员
+      user_trainer:
+        admin_id: 负责教练
+      user_fc:
+        admin_id: 负责 FC
+      user_content:
+        content: 备注
+      message:
+        branch_id: 分店
+        admin_id: 管理员
+        send_type: 发送方式
+        title: 标题
+        updated_at: 修改时间
+        created_at: 创建时间
+        price: 费用
+        user_id: 会员
+      message_content:
+        content: 内容
+      message_receiver:
+        user_id: 收件人
+      prepared_message:
+        branch_id: 分店
+        admin_id: 管理员
+        title: 标题
+        updated_at: 修改时间
+        created_at: 创建时间
+        content: 内容
+      prepared_message_content:
+        content: 内容
+        updated_at: 修改时间
+        created_at: 创建时间
+      notice:
+        admin: 作者
+        title: 标题
+        view_count: 浏览数
+        updated_at: 修改时间
+        created_at: 创建时间
+      notice_content:
+        content: 内容
+      job:
+        title: 标题
+        description: 说明
+        user_additionals_count: 使用数
+        updated_at: 修改时间
+        created_at: 创建时间
+      visit_route:
+        title: 标题
+        description: 说明
+        user_additionals_count: 使用数
+        updated_at: 修改时间
+        created_at: 创建时间
+      product_category_content:
+        content: 备注
+    errors:
+      models:
+        account:
+          attributes:
+            branch:
+              required: 不能为空
+            user:
+              required: 不能为空
+            account_category:
+              required: 不能为空
+        order:
+          attributes:
+            branch:
+              required: 不能为空
+            user:
+              required: 不能为空
+        user:
+          attributes:
+            email:
+              not_found: 不存在
+      messages:
+        restrict_dependent_destroy:
+          has_one: 存在关联的%{record}，无法删除
+          has_many: 存在关联的%{record}，无法删除
+  access_card: 出入卡
+  account: 结算
+  commission: 提成
+  dc_price: 折扣金额
+  dc_rate: 折扣率
+  use_default: 默认
+  use_default_price: 使用默认价格
+  no_discount: 无折扣
+  edit_admin: 修改员工
+  edit_account: 修改结算
+  edit_branch: 修改分店
+  edit_enroll: 修改报名
+  edit_job: 修改职业
+  edit_locker_category: 修改储物柜分类
+  edit_sports_wear_rental: 修改运动服租用
+  edit_temp_user: 修改临时会员
+  edit_visit_route: 修改来访途径
+  home: 首页
+  link_edit: 修改
+  link_more: 更多
+  new_product_content: 添加商品备注
+  new_sports_wear_rental: 添加运动服租用
+  order_list: 订单列表
+  select_branch: 选择分店
+  select_user_fc: 选择负责 FC
+  select_user_trainer: 选择负责教练
+  select_visit_route: 选择来访途径
+  select_job: 选择职业
+  show_account: 结算信息
+  show_message: 短信信息
+  show_notice: 公告
+  show_visit_route: 来访途径信息
+  trainer: 教练
+  camera_unavailable: 无法访问摄像头。
+  remember_confirm: 登录状态将保持一个月。在公共电脑上请谨慎使用。要记住登录信息吗？
+  more_notices: 更多公告
+  choose_my_branch: 选择我的健身房
+  enter_my_info: 输入我的信息
+  login_to_comment: 登录后才能使用。
+  signature_list: 反对 KB 签名列表
+  more_signatures: 更多签名
+  signature_count_html: 已有 <span class="badge bg-secondary">%{count}</span> 人签名。
+  required_fields: 必填项
+  optional_fields: 选填项
+  people:
+    photo_uploaded: 照片已上传。
+    photo_failed: 照片保存失败。
+  check_ins:
+    future: 不能选择未来的日期
+  auth:
+    oauth:
+      quick: 使用社交账户快速登录
+      no_account: 没有社交账户
+  date:
+    formats:
+      month_day: "%-m月%-d日"
+      month_day_weekday: "%-m月%-d日（%a）"
+      year_month: "%Y年%-m月"
+  plans:
+    names:
+      free: 免费使用
+      special: Special
+      premium: Premium
+    basic: 基本功能
+    full: 基本功能+分店+小组+搜索
+    no_charge: 免费
+    monthly: 每月 %{price}
+    members: 最多支持 %{count} 名会员
+    unlimited: 会员数不限
+  errors:
+    messages:
+      required: 不能为空
+      present: 必须为空
+      in: 必须在 %{count} 之间
+      other_than: 不能等于 %{count}
+      password_too_long: 过长
+      model_invalid: '验证失败: %{errors}'
+  attributes:
+    branch: 分店
+    branch_id: 分店
+    user: 会员
+    user_id: 会员
+    admin: 员工
+    admin_id: 员工
+    order: 订单
+    product: 商品
+    product_id: 商品
+    title: 标题
+    content: 内容
+    description: 说明
+    start_date: 开始日期
+    end_date: 结束日期
+    price: 价格
+    quantity: 数量
+    phone: 电话号码
+    email: 电子邮件
+    name: 姓名
+    weight: 体重

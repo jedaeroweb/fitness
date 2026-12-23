@@ -1,0 +1,62 @@
+en:
+  counsels:
+    default_search: Basic search
+    field_search: Search by field
+    check_classification: Category
+    search_no_manager: Without manager only
+    export_excel: Export to Excel
+    info: Consultation
+    staff_info: Staff
+    visitor: Non-member
+    visitor_hint: If the person is not a member yet, enter their name and phone number.
+    not_inserted: Not set
+    deleted_user: Deleted member
+    select_from_user: Select member
+    processing: In progress
+    complete: Completed
+    change: Change
+    insert: Enter
+    cancel_edit: Cancel editing
+    submit: Save
+    assign_manager: Set the manager of the found members without one to
+    send_message: Send message (%{receiver})
+    count_people: 'Selected: %{count}'
+    searched_people: 'Found: %{count}'
+    types:
+      A: Phone
+      E: Visit
+    question_courses:
+      default: Membership
+      pt: PT
+    periods:
+      '0': Today
+      '7': 1 week
+      '30': 1 month
+      '90': 3 months
+      '180': 6 months
+      '365': 1 year
+      all: All time
+    columns:
+      manager: Manager
+      counselor: Consultant
+      user: Member
+      phone: Phone
+      type: Type
+      question_course: Enquiry
+      content: Content
+      show_content: View
+      date: Date
+      result: Result
+  activerecord:
+    attributes:
+      counsel:
+        manager_id: Manager
+        admin_id: Consultant
+        user_id: Member
+        user_name: Member
+        user_phone: Phone
+        counsel_type: Type
+        question_course: Enquiry
+        change_content: Reason for edit
+      counsel/counsel_content:
+        content: Content

@@ -1,0 +1,42 @@
+en:
+  catalog:
+    add: Add %{name}
+    edit: Edit %{name}
+    title: "%{name} name"
+    list: "%{name} list"
+    count: "%{count}"
+    search: Search by name
+    clear: Clear search
+    table_view: Table view
+    card_view: Card view
+    category: Category
+    no_category: No category
+    price: Price
+    order_no: Sort order
+    order_hint: Lower numbers come first.
+    start_no_hint: e.g. start no. 11 with 3 lockers means nos. 11–13
+    memo: Memo
+    kind: Type
+    plain: General product
+    plain_hint: Add courses, lockers and sportswear in their own tabs above. Other products are added here.
+    numbers: Numbers
+    number_range: "%{from} ~ %{to} (%{count})"
+    renting: Rented
+    broken: Broken %{count}
+    gender: Gender
+    empty: Nothing registered under %{name} yet.
+    not_found: No match found under %{name}.
+    board: Locker status
+    enroll: Enroll
+    delete_confirm: Delete %{title}? It disappears from the list, but past sales records are kept.
+    back: Back
+    save_new: Add
+    save: Save
+    errors: Please check your input.
+  activerecord:
+    errors:
+      models:
+        locker:
+          attributes:
+            base:
+              in_use: This locker is being rented and cannot be deleted. End the rental or move it to another locker first.

@@ -1,0 +1,39 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <h2 class="fs-5 mb-0"><%= t('reservations.list') %> <small id="reservation_count" class="text-body-secondary fw-normal"><%= t('reservations.count', count: number_with_delimiter(@list.total_count)) %></small></h2>
+  <div class="d-flex gap-2">
+    <%= link_to t('counsels.export_excel'), admin_reservations_path(calendar_params(format: :xlsx)), class: 'btn btn-secondary', data: { turbo: false } %>
+    <% if can?(:create, Reservation) %>
+      <%= link_to t('reservations.new'), new_admin_reservation_path({ date: (@date unless @date.today?), manager_id: @trainer&.id }.compact), class: 'btn btn-primary' %>
+    <% end %>
+  </div>
+</div>
+<% if @list.empty? %>
+  <div class="card">
+    <div class="card-body text-center text-body-secondary py-4">
+      <i class="material-icons d-block fs-1 mb-2" aria-hidden="true">event_busy</i>
+      <%= t('reservations.empty') %>
+    </div>
+  </div>
+<% else %>
+  <ul id="reservation_list" class="list-group">
+    <% @list.each do |reservation| %>
+      <li class="list-group-item d-flex align-items-center gap-3">
+        <div class="flex-shrink-0 text-nowrap">
+          <% unless @view == 'day' %><small class="d-block text-body-secondary"><%= l(reservation.date, format: :month_day_weekday) %></small><% end %>
+          <strong><%= l(reservation.start_time, format: '%H:%M') %></strong>
+        </div>
+        <div class="flex-grow-1 overflow-hidden">
+          <%= link_to reservation.user.name, admin_reservation_path(reservation), class: 'd-block text-truncate fw-bold' %>
+          <small class="d-block text-truncate text-body-secondary"><%= [t("reservations.types.#{reservation.reservation_type}"), reservation.manager&.name].compact.join(' · ') %></small>
+        </div>
+        <% if reservation.waiting? && can_finish? %>
+          <%= button_to t('reservations.finish'), finish_admin_reservation_path(reservation), method: :patch, params: { status: 'complete' }, class: 'btn btn-sm btn-outline-success text-nowrap',
+                        'aria-label': "#{reservation.user.name} #{t('reservations.finish')}", form: { data: { turbo_confirm: t('reservations.finish_confirm', name: reservation.user.name) } } %>
+        <% else %>
+          <%= reservation_status_badge(reservation) %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+<div class="mt-3"><%= paginate @list, window: 1 %></div>

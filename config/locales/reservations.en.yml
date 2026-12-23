@@ -1,0 +1,125 @@
+en:
+  date:
+    formats:
+      reservation_month: '%B %Y'
+  time:
+    formats:
+      reservation_push: '%b %-d, %Y %H:%M'
+  reservations:
+    push:
+      sending: 'A push notification is being sent to the member'
+      created:
+        lesson:
+          title: 'Lesson reserved'
+          content: 'Your lesson is reserved for %{time}'
+        other:
+          title: 'Reserved'
+          content: 'You have a reservation on %{time}'
+      changed:
+        lesson:
+          title: 'Lesson time changed'
+          content: 'Your lesson was moved from %{previous} to %{time}'
+        other:
+          title: 'Reservation time changed'
+          content: 'Your reservation was moved from %{previous} to %{time}'
+      canceled:
+        lesson:
+          title: 'Lesson canceled'
+          content: 'Your lesson on %{time} was canceled'
+        other:
+          title: 'Reservation canceled'
+          content: 'Your reservation on %{time} was canceled'
+    view: 'View'
+    previous: 'Previous'
+    next: 'Next'
+    all_trainers: 'All trainers'
+    trainers: 'Trainers'
+    staff: 'Staff'
+    list: 'Reservations'
+    count: '%{count}'
+    empty: 'No reservations.'
+    new: 'New reservation'
+    edit: 'Edit reservation'
+    show: 'Reservation'
+    submit: 'Reserve'
+    schedule: 'Schedule'
+    lesson: 'Lesson'
+    minutes: '%{count} min'
+    remaining: '%{count} sessions left'
+    sessions: '%{count} / %{total} sessions'
+    no_enroll: 'No PT enrollment with sessions left.'
+    pick_user: 'Select a member first.'
+    finish: 'Complete'
+    finish_confirm: 'Mark the reservation of %{name} as complete?'
+    no_show: 'No-show'
+    no_show_confirm: 'Mark as a no-show? The session counts as used.'
+    reopen: 'Undo'
+    reopen_confirm: 'Undo this and return it to reserved?'
+    delete_confirm: 'Delete this reservation? The session is given back.'
+    views:
+      day: 'Day'
+      week: 'Week'
+      month: 'Month'
+    types:
+      PT: 'PT'
+      FPT: 'Free PT'
+      OT: 'OT'
+      Counsel: 'Consultation'
+      Etc: 'Other'
+    statuses:
+      waiting: 'Reserved'
+      complete: 'Completed'
+      no_show: 'No-show'
+    columns:
+      time: 'Time'
+      date: 'Date'
+      start_time: 'Reserved time'
+      type: 'Type'
+      course: 'Course'
+      manager: 'Manager'
+      user: 'Member'
+      phone: 'Phone'
+      progress_time: 'Duration'
+      status: 'Status'
+      memo: 'Memo'
+      remaining: 'Sessions left'
+      commission: 'Commission'
+    messages:
+      created: 'Reservation created'
+      overlapping: 'The manager has another reservation at the same time. Please check.'
+      closed_date: 'Past reservations can no longer be changed.'
+      finished: 'Undo the completion before editing this reservation.'
+  activerecord:
+    attributes:
+      reservation:
+        date: 'Date'
+        time: 'Time'
+        progress_time: 'Duration'
+        reservation_type: 'Type'
+        manager_id: 'Manager'
+        enroll_id: 'PT enrollment'
+        content: 'Memo'
+        user_id: 'Member'
+        user: 'Member'
+        start_time: 'Time'
+    errors:
+      models:
+        reservation:
+          attributes:
+            base:
+              no_period_enroll: '%{name} has no membership valid until that date'
+            user_id:
+              blank: 'must be selected'
+            user:
+              required: 'must be selected'
+            manager_id:
+              blank: 'must be selected'
+              not_trainer: 'must be a trainer'
+              invalid: 'must be selected again'
+            enroll_id:
+              blank: 'must be selected'
+              used_up: 'has no sessions left'
+            date:
+              closed: 'is closed for changes'
+            start_time:
+              blank: 'must be selected'

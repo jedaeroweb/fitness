@@ -1,0 +1,11 @@
+en:
+  sales:
+    pick_again: Select again
+    date: Transaction date
+    category: Category
+    user: Member
+    product: Product
+    price: Sale price
+    payment: Payment
+    method: Payment method
+    amount: Amount

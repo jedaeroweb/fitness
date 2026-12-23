@@ -1,0 +1,41 @@
+en:
+  people:
+    inline:
+      choose: 'Choose %{label}'
+      enter: 'Enter %{label}'
+      change: 'Change %{label}'
+      remove: 'Remove %{label}'
+      no_staff: 'No employee can be chosen as %{label}.'
+      none: 'There is nothing to choose from.'
+      saved: 'Saved'
+      removed: 'Removed'
+    count: "%{count}"
+    users: Members
+    employees: Employees
+    add_user: Add member
+    add_employee: Add employee
+    additional_info: More information
+    delete_user_confirm: Delete member %{name}? They disappear from the member list, but payment and enrollment records are kept.
+    delete_user_locker: A locker in use is not released automatically.
+    user_deleted: Member %{name} has been deleted.
+    employee_account: This member is an employee's login account and cannot be deleted.
+    deleted: Deleted member
+    view_photo: 'View larger photo'
+    zoom_photo: 'Zoom'
+    photo_error: 'The photo could not be loaded.'
+    delete_photo: Delete photo
+    delete_photo_confirm: Delete the photo? This cannot be undone.
+    photo_deleted: The photo has been deleted.
+    search_placeholder: Name, phone
+    only_mine: My members only
+    my_users: My members
+    no_my_users: You have no assigned members
+    not_found_in_mine: No match among your members
+    no_my_users_hint: Turn off "My members only" to see everyone.
+    all_duties: All duties
+    all_statuses: 'All employment statuses'
+    found: Results
+    show_all: Show all
+    not_found: No one found
+    not_found_hint: Try a different search word.
+    empty: No one registered yet

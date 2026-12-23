@@ -1,0 +1,17 @@
+zh-CN:
+  memos:
+    tabs:
+      user: 会员备注
+      order: 订单备注
+    add: 新建
+    add_memo: 添加备注
+    show_all: 查看全部备注
+    show_all_count: 查看全部 %{count} 条备注
+    empty: 没有备注。
+    empty_order: 订单中没有备注。
+    placeholder: 请输入备注内容
+    created_at: 登记日期
+    updated: 已修改
+    product: 商品
+    content: 内容
+    delete_confirm: 确定要删除备注吗？

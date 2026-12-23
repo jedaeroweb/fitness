@@ -1,0 +1,53 @@
+zh-CN:
+  enrolls:
+    period: 期间
+    course_info: 课程信息
+    enroll_info: 报名基本信息
+    price_info: 报名价格信息
+    enroll: 报名
+    empty: 没有报名记录。
+    status: 状态
+    trainer: 负责教练
+    units:
+      month: 个月
+      week: 周
+      day: 天
+      count: 次
+    statuses:
+      using: 进行中
+      expired: 已到期
+      reserved: 预约
+    messages:
+      enrolled: 报名成功
+  activerecord:
+    attributes:
+      course:
+        lesson_period: 期间
+        period_type_id: 期间单位
+        period_hint: 价格对应此期间。例：3 个月 ₩40,000。PT 请选择“次”并填写次数
+      enroll:
+        user_id: 会员
+        course_id: 课程
+        trainer_id: 负责教练
+        price: 销售价格
+        payment_method: 付款方式
+        transaction_date: 交易日期
+        content: 备注
+    errors:
+      models:
+        course:
+          attributes:
+            lesson_period:
+              in: 必须在 %{count} 之间
+        enroll:
+          attributes:
+            base:
+              mix_mismatch: 付款金额与现金+信用卡之和不一致。
+            end_date:
+              before_start_date: 不能早于开始日期
+            quantity:
+              in: 必须在 %{count} 之间
+              multiple: 必须以 %{period} 为单位
+              less_than_used: 不能少于已预约的 %{count} 次
+            trainer_id:
+              invalid: 请重新选择

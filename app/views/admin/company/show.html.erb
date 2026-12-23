@@ -1,0 +1,17 @@
+<section id="show-company" class="catalog catalog-form">
+  <article class="card info-card">
+    <div class="card-header">
+      <h2><i class="material-icons" aria-hidden="true">business</i><%= t('admin_menu.company') %></h2>
+      <span class="card-tools"><%= card_tool 'edit', t(:edit), edit_admin_company_path %></span>
+    </div>
+    <div class="card-body">
+      <%= render 'plan', level: @company.service_level if @company.service_level %>
+      <dl class="info-list">
+        <%= info_item Company.human_attribute_name(:title), @company.title %>
+        <%= info_item Company.human_attribute_name(:picture), (image_tag(@company.company_picture.picture.small_thumb.url, alt: '', class: 'company-picture') if @company.company_picture) %>
+        <%= info_item t('settings.branch_count'), t('catalog.count', count: @company.branches.where(enable: true).count) %>
+        <%= info_item t('settings.created_on'), get_dt_format(@company.created_at) %>
+      </dl>
+    </div>
+  </article>
+</section>

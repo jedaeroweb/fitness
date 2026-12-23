@@ -1,0 +1,8 @@
+<ul class="item-list">
+  <% enrolls.each do |enroll| %>
+    <li>
+      <strong><%= enroll.order.order_products.map { |line| line.product.title }.join(', ') %> <%= enroll_status_badge(enroll.status) %></strong>
+      <span class="muted"><%= get_dt_format enroll.start_date %> ~ <%= get_dt_format enroll.end_date %><%= " · #{enroll.enroll_trainer.admin.name}" if enroll.enroll_trainer&.admin %></span>
+    </li>
+  <% end %>
+</ul>

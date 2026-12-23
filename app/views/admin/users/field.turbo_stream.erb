@@ -1,0 +1,8 @@
+<%= turbo_stream.replace "field_#{@field.key}" do %><%= render 'admin/users/field', user: @user, key: @field.key, field: @field, saved: @field.error.nil?, input: params[:value] %><% end %>
+<% if @field.error.nil? && %w[name phone birthday].include?(@field.key) %>
+  <%# 왼쪽의 사진 카드와 목록, 삭제 확인에 나오는 이름과 전화번호도 맞춘다. %>
+  <%= turbo_stream.replace 'user_profile_info' do %><%= render 'admin/people/profile_info', person: @user, summary: person_summary(@user) %><% end %>
+  <%= turbo_stream.update dom_id(@user, :list_name), @user.name %>
+  <%= turbo_stream.update dom_id(@user, :list_phone), add_hyphen(@user.phone.presence) || t(:not_inserted) %>
+  <% if can?(:destroy, @user) %><%= turbo_stream.replace 'delete_user' do %><%= render 'admin/users/delete_tool', user: @user %><% end %><% end %>
+<% end %>

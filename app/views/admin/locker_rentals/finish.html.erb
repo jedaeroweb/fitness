@@ -1,0 +1,51 @@
+<% order = @locker_rental.order; payment = order.total_payment %>
+<%= form_with url: finish_admin_locker_rental_path(@locker_rental), method: :patch, id: 'rental_finish_form', data: {
+      controller: 'payment', payment_all_value: payment, payment_calculated_value: @locker_rental.calculated_refund
+    } do %>
+  <div class="modal-header">
+    <h2 class="modal-title"><%= t('locker_rentals.actions.finish') %></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+  </div>
+  <div class="modal-body">
+    <h3><%= t('locker_rentals.titles.order_info') %></h3>
+    <dl class="row">
+      <dt class="col-4"><%= t('locker_rentals.columns.user') %></dt>
+      <dd class="col-8"><%= order.user&.name || t('counsels.deleted_user') %></dd>
+      <dt class="col-4"><%= t('locker_rentals.columns.locker') %></dt>
+      <dd class="col-8"><%= @locker_rental.locker.title %> / <%= @locker_rental.no || t('locker_rentals.not_set') %></dd>
+      <dt class="col-4"><%= t('locker_rentals.columns.period') %></dt>
+      <dd class="col-8"><%= get_dt_format(@locker_rental.start_date) %> ~ <%= get_dt_format(@locker_rental.end_date) %></dd>
+      <dt class="col-4"><%= t('locker_rentals.refund.total_payment') %></dt>
+      <dd class="col-8"><%= locker_price(payment) %></dd>
+    </dl>
+    <% unless @locker_rental.status == :reserved %>
+      <div class="form-group">
+        <%= label_tag :finish_end_date, t('locker_rentals.columns.end_date') %>
+        <%= date_field_tag :end_date, @locker_rental.last_end_on, id: 'finish_end_date', min: @locker_rental.start_date, max: @locker_rental.last_end_on, required: true, class: 'form-control' %>
+      </div>
+    <% end %>
+    <% if payment.positive? %>
+      <div class="form-check mb-3">
+        <%= check_box_tag :insert_refund, 1, false, class: 'form-check-input', data: { action: 'payment#toggle' } %>
+        <%= label_tag :insert_refund, t('locker_rentals.refund.insert'), class: 'form-check-label' %>
+      </div>
+      <div class="row" id="refund_fields" hidden data-payment-target="layer">
+        <div class="col-12 form-group">
+          <label class="d-block"><%= t('locker_rentals.refund.type') %></label>
+          <% %w[all calculated etc].each do |type| %>
+            <div class="form-check form-check-inline">
+              <%= radio_button_tag :refund_type, type, type == 'all', class: 'form-check-input', data: { action: 'payment#selectType' } %>
+              <%= label_tag "refund_type_#{type}", t("locker_rentals.refund.#{type}"), class: 'form-check-label' %>
+            </div>
+          <% end %>
+        </div>
+        <div class="col-12 form-group">
+          <%= label_tag :refund_price, t('locker_rentals.refund.amount') %>
+          <%= number_field_tag :price, payment, id: 'refund_price', min: 0, max: payment, class: 'form-control', data: { payment_target: 'price', action: 'payment#sync' } %>
+        </div>
+        <%= render 'admin/sales/payment_fields', prefix: nil, method: 'cash', label: t('locker_rentals.refund.method'), cash: 0, card: 0 %>
+      </div>
+    <% end %>
+  </div>
+  <div class="modal-footer"><%= submit_tag t('locker_rentals.actions.finish'), name: nil, class: 'btn btn-primary btn-block' %></div>
+<% end %>

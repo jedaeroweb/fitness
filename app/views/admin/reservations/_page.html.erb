@@ -1,0 +1,10 @@
+<%# 등록/수정 화면: 왼쪽은 회원, 오른쪽은 예약 폼. 수강신청과 같은 구조 %>
+<% user = sale_user(reservation) %>
+<%= tag.div class: 'row', data: { controller: 'reservation-form', action: 'turbo:frame-load->reservation-form#setUser', reservation_form_url_value: enrolls_admin_reservations_path } do %>
+  <aside class="col-12 col-xl-4 col-xxl-3 mb-3">
+    <%= render 'admin/sales/user', user: user, changeable: reservation.new_record? %>
+  </aside>
+  <div class="col-12 col-xl-8 col-xxl-9">
+    <%= render 'form', reservation: reservation, user: user %>
+  </div>
+<% end %>

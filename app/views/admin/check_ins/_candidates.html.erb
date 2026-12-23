@@ -1,0 +1,31 @@
+<%= turbo_frame_tag 'check_in_candidates' do %>
+  <% if @candidates %>
+    <% if @candidates.empty? %>
+      <p class="text-center text-body-secondary border-top py-3 mb-0"><%= t('people.not_found') %></p>
+    <% else %>
+      <ul class="list-group list-group-flush border-top">
+        <% @candidates.each do |user| %>
+          <% entered_at = @entered_at[user.id] %>
+          <li class="list-group-item bg-transparent d-flex align-items-center gap-2">
+            <%= member_thumb(user, size: 36) %>
+            <div class="flex-grow-1 overflow-hidden">
+              <div class="text-truncate"><%= user.name %></div>
+              <small class="d-block text-body-secondary text-nowrap"><%= add_hyphen(user.phone.presence) || t(:not_inserted) %></small>
+              <% if entered_at %>
+                <small class="d-block text-success"><%= t('check_ins.entered_at', time: l(entered_at, format: '%H:%M')) %></small>
+              <% end %>
+              <% unless @enrolled_ids.include?(user.id) %>
+                <small class="d-block text-danger"><%= t('check_ins.no_enroll') %></small>
+              <% end %>
+            </div>
+            <%= button_tag t('check_ins.submit'), type: 'submit', name: 'check_in[user_id]', value: user.id, form: 'new_check_in', class: 'btn btn-sm btn-success flex-shrink-0', 'aria-label': "#{user.name} #{t('check_ins.submit')}",
+                           data: { turbo_frame: '_top', turbo_confirm: (t('check_ins.again_confirm', name: user.name, time: l(entered_at, format: '%H:%M')) if entered_at) } %>
+          </li>
+        <% end %>
+      </ul>
+      <% if @more_candidates %>
+        <p class="form-text border-top px-3 py-2 m-0"><%= t('check_ins.more_candidates') %></p>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

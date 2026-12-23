@@ -1,0 +1,28 @@
+<article id="order_account" class="col-12 col-xl-6 col-xxl-7 mb-3">
+  <h3><%= title %></h3>
+  <div class="card">
+    <div class="card-body"><div class="row">
+      <div class="col-6 form-group">
+        <label><%= t('locker_rentals.columns.original_price') %></label>
+        <p data-sale-form-target="originalPrice"><%= number_to_currency((unit_price * sale.quantity.to_i).round) %></p>
+      </div>
+      <div class="col-6 form-group">
+        <%= form.label :transaction_date %>
+        <%= render 'admin/sales/picked_date', form: form, field: :transaction_date %>
+      </div>
+      <div class="col-6 form-group">
+        <%= label_tag :dc_rate, t('locker_rentals.columns.dc_rate') %>
+        <%= number_field_tag :dc_rate, 0, name: nil, min: 0, max: 100, class: 'form-control', data: { sale_form_target: 'dcRate', action: 'sale-form#calculate' } %>
+      </div>
+      <div class="col-6 form-group">
+        <%= label_tag :dc_price, t('locker_rentals.columns.dc_price') %>
+        <%= number_field_tag :dc_price, 0, name: nil, min: 0, class: 'form-control', data: { sale_form_target: 'dcPrice', action: 'sale-form#calculate' } %>
+      </div>
+      <div class="col-12 form-group">
+        <%= form.label :price %>
+        <%= form.number_field :price, min: 0, required: true, class: 'form-control', data: { sale_form_target: 'price', payment_target: 'price', action: 'payment#sync' } %>
+      </div>
+      <%= render 'admin/sales/payment_fields', prefix: form.object_name, method: sale.payment_method, label: t('locker_rentals.columns.payment_method'), cash: sale.mix_cash, card: sale.mix_card %>
+    </div></div>
+  </div>
+</article>

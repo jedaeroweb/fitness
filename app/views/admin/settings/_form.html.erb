@@ -1,0 +1,36 @@
+<%# 지점, 직업, 방문경로의 등록과 수정. locals: item %>
+<% model = item.class %>
+<% name = model.model_name.singular.dasherize %>
+<section id="<%= item.new_record? ? 'new' : 'edit' %>-<%= name %>" class="catalog catalog-form">
+  <%= link_to polymorphic_path([:admin, model]), class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= setting_t(:list, model) %><% end %>
+  <%= form_with(model: [:admin, item]) do |form| %>
+    <%= render 'admin/sales/errors', sale: item %>
+    <article class="card info-card">
+      <div class="card-header"><h2><i class="material-icons" aria-hidden="true"><%= setting_icon(model) %></i><%= setting_t(item.new_record? ? :new : :edit, model) %></h2></div>
+      <div class="card-body">
+        <div class="mb-3">
+          <%= form.label :title, setting_title_label(model), class: 'form-label' %>
+          <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
+        </div>
+        <% if item.is_a?(Branch) %>
+          <%= form.label :phone, class: 'form-label' %>
+          <%= form.telephone_field :phone, class: 'form-control', maxlength: 20 %>
+          <% if item.company.use_groups? %>
+            <div class="form-check form-switch mt-3 mb-0">
+              <%= form.check_box :use_group, class: 'form-check-input', role: 'switch', 'aria-describedby': 'use_group_hint' %>
+              <%= form.label :use_group, class: 'form-check-label' %>
+            </div>
+            <p id="use_group_hint" class="form-text mb-0"><%= t('branches.use_group_hint') %></p>
+          <% end %>
+        <% else %>
+          <%= form.label :description, class: 'form-label' %>
+          <%= form.text_field :description, class: 'form-control', maxlength: 200 %>
+        <% end %>
+      </div>
+    </article>
+    <div class="form-submit d-flex gap-2">
+      <%= form.submit item.new_record? ? t('catalog.save_new') : t('catalog.save'), class: 'btn btn-primary btn-lg flex-grow-1' %>
+      <%= link_to t(:cancel), item.new_record? ? polymorphic_path([:admin, model]) : polymorphic_path([:admin, item]), class: 'btn btn-secondary btn-lg' %>
+    </div>
+  <% end %>
+</section>

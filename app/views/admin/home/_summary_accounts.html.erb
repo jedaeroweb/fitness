@@ -1,0 +1,6 @@
+<div class="col-12">
+  <article id="user_accounts_card" class="card info-card">
+    <%= render 'admin/home/summary_header', icon: 'payments', title: t('member_summary.accounts'), all_path: admin_home_accounts_path(@user), add: nil, count: nil %>
+    <%= render 'admin/home/account_list', accounts: @summary_accounts %>
+  </article>
+</div>

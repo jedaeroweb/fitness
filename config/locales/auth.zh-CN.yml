@@ -1,0 +1,52 @@
+zh-CN:
+  auth:
+    sessions:
+      admin_only: "您没有管理员权限。"
+      blocked:
+        R: "该账户的员工已离职，无法登录。请联系管理员。"
+        L: "该账户的员工处于停职状态，无法登录。请联系管理员。"
+        deleted: "该账户的员工已被删除，无法登录。请联系管理员。"
+        branch_deleted: "该账户所属的分店已被删除，无法登录。请联系管理员。"
+      invalid: "邮箱或密码错误。"
+      rate_limited: "尝试次数过多，请稍后再试。"
+      signed_out: "退出成功。"
+    passwords:
+      confirmation: "确认密码"
+      forgot: "忘记密码？"
+      send: "发送重置密码邮件"
+      sent: "如果您的邮箱存在于我们的数据库中，您将在几分钟内收到重置密码的链接。"
+      invalid_token: "重置密码链接无效或已过期。"
+      change: "修改密码"
+      updated: "密码修改成功，请重新登录。"
+    registrations:
+      password_help: "如不修改密码，请留空。"
+      current_password: "当前密码"
+      current_password_help: "修改信息时必须填写。"
+      save: "保存"
+      signed_up: "注册成功。"
+      updated: "帐号资料更新成功。"
+      destroyed: "您的帐户已成功注销。"
+    oauth:
+      sign_in: "使用%{provider}登录"
+      link: "绑定%{provider}账号"
+      failure: "社交登录失败，请重试。"
+      not_linked: "尚未绑定账号。请使用密码登录后，在个人信息页面绑定。"
+      linked: "账号绑定成功。"
+      linked_to_other: "该账号已绑定到其他用户。"
+      providers:
+        kakao: "Kakao"
+        naver: "Naver"
+        google_oauth2: "Google"
+        facebook: "Facebook"
+        github: "GitHub"
+        twitter: "Twitter"
+        apple: "Apple"
+    mailer:
+      subject: "重置密码"
+      instruction: "您可以通过下面的链接修改密码，链接在15分钟内有效。"
+      ignore: "如果您没有提出此请求，请忽略此邮件，您的密码不会改变。"
+  errors:
+    messages:
+      not_saved:
+        one: "因为1个错误，无法保存%{resource}："
+        other: "因为%{count}个错误，无法保存%{resource}："

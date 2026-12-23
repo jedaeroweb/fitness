@@ -1,0 +1,58 @@
+<%= form_with url: admin_searches_path, method: :get, id: 'search_default_form' do %>
+  <%= hidden_field_tag :search_type, 'default', id: nil %>
+  <div class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+      <%= label_tag :s_user_type, t('searches.order_type'), class: 'form-label' %>
+      <%= select_tag :user_type, options_for_select(search_options(:user_types), search_params[:user_type]), id: 's_user_type', class: 'form-select', data: { member_search_target: 'userType', action: 'member-search#update' } %>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+      <%= label_tag :s_fc, t(:admin_id, scope: 'activerecord.attributes.user_fc'), class: 'form-label' %>
+      <%= select_tag :fc, options_from_collection_for_select(@fcs, :id, :name, search_params[:fc].to_i), include_blank: t(:all), id: 's_fc', class: 'form-select' %>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+      <%= label_tag :s_trainer, t(:admin_id, scope: 'activerecord.attributes.user_trainer'), class: 'form-label' %>
+      <%= select_tag :trainer, options_from_collection_for_select(@trainers, :id, :name, search_params[:trainer].to_i), include_blank: t(:all), id: 's_trainer', class: 'form-select' %>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+      <%= label_tag :s_course, Enroll.human_attribute_name(:course_id), class: 'form-label' %>
+      <%= select_tag :course_id, grouped_course_options(@courses, search_params[:course_id]), include_blank: t(:all), id: 's_course', class: 'form-select', data: { member_search_target: 'product', action: 'member-search#update' } %>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+      <%= label_tag :s_locker, t('searches.locker'), class: 'form-label' %>
+      <div class="input-group">
+        <%= select_tag :locker_id, options_for_select([[t('searches.all_lockers'), 'all'], *@lockers.map { |locker| [locker.title, locker.id.to_s] }], search_params[:locker_id]), include_blank: t(:all), id: 's_locker', class: 'form-select',
+                       data: { member_search_target: 'product locker', action: 'member-search#update' } %>
+        <%= select_tag :rent_option, options_for_select(search_options(:rent_options), search_params[:rent_option]), include_blank: t('searches.any_no'), id: 's_rent_option', class: 'form-select', 'aria-label': t('searches.rent_option'),
+                       hidden: search_params[:locker_id].blank?, disabled: search_params[:locker_id].blank?, data: { member_search_target: 'rentOption' } %>
+      </div>
+    </div>
+    <%= tag.fieldset class: 'col-12 col-sm-6 col-lg-4 col-xxl-3', hidden: search_params[:user_type] == 'free', disabled: search_params[:user_type] == 'free', data: { member_search_target: 'payment' } do %>
+      <%= label_tag :s_payment, t('searches.payment_status'), class: 'form-label' %>
+      <%= select_tag :payment_id, options_for_select(search_options(:payments), search_params[:payment_id]), include_blank: t(:all), id: 's_payment', class: 'form-select' %>
+    <% end %>
+    <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+      <%= label_tag :s_status, t('searches.status'), class: 'form-label' %>
+      <%= select_tag :search_status, options_for_select(search_options(:statuses), search_params[:search_status]), include_blank: t(:all), id: 's_status', class: 'form-select', data: { member_search_target: 'status', action: 'member-search#update' } %>
+    </div>
+    <% no_reference = search_params[:search_status].present? || (search_params[:course_id].blank? && search_params[:locker_id].blank?) %>
+    <%= tag.fieldset class: 'col-12 col-sm-6 col-lg-4 col-xxl-3', hidden: no_reference, disabled: no_reference, data: { member_search_target: 'reference' } do %>
+      <div class="d-flex justify-content-between">
+        <%= label_tag :s_reference_date, t('searches.reference_date'), class: 'form-label' %>
+        <div class="form-check mb-0">
+          <%= check_box_tag :include_reserved, 1, search_params[:include_reserved].present?, id: 's_include_reserved', class: 'form-check-input' %>
+          <%= label_tag :s_include_reserved, t('searches.include_reserved'), class: 'form-check-label' %>
+        </div>
+      </div>
+      <%= date_field_tag :reference_date, search_params[:reference_date] || Date.current, id: 's_reference_date', class: 'form-control' %>
+    <% end %>
+    <%= tag.fieldset class: 'col-12', hidden: search_params[:search_status].blank?, disabled: search_params[:search_status].blank?, data: { member_search_target: 'period' } do %>
+      <%= render 'admin/counsels/period_fields', label: t('searches.period') %>
+    <% end %>
+  </div>
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <%= link_to t('searches.reset'), admin_searches_path, class: 'btn btn-secondary' %>
+    <%= button_tag type: 'submit', name: nil, class: 'btn btn-primary d-inline-flex align-items-center gap-1 px-4' do %>
+      <i class="material-icons" style="font-size:1.25rem" aria-hidden="true">search</i><%= t(:search) %>
+    <% end %>
+  </div>
+<% end %>

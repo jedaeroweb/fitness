@@ -1,0 +1,11 @@
+<% if sale.errors.any? %>
+  <div id="error_explanation" class="alert alert-danger">
+    <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="<%= t(:close) %>"></button>
+    <h2><%= t(:errors_prohibited_save, count: sale.errors.count) %></h2>
+    <ul>
+      <% sale.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

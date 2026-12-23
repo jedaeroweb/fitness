@@ -1,0 +1,47 @@
+en:
+  auth:
+    sessions:
+      admin_only: "You do not have administrator access."
+      blocked:
+        R: "You cannot sign in because this employee has left the company. Please contact an administrator."
+        L: "You cannot sign in because this employee is on leave. Please contact an administrator."
+        deleted: "You cannot sign in because this employee has been deleted. Please contact an administrator."
+        branch_deleted: "You cannot sign in because this branch has been deleted. Please contact an administrator."
+      invalid: "Invalid email or password."
+      rate_limited: "Too many attempts. Please try again later."
+      signed_out: "Signed out successfully."
+    passwords:
+      confirmation: "Confirm password"
+      forgot: "Forgot your password?"
+      send: "Email me a reset link"
+      sent: "If your email address exists in our database, you will receive a password reset link in a few minutes."
+      invalid_token: "The password reset link is invalid or has expired."
+      change: "Change password"
+      updated: "Your password has been changed. Please sign in again."
+    registrations:
+      password_help: "Leave blank if you don't want to change it."
+      current_password: "Current password"
+      current_password_help: "Required to save your changes."
+      save: "Save"
+      signed_up: "You have signed up successfully."
+      updated: "Your account has been updated successfully."
+      destroyed: "Your account has been successfully cancelled."
+    oauth:
+      sign_in: "Sign in with %{provider}"
+      link: "Link %{provider} account"
+      failure: "Social sign-in failed. Please try again."
+      not_linked: "No account is linked yet. Sign in with your password, then link it from your profile."
+      linked: "The account has been linked."
+      linked_to_other: "This account is already linked to another user."
+      providers:
+        kakao: "Kakao"
+        naver: "Naver"
+        google_oauth2: "Google"
+        facebook: "Facebook"
+        github: "GitHub"
+        twitter: "Twitter"
+        apple: "Apple"
+    mailer:
+      subject: "Reset your password"
+      instruction: "You can change your password through the link below. The link is valid for 15 minutes."
+      ignore: "If you didn't request this, please ignore this email. Your password won't change."

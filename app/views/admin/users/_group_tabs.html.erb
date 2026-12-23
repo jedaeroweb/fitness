@@ -1,0 +1,9 @@
+<%# 회원 목록을 그룹별로 보는 탭. 마지막은 그룹이 없는 회원. 검색어는 그대로 둔다. %>
+<% if list_groups.any? %>
+  <% current = list_ungrouped? ? 'none' : list_group&.id || 'all' %>
+  <nav class="group-tabs" aria-label="<%= t(:group_list) %>">
+    <% [['all', t('groups.all')], *list_groups.map { |group| [group.id, group.title] }, ['none', t('groups.none')]].each do |id, title| %>
+      <%= link_to title, admin_root_path(list_params.slice(:search_word).merge(group_id: id)), class: ('active' if id == current), 'aria-current': ('true' if id == current) %>
+    <% end %>
+  </nav>
+<% end %>

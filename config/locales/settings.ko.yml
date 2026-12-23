@@ -1,0 +1,20 @@
+ko:
+  settings:
+    created_on: '등록일'
+    delete_confirm: '%{title}을(를) 삭제할까요?'
+    delete_used: '이 항목을 고른 회원이 %{count}명 있습니다. 삭제하면 그 회원의 정보에서 비어 보입니다.'
+    edit_company: '회사정보 수정'
+    plan: '사용상품'
+    branch_count: '지점 수'
+    remove_picture: '이미지 삭제'
+    picture_hint: '왼쪽 위의 회사 이름 옆에 나옵니다. jpg, png, gif 파일을 10MB까지 올릴 수 있습니다.'
+  activerecord:
+    attributes:
+      company:
+        picture: '회사 이미지'
+    errors:
+      models:
+        company:
+          attributes:
+            picture:
+              invalid_file: '파일을 올릴 수 없습니다. 10MB 이하의 jpg, png, gif 이미지인지 확인해 주세요.'

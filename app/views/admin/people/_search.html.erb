@@ -1,0 +1,23 @@
+<%# 사진과 목록 사이의 검색. 제목을 누르면 접고 편다. 블록은 추가 조건, top 은 검색 칸 위에 넣을 것(생략 가능)
+    locals: url, name(카드 id 와 쿠키 이름), open(처음 상태). 한 번 열거나 닫으면 쿠키에 적힌 그 상태를 따른다. %>
+<% saved = cookies["#{name}_open"] %>
+<% open = saved == '1' if saved %>
+<%= tag.article id: name, class: 'card', data: { controller: 'card-toggle', card_toggle_cookie_value: "#{name}_open" } do %>
+  <button type="button" class="card-header d-flex align-items-center justify-content-between w-100 border-0 text-start text-body" aria-expanded="<%= open %>" aria-controls="<%= name %>_body"
+          data-card-toggle-target="header" data-action="card-toggle#toggle">
+    <%= t(:search) %>
+    <i class="material-icons" aria-hidden="true" data-card-toggle-target="icon"><%= open ? 'keyboard_arrow_up' : 'keyboard_arrow_down' %></i>
+  </button>
+  <%= tag.div id: "#{name}_body", class: 'card-body', hidden: !open, data: { card_toggle_target: 'body' } do %>
+    <%= local_assigns[:top] %>
+    <%= form_with url: url, method: :get, class: 'people-search', role: 'search', data: { controller: 'auto-submit' } do %>
+      <div class="input-group">
+        <%= search_field_tag :search_word, list_params[:search_word], id: 'people_search_word', class: 'form-control', placeholder: t('people.search_placeholder'), 'aria-label': t('people.search_placeholder') %>
+        <button type="submit" class="btn btn-primary d-inline-flex align-items-center" title="<%= t(:search) %>" aria-label="<%= t(:search) %>">
+          <i class="material-icons" style="font-size:1.25rem" aria-hidden="true">search</i>
+        </button>
+      </div>
+      <%= yield %>
+    <% end %>
+  <% end %>
+<% end %>

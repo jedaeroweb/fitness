@@ -1,0 +1,6 @@
+<nav class="catalog-categories" aria-label="<%= t(:send_type, scope: [:activerecord, :attributes, :message]) %>">
+  <%= link_to t(:all), admin_messages_path, class: ('active' if @type.nil?), 'aria-current': ('page' if @type.nil?) %>
+  <% Message::SEND_TYPE_IDS.each_key do |type| %>
+    <%= link_to t("message_type_#{type}"), admin_messages_path(type: type), class: ('active' if @type == type), 'aria-current': ('page' if @type == type) %>
+  <% end %>
+</nav>

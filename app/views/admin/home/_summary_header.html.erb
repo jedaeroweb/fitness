@@ -1,0 +1,11 @@
+<%# 요약정보 카드의 제목과 오른쪽 아이콘. locals: icon, title, all_path, add(없으면 nil: [이름, 주소]), count(없으면 nil) %>
+<div class="card-header">
+  <h3>
+    <i class="material-icons" aria-hidden="true"><%= icon %></i><%= title %>
+    <% if count %><span class="badge"><%= count %></span><% end %>
+  </h3>
+  <div class="card-tools">
+    <%= card_tool 'list', t('member_summary.show_all', title: title), all_path %>
+    <%= card_tool 'add', *add if add %>
+  </div>
+</div>

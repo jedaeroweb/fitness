@@ -1,0 +1,6 @@
+<%# 정해진 날짜는 글자로 보여주고 x 를 누르면 다른 날짜를 고른다. %>
+<% date = form.object.public_send(field) %>
+<% text = "#{date.strftime('%Y. %m. %d.')}#{" (#{t(:today)})" if date == Date.current}" if date %>
+<%= render layout: 'admin/sales/picked_field', locals: { text: text, label: form.object.class.human_attribute_name(field) } do %>
+  <%= form.date_field field, required: true, class: 'form-control' %>
+<% end %>

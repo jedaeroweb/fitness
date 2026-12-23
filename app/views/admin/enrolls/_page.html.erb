@@ -1,0 +1,10 @@
+<%# 등록/수정 화면: 왼쪽은 회원, 오른쪽은 수강 폼 %>
+<% user = sale_user(enroll); unit_price = enroll.course&.product&.price.to_i; period = enroll.course&.lesson_period || 1 %>
+<%= tag.div class: 'row', data: { controller: 'sale-form', action: 'turbo:frame-load->sale-form#setUser', sale_form_zero_price_value: number_to_currency(0), sale_form_unit_price_value: unit_price, sale_form_period_value: period, sale_form_unit_value: enroll.period_unit, sale_form_editing_value: enroll.persisted? } do %>
+  <aside class="col-12 col-xl-4 col-xxl-3 mb-3">
+    <%= render 'admin/sales/user', user: user, changeable: enroll.new_record? %>
+  </aside>
+  <div class="col-12 col-xl-8 col-xxl-9">
+    <%= render 'form', enroll: enroll, user: user, unit_price: unit_price.fdiv(period) %>
+  </div>
+<% end %>
