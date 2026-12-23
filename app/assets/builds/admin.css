@@ -13913,11 +13913,69 @@ html {
 .catalog .catalog-table th, .catalog .catalog-table td {
   padding: 0.625rem 0.75rem;
 }
-.catalog .catalog-table td:nth-child(2) {
+.catalog .catalog-table .title-cell {
   min-width: 9rem;
+}
+.catalog .catalog-table .sort-cell {
+  width: 2.5rem;
+  padding-right: 0;
 }
 .catalog .catalog-table .card-tools {
   justify-content: flex-end;
+}
+.catalog .sort-hint {
+  margin: 0 0 0.625rem;
+  font-size: 0.85rem;
+  color: var(--admin-text);
+}
+.catalog .sort-hint strong {
+  margin-left: 0.25rem;
+  color: var(--admin-accent);
+}
+.catalog .sort-hint strong.text-danger {
+  color: var(--bs-danger-text-emphasis) !important;
+}
+.catalog .sort-handle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: -0.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--admin-text);
+  cursor: grab;
+  touch-action: none;
+}
+.catalog .sort-handle:hover {
+  background: var(--admin-hover);
+  color: var(--admin-accent);
+}
+.catalog .sort-handle:focus-visible {
+  outline: 2px solid var(--admin-accent);
+}
+.catalog .enable-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.catalog .enable-switch .form-check-input {
+  margin-top: 0;
+}
+.catalog tr:has(.enable-switch .form-check-input:not(:checked)) > td:not(.enable-cell, .sort-cell), .catalog .card:has(.enable-switch .form-check-input:not(:checked)) :is(h3, small, dl, .catalog-icon, .catalog-price strong) {
+  opacity: 0.5;
+}
+.catalog tr.sorting > td {
+  background: var(--admin-accent-bg);
+}
+.catalog .card.sorting {
+  outline: 2px solid var(--admin-accent);
+  background: var(--admin-accent-bg);
 }
 .catalog .catalog-cards {
   display: grid;
@@ -14054,6 +14112,11 @@ html {
     order: 1;
     width: 100%;
   }
+}
+
+.sorting-now, .sorting-now * {
+  cursor: grabbing !important;
+  user-select: none !important;
 }
 
 /* 예약 달력 */

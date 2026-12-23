@@ -1,5 +1,4 @@
 class Exercise < ApplicationRecord
-  is_impressionable
   validates_presence_of :title
   belongs_to :branch
   belongs_to :exercise_category

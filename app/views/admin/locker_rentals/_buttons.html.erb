@@ -1,7 +1,7 @@
 <% if can?(:update, LockerRental) %>
   <div id="locker_buttons" data-controller="modal">
     <% if @rental %>
-      <% unless @cell.nil? || @cell.breakdown %>
+      <% unless @cell.nil? || @cell.breakdown || !@locker.enable %>
         <%= link_to t(@rental.status == :expired ? 'locker_rentals.actions.rent' : 'locker_rentals.actions.reserve'), new_admin_locker_rental_path(locker_id: @locker.id, no: @cell.no), class: 'btn btn-sm btn-secondary' %>
         <%= link_to t('locker_rentals.actions.rent_again'), new_admin_locker_rental_path(from: @rental.id), class: 'btn btn-sm btn-secondary' %>
       <% end %>
@@ -9,7 +9,7 @@
       <%= link_to t('locker_rentals.actions.move'), move_admin_locker_rental_path(@rental), class: 'btn btn-sm btn-secondary', data: { action: 'click->modal#open' } %>
       <%= link_to t('locker_rentals.actions.finish'), finish_admin_locker_rental_path(@rental), class: 'btn btn-sm btn-secondary', data: { action: 'click->modal#open' } %>
     <% elsif @cell && !@cell.breakdown %>
-      <%= link_to t('locker_rentals.actions.rent'), new_admin_locker_rental_path(locker_id: @locker.id, no: @cell.no), class: 'btn btn-sm btn-secondary' %>
+      <%= link_to t('locker_rentals.actions.rent'), new_admin_locker_rental_path(locker_id: @locker.id, no: @cell.no), class: 'btn btn-sm btn-secondary' if @locker.enable %>
       <%= link_to t('locker_rentals.actions.add_breakdown'), new_admin_locker_breakdown_path(locker_id: @locker.id, no: @cell.no), class: 'btn btn-sm btn-secondary', data: { action: 'click->modal#open' } %>
     <% end %>
     <% if @cell&.breakdown %>

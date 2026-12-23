@@ -80,6 +80,8 @@ en:
       add_breakdown: Mark as broken
       remove_breakdown: Mark as fixed
     messages:
+      unused: 'This locker is not in use. Turn it on under Product > Locker to rent it out.'
+      all_unused: 'No locker is in use. Turn one on under Product > Locker.'
       rented: The locker has been rented
       moved: The rental has been moved to another locker
       ended: The rental has ended

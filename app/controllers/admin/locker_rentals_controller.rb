@@ -30,6 +30,9 @@ class Admin::LockerRentalsController < Admin::AdminController
   # from: 재대여할 때 이어서 빌릴 대여
   def new
     from = branch_rentals.find(params[:from]) if params[:from].present?
+    unused = @all_lockers.find { |item| item.id == (params[:locker_id].presence || from&.locker_id).to_i && !item.enable }
+    return redirect_to(admin_locker_rentals_path(locker_id: unused.id), alert: t('locker_rentals.messages.unused')) if unused
+
     locker = find_locker(params[:locker_id]) || from&.locker || @lockers.first
     return redirect_to(admin_locker_rentals_path) if locker.nil?
 
@@ -113,7 +116,13 @@ class Admin::LockerRentalsController < Admin::AdminController
   end
 
   def set_lockers
-    @lockers = Locker.for_branch(session[:branch_id]).to_a
+    @all_lockers = Locker.for_branch(session[:branch_id]).to_a
+    @lockers = @all_lockers.select { |locker| locker.enable || shown_unused.include?(locker.id) }
+  end
+
+  # 미사용이어도 보여줄 락커. 현황에서는 아직 빌린 회원이 있는 것, 수정과 이동에서는 지금 쓰는 것
+  def shown_unused
+    @shown_unused ||= @locker_rental ? [@locker_rental.locker_id] : (action_name.in?(%w[index available]) ? branch_rentals.distinct.pluck(:locker_id) : [])
   end
 
   # 주소로 정해진 락커와 번호. 폼에서 <select> 대신 글자로 보여준다.

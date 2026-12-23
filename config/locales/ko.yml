@@ -662,7 +662,6 @@ ko:
       notice:
         admin: '작성자'
         title: '제목'
-        view_count: '조회수'
         updated_at: '수정일시'
         created_at: '생성일시'
       notice_content:

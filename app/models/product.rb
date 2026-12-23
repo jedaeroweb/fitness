@@ -17,11 +17,36 @@ class Product < ApplicationRecord
   accepts_nested_attributes_for :product_picture, allow_destroy: true
   accepts_nested_attributes_for :product_content, allow_destroy: true, update_only: true, :reject_if => lambda { |c| c[:content].blank? }
 
-  # 과목, 락커, 운동복으로 숨긴 것은 뺀다. 과목과 락커는 각자의 정렬순서를 쓴다.
+  # 과목과 락커는 각자의 정렬순서를 쓰지만, 번호는 지점의 상품 전체에서 이어진다.
   def self.for_branch(branch_id)
     left_outer_joins(:course, :locker, :sports_wear).where(branch_id: branch_id, enable: true)
-      .where('COALESCE(courses.enable, lockers.enable, sports_wears.enable, 1) = 1')
       .order(Arel.sql('COALESCE(courses.order_no, lockers.order_no, products.order_no)'), :id)
+  end
+
+  # 새 상품은 맨 뒤에 놓는다.
+  def self.next_order_no(branch_id)
+    for_branch(branch_id).preload(:course, :locker, :sports_wear).map { |product| product.sellable.order_no }.max.to_i + 1
+  end
+
+  # product 를 neighbor 의 바로 앞이나 뒤로 옮기고 1번부터 다시 매긴다. 전체, 과목, 락커, 운동복 화면의 순서가 서로 맞는다.
+  def self.move(product, neighbor, after:)
+    return if product == neighbor
+
+    transaction do
+      products = for_branch(product.branch_id).preload(:course, :locker, :sports_wear).to_a
+      products.delete(product)
+      products.insert(products.index(neighbor) + (after ? 1 : 0), product)
+      products.each.with_index(1) do |item, number|
+        target = item.sellable
+        target = item if target.is_a?(SportsWear)
+        target.update_columns(order_no: number) unless target.order_no == number
+      end
+    end
+  end
+
+  # 삭제. 목록에서만 숨기고 이미 판 기록은 그대로 남긴다.
+  def hide
+    update_attribute(:enable, false)
   end
 
   # 이 상품의 과목, 락커, 운동복. 어디에도 속하지 않는 일반 상품이면 자신

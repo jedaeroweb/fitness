@@ -17,6 +17,7 @@ class Enroll < ApplicationRecord
   with_options on: :sale do
     validate :course_belongs_to_branch
     validate :quantity_fits_course, if: :new_record?
+    validate -> { errors.add(:course_id, :unused) if course && !course.enable }, if: :new_record?
     validate :trainer_works_at_branch, if: :trainer_id
     validate :quantity_covers_reservations, if: -> { persisted? && counted? }
   end

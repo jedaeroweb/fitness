@@ -12,8 +12,14 @@ ko:
     category: '분류'
     no_category: '분류 없음'
     price: '가격'
-    order_no: '정렬순서'
-    order_hint: '숫자가 작을수록 먼저 나옵니다.'
+    enable: '사용 여부'
+    used: '사용'
+    unused: '미사용'
+    enable_hint: '미사용으로 바꾸면 새로 판매하거나 대여할 때 고를 수 없습니다. 이미 이용 중인 회원은 그대로입니다.'
+    move: '순서 바꾸기'
+    move_hint: '왼쪽 손잡이를 끌면 순서가 바뀌고 바로 저장됩니다.'
+    moved: '순서를 저장했습니다.'
+    move_failed: '순서를 저장하지 못했습니다. 새로고침한 뒤 다시 해 주세요.'
     start_no_hint: '예) 시작번호 11, 락커 수 3이면 11~13번'
     memo: '메모'
     kind: '종류'
@@ -36,6 +42,14 @@ ko:
   activerecord:
     errors:
       models:
+        locker_rental:
+          attributes:
+            locker:
+              unused: '는 미사용 상태라 대여할 수 없습니다'
+        enroll:
+          attributes:
+            course_id:
+              unused: '은 미사용 상태라 판매할 수 없습니다'
         locker:
           attributes:
             base:

@@ -61,6 +61,7 @@ class FrontSystemTest < ApplicationSystemTestCase
       assert evaluate_script('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), path
       shot "mobile_#{path == root_path ? 'home' : 'edit'}"
     end
+    find('.navbar-toggler').click
     click_button '로그아웃'
     assert_selector 'h1', text: '로그인'
   end

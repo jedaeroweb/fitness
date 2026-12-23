@@ -2,8 +2,13 @@
   <div class="card border-warning">
     <h3 class="card-header bg-warning"><%= t('locker_rentals.no_locker') %></h3>
     <div class="card-body">
-      <%= t('locker_rentals.register_locker_first') %>
-      <% if can?(:create, Locker) %>
+      <% if @all_lockers.any? %>
+        <%= t('locker_rentals.messages.all_unused') %>
+        <%= link_to Locker.model_name.human, admin_lockers_path, class: 'btn btn-secondary ms-2' %>
+      <% else %>
+        <%= t('locker_rentals.register_locker_first') %>
+      <% end %>
+      <% if @all_lockers.empty? && can?(:create, Locker) %>
         <%= link_to t('locker_rentals.register_locker'), new_admin_locker_path, class: 'btn btn-secondary ms-2' %>
       <% end %>
     </div>

@@ -23,8 +23,22 @@ module Admin::CatalogHelper
     end
   end
 
-  def catalog_order_no(item)
-    item.is_a?(Course) || item.is_a?(Locker) ? item.order_no : item.product.order_no
+  # 사용/미사용이 있는 화면인지. 전체 상품에는 과목과 락커가 섞여 있다.
+  def enable_column?
+    model_class != SportsWear
+  end
+
+  def switchable?(item)
+    item.is_a?(Course) || item.is_a?(Locker)
+  end
+
+  # 끌어서 순서를 바꿀 수 있는지
+  def sortable?
+    can?(:edit, model_class) && @items.size > 1
+  end
+
+  def sort_item(item)
+    { sort_list_target: 'item', id: item.id, move_url: polymorphic_path([:move, :admin, item]) } if sortable?
   end
 
   # 목록에서 고른 조건을 유지한 주소

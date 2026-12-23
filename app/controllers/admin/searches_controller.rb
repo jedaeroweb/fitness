@@ -30,7 +30,7 @@ class Admin::SearchesController < Admin::AdminController
     admins = Admin.where(branch_id: session[:branch_id], enable: true).order(:name)
     @fcs = admins.where(is_fc: true)
     @trainers = admins.where(is_trainer: true)
-    @courses = Course.joins(:product).preload(product: :product_category).where(enable: true, products: { branch_id: session[:branch_id], enable: true }).order(:id)
+    @courses = Course.joins(:product).preload(product: :product_category).where(products: { branch_id: session[:branch_id], enable: true }).order(:order_no, :product_id)
     @lockers = Locker.for_branch(session[:branch_id])
   end
 end

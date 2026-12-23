@@ -6,10 +6,6 @@ require "rails/all"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-# impressionist 2.0.0은 Rails 8에서 오토로더가 준비되기 전에 ImpressionistController를 참조해
-# 부팅이 실패하므로 미리 로드한다. impressionist를 제거하면 이 줄도 함께 지운다.
-require File.join(Gem.loaded_specs.fetch("impressionist").full_gem_path, "app/controllers/impressionist_controller")
-
 module Fitness
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.

@@ -3,7 +3,8 @@
     <table class="table table-hover align-middle mb-0 catalog-table">
       <thead class="thead-default">
       <tr>
-        <th class="text-center"><%= t('catalog.order_no') %></th>
+        <% if sortable? %><th class="sort-cell"><span class="visually-hidden"><%= t('catalog.move') %></span></th><% end %>
+        <% if enable_column? %><th><%= t('catalog.enable') %></th><% end %>
         <th><%= catalog_t :title %></th>
         <% catalog_facts(@items.first).each do |label, _| %><th><%= label %></th><% end %>
         <th class="text-end"><%= t('catalog.price') %></th>
@@ -14,9 +15,10 @@
       <tbody>
       <% @items.each do |item| %>
         <% target = item.is_a?(Product) ? item.sellable : item %>
-        <tr>
-          <td class="text-center text-body-secondary"><%= catalog_order_no(target) %></td>
-          <td>
+        <%= tag.tr data: sort_item(item) do %>
+          <% if sortable? %><td class="sort-cell"><%= render 'admin/catalog/sort_handle', item: item %></td><% end %>
+          <% if enable_column? %><td class="enable-cell"><%= render 'admin/catalog/enable_switch', item: target if switchable?(target) %></td><% end %>
+          <td class="title-cell">
             <%= link_to item.title, catalog_url(target), class: 'catalog-title' %>
             <% if item.product.product_category %><small class="d-block text-body-secondary"><%= item.product.product_category.title %></small><% end %>
           </td>
@@ -26,7 +28,7 @@
           <% if can?(:update, model_class) %>
             <td class="text-end pe-3"><%= render 'admin/catalog/tools', item: target %></td>
           <% end %>
-        </tr>
+        <% end %>
       <% end %>
       </tbody>
     </table>

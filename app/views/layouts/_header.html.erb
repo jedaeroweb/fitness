@@ -1,17 +1,35 @@
+<% support = %w[faqs manuals].include?(controller_name) %>
 <header class="site-header">
-  <div class="container">
+  <nav class="container navbar navbar-expand-lg" aria-label="<%= t('admin_menu.main') %>">
     <%= link_to @title, root_path, class: 'logo' %>
-    <nav aria-label="<%= t('admin_menu.main') %>">
-      <% if user_signed_in? %>
-        <%= link_to t('front.header.admin'), admin_root_path if current_user.admin %>
-        <%= link_to t('front.header.enrolls'), pts_path %>
-        <%= link_to Message.model_name.human, messages_path %>
-        <%= link_to t('front.header.account', name: current_user.name_was), edit_user_registration_path %>
-        <%= button_to t(:logout), destroy_user_session_path, method: :delete, data: { turbo: false } %>
-      <% else %>
-        <%= link_to t(:login), new_user_session_path %>
-        <%= link_to t(:sign), new_user_registration_path %>
-      <% end %>
-    </nav>
-  </div>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="<%= t('support.menu.open') %>">
+      <i class="material-icons" aria-hidden="true">menu</i>
+    </button>
+    <div id="site-menu" class="collapse navbar-collapse">
+      <ul class="site-menu">
+        <% unless user_signed_in? %>
+          <li><%= link_to t('support.menu.features'), root_path(anchor: 'features') %></li>
+          <li><%= link_to t('support.menu.pricing'), root_path(anchor: 'pricing') %></li>
+        <% end %>
+        <li class="dropdown">
+          <button type="button" class="dropdown-toggle<%= ' active' if support %>" data-bs-toggle="dropdown" aria-expanded="false"><%= t('support.menu.support') %></button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <% [['manuals', t('support.menu.manual'), manual_path], ['faqs', t('support.menu.faq'), faqs_path]].each do |name, text, path| %>
+              <li><%= link_to text, path, class: ['dropdown-item', { active: controller_name == name }], 'aria-current': ('page' if controller_name == name) %></li>
+            <% end %>
+          </ul>
+        </li>
+        <% if user_signed_in? %>
+          <% if current_user.admin %><li><%= link_to t('front.header.admin'), admin_root_path %></li><% end %>
+          <li><%= link_to t('front.header.enrolls'), pts_path %></li>
+          <li><%= link_to Message.model_name.human, messages_path %></li>
+          <li><%= link_to t('front.header.account', name: current_user.name_was), edit_user_registration_path %></li>
+          <li><%= button_to t(:logout), destroy_user_session_path, method: :delete, class: 'site-button', data: { turbo: false } %></li>
+        <% else %>
+          <li><%= link_to t(:login), new_user_session_path %></li>
+          <li><%= link_to t(:sign), new_user_registration_path, class: 'site-button' %></li>
+        <% end %>
+      </ul>
+    </div>
+  </nav>
 </header>

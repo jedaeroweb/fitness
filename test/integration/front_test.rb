@@ -15,7 +15,9 @@ class FrontTest < ActionDispatch::IntegrationTest
   test 'guests see the landing page, header and footer' do
     get root_path
     assert_select '.site-header .logo[href="/"]', '제대로웹 헬스'
-    assert_equal %w[로그인 회원가입], css_select('.site-header nav a').map(&:text)
+    assert_equal ['제대로웹 헬스', '기능', '요금', '사용 설명서', '자주 묻는 질문', '로그인', '회원가입'], css_select('.site-header nav a').map(&:text)
+    assert_select '#features'
+    assert_select '#pricing'
     assert_select '.hero .free-badge', '회원 1,000명까지 무료'
     assert_select '.features .panel', 6
     assert_select '.plans .panel', 3

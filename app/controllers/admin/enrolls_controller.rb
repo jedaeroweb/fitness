@@ -88,7 +88,7 @@ class Admin::EnrollsController < Admin::AdminController
   end
 
   def set_options
-    @courses = Course.joins(:product).preload(:product).where(enable: true, products: { branch_id: session[:branch_id], enable: true }).order(:order_no, :id).to_a
+    @courses = Course.joins(:product).preload(:product).where(enable: true, products: { branch_id: session[:branch_id], enable: true }).order(:order_no, :product_id).to_a
     @trainers = Admin.where(branch_id: session[:branch_id], is_trainer: true, enable: true).order(:name).to_a
   end
 

@@ -6,8 +6,4 @@
   </div>
   <p class="form-text mb-0"><%= Course.human_attribute_name(:period_hint) %></p>
 </div>
-<div class="col-12 col-md-6">
-  <%= form.label :order_no, t('catalog.order_no'), class: 'form-label' %>
-  <%= form.number_field :order_no, required: true, class: 'form-control' %>
-  <p class="form-text mb-0"><%= t('catalog.order_hint') %></p>
-</div>
+<%= render 'admin/catalog/enable_field', form: form %>

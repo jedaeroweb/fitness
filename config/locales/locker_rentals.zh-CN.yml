@@ -80,6 +80,8 @@ zh-CN:
       add_breakdown: 登记故障
       remove_breakdown: 解除故障
     messages:
+      unused: '该储物柜未启用。请在 商品 > 储物柜 中启用后再出租。'
+      all_unused: '没有启用的储物柜。请在 商品 > 储物柜 中启用。'
       rented: 储物柜已租用
       moved: 储物柜租用已移动
       ended: 已结束租用

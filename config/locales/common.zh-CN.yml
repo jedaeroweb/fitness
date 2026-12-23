@@ -296,7 +296,6 @@ zh-CN:
       notice:
         admin: 作者
         title: 标题
-        view_count: 浏览数
         updated_at: 修改时间
         created_at: 创建时间
       notice_content:

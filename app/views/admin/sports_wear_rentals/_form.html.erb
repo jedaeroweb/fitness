@@ -9,7 +9,7 @@
               <div class="col-12 form-group">
                 <%= form.fields_for :orders_products do |op| %>
                   <%= op.label :product_id %>
-                  <%= op.select :product_id, options_from_collection_for_select(SportsWear.joins(:product).select('products.*,sports_wears.*').where(:enable => true).all, 'product_id', 'title'),{:include_blank => t('select_facility')}, { :class => "form-control" } %>
+                  <%= op.select :product_id, options_from_collection_for_select(SportsWear.for_branch(session[:branch_id]), 'product_id', 'title'),{:include_blank => t('select_facility')}, { :class => "form-control" } %>
                 <% end  %>
               </div>
             </div>

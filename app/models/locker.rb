@@ -11,7 +11,7 @@ class Locker < ApplicationRecord
 
   # 쓰고 있는 회원이 있으면 락커 현황에서 사라지지 않게 막는다.
   def hide
-    return super unless locker_rentals.active.exists?
+    return product.hide unless locker_rentals.active.exists?
 
     errors.add(:base, :in_use)
     false

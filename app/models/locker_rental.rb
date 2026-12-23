@@ -11,6 +11,8 @@ class LockerRental < ApplicationRecord
 
   validate :no_is_available, if: -> { ended_at.nil? && (new_record? || locker_id_changed? || no_changed? || start_date_changed? || end_date_changed?) }
 
+  validate -> { errors.add(:locker, :unused) if locker && !locker.enable }, if: -> { new_record? || locker_id_changed? }
+
   validate :locker_belongs_to_branch, on: :sale
 
   def self.for_branch(branch_id)

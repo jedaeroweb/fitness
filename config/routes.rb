@@ -1,5 +1,14 @@
 Rails.application.routes.draw do
+  # 상품 화면에서 끌어서 순서 바꾸기
+  concern(:movable) { patch :move, on: :member }
+  # 사용/미사용 스위치
+  concern(:switchable) { patch :toggle_enable, on: :member }
+
   root 'home#index'
+
+  # 고객지원
+  resources :faqs, only: [:index]
+  resource :manual, only: [:show]
 
   resources :product_categories
   resources :products
@@ -95,13 +104,13 @@ Rails.application.routes.draw do
     end
     resources :accounts
     resources :product_categories
-    resources :products
+    resources :products, concerns: :movable
     resources :product_contents
     resources :course_categories
-    resources :courses
+    resources :courses, concerns: %i[movable switchable]
     resources :locker_types
-    resources :lockers
-    resources :sports_wears
+    resources :lockers, concerns: %i[movable switchable]
+    resources :sports_wears, concerns: :movable
     resources :orders
     resources :searches
     resources :enrolls, except: [:show, :destroy]

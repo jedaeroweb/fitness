@@ -3,12 +3,12 @@
 module Admin::ProductCatalog
   extend ActiveSupport::Concern
 
-  PER_PAGE = 12
+  PER_PAGE = 100 # 한 화면에서 끌어서 정렬할 수 있게 넉넉히 보여준다.
   LIST_PARAMS = %i[category search_word page].freeze
 
   included do
     guard_params :product_category_id
-    before_action :set_item, only: %i[show edit update destroy]
+    before_action :set_item, only: %i[show edit update destroy move toggle_enable]
     helper_method :model_class, :catalog_params, :cards?
   end
 
@@ -44,6 +44,7 @@ module Admin::ProductCatalog
   def create
     @item = model_class.new(item_params)
     product_of(@item).branch_id = session[:branch_id]
+    @item.order_no = Product.next_order_no(session[:branch_id])
     return render_form(:new, status: :unprocessable_entity) unless @item.save
 
     redirect_to [:admin, @item], notice: t(:message_success_create), status: :see_other
@@ -55,7 +56,26 @@ module Admin::ProductCatalog
     redirect_to [:admin, @item], notice: t(:message_success_update), status: :see_other
   end
 
-  # 판매 기록이 이 상품을 가리키므로 지우지 않고 목록에서 숨긴다.
+  # 목록에서 끌어 놓은 자리로 옮긴다. after 의 바로 뒤나 before 의 바로 앞
+  def move
+    authorize! :edit, @item
+    after = params[:after].present?
+    neighbor = branch_items.find(after ? params[:after] : params[:before])
+    Product.move(@item.product, neighbor.product, after: after)
+    head :no_content
+  end
+
+  # 목록의 사용/미사용 스위치
+  def toggle_enable
+    authorize! :edit, @item
+    @item.update_columns(enable: params[:enable] == '1', updated_at: Time.current)
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: turbo_stream.replace(helpers.dom_id(@item, :enable), partial: 'admin/catalog/enable_switch', locals: { item: @item }) }
+      format.html { redirect_to [:admin, model_class], status: :see_other, notice: t(:message_success_update) }
+    end
+  end
+
+  # 판매 기록이 이 상품을 가리키므로 지우지 않고 상품의 enable 을 꺼서 목록에서 숨긴다.
   def destroy
     if @item.hide
       redirect_to [:admin, model_class], notice: t(:message_success_delete), status: :see_other
@@ -112,6 +132,6 @@ module Admin::ProductCatalog
   end
 
   def product_attributes
-    { product_attributes: [:id, :product_category_id, :title, :price, :order_no, { product_content_attributes: %i[id content] }] }
+    { product_attributes: [:id, :product_category_id, :title, :price, { product_content_attributes: %i[id content] }] }
   end
 end

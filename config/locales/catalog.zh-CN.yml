@@ -12,8 +12,14 @@ zh-CN:
     category: 分类
     no_category: 未分类
     price: 价格
-    order_no: 排序
-    order_hint: 数字越小越靠前。
+    enable: '使用状态'
+    used: '使用'
+    unused: '不使用'
+    enable_hint: '设为不使用后，新的销售或出租将无法选择。正在使用的会员不受影响。'
+    move: '调整顺序'
+    move_hint: '拖动左侧的手柄即可调整顺序，并会立即保存。'
+    moved: '顺序已保存。'
+    move_failed: '顺序保存失败。请刷新后重试。'
     start_no_hint: 例：起始编号 11、储物柜 3 个，即 11~13 号
     memo: 备注
     kind: 种类
@@ -36,6 +42,14 @@ zh-CN:
   activerecord:
     errors:
       models:
+        locker_rental:
+          attributes:
+            locker:
+              unused: '未启用，无法出租'
+        enroll:
+          attributes:
+            course_id:
+              unused: '未启用，无法销售'
         locker:
           attributes:
             base:

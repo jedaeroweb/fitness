@@ -12,8 +12,14 @@ en:
     category: Category
     no_category: No category
     price: Price
-    order_no: Sort order
-    order_hint: Lower numbers come first.
+    enable: 'Status'
+    used: 'In use'
+    unused: 'Not in use'
+    enable_hint: 'When not in use, it cannot be chosen for new sales or rentals. Members already using it are not affected.'
+    move: 'Change order'
+    move_hint: 'Drag the handle on the left to change the order. It is saved right away.'
+    moved: 'Order saved.'
+    move_failed: 'The order could not be saved. Please refresh and try again.'
     start_no_hint: e.g. start no. 11 with 3 lockers means nos. 11–13
     memo: Memo
     kind: Type
@@ -36,6 +42,14 @@ en:
   activerecord:
     errors:
       models:
+        locker_rental:
+          attributes:
+            locker:
+              unused: 'is not in use and cannot be rented'
+        enroll:
+          attributes:
+            course_id:
+              unused: 'is not in use and cannot be sold'
         locker:
           attributes:
             base:

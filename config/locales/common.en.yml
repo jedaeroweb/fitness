@@ -298,7 +298,6 @@ en:
       notice:
         admin: Author
         title: Title
-        view_count: Views
         updated_at: Updated at
         created_at: Created at
       notice_content:

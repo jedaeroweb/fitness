@@ -42,17 +42,17 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
   end
 
   test 'without lockers it asks to register one, and the locker form sets the numbers' do
-    @locker.update!(enable: false)
+    @locker.hide
     get admin_locker_rentals_path
     assert_select "a[href='#{new_admin_locker_path}']"
     get new_admin_locker_rental_path
     assert_redirected_to admin_locker_rentals_path
 
-    @locker.update!(enable: true)
+    @locker.product.update!(enable: true)
     get new_admin_locker_path
     assert_select 'input[name="locker[quantity]"]'
     assert_difference('Locker.count', 1) do
-      post admin_lockers_path, params: { locker: { quantity: 20, start_no: 1, order_no: 2, product_attributes: { title: '새락커', price: 100 } } }
+      post admin_lockers_path, params: { locker: { quantity: 20, start_no: 1, product_attributes: { title: '새락커', price: 100 } } }
     end
     get edit_admin_locker_path(@locker)
     assert_select 'input[name="locker[quantity]"][value="5"]'

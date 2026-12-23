@@ -263,8 +263,6 @@ GEM
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
       railties (>= 6.0.0)
-    impressionist (2.0.0)
-      nokogiri (~> 1)
     io-console (0.9.6)
     irb (1.19.0)
       pp (>= 0.6.0)
@@ -621,7 +619,6 @@ DEPENDENCIES
   globalize
   gretel
   importmap-rails
-  impressionist
   jbuilder
   kaminari
   meta-tags

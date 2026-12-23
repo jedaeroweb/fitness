@@ -41,7 +41,12 @@
       <% end %>
     </div>
   <% else %>
-    <%= render cards? ? 'admin/catalog/cards' : 'admin/catalog/table' %>
+    <%= tag.div data: ({ controller: 'sort-list', sort_list_saved_value: t('catalog.moved'), sort_list_failed_value: t('catalog.move_failed') } if sortable?) do %>
+      <% if sortable? %>
+        <p class="sort-hint"><%= t('catalog.move_hint') %> <strong role="status" data-sort-list-target="status"></strong></p>
+      <% end %>
+      <%= render cards? ? 'admin/catalog/cards' : 'admin/catalog/table' %>
+    <% end %>
     <div class="mt-3"><%= paginate @items, params: { list_type: nil } %></div>
   <% end %>
 </section>

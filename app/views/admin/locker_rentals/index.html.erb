@@ -2,7 +2,7 @@
   <nav class="sub-nav mb-3">
     <ul class="nav nav-pills">
       <% @lockers.each do |locker| %>
-        <li class="nav-item"><%= link_to locker.title, admin_locker_rentals_path(locker_id: locker.id), class: ['nav-link', ('active' if locker == @locker)] %></li>
+        <li class="nav-item"><%= link_to [locker.title, ("(#{t('catalog.unused')})" unless locker.enable)].compact.join(' '), admin_locker_rentals_path(locker_id: locker.id), class: ['nav-link', ('active' if locker == @locker)] %></li>
       <% end %>
     </ul>
   </nav>

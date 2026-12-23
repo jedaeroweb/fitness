@@ -37,6 +37,8 @@ ko:
       add_breakdown: '고장등록'
       remove_breakdown: '고장해제'
     messages:
+      unused: '미사용 락커입니다. 상품 > 락커에서 사용으로 바꾸면 대여할 수 있습니다.'
+      all_unused: '사용 중인 락커가 없습니다. 상품 > 락커에서 사용으로 바꿔 주세요.'
       rented: '락커가 대여되었습니다'
       moved: '락커대여 시설,번호가 이동되었습니다'
       ended: '종료처리 되었습니다'

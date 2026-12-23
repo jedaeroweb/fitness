@@ -77,3 +77,6 @@ yarn-debug.log*
 !/app/assets/builds/.keep
 
 /node_modules
+
+# 배포할 때 만들어진다(config/sitemap.rb)
+/public/sitemap*.xml*

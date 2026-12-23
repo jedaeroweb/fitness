@@ -1,10 +1,13 @@
 <div class="catalog-cards">
   <% @items.each do |item| %>
     <% target = item.is_a?(Product) ? item.sellable : item %>
-    <article class="card">
+    <%= tag.article class: 'card', data: sort_item(item) do %>
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start gap-2">
-          <span class="catalog-icon"><i class="material-icons" aria-hidden="true"><%= catalog_icon(target.class) %></i></span>
+          <span class="d-flex align-items-center gap-1">
+            <%= render 'admin/catalog/sort_handle', item: item if sortable? %>
+            <span class="catalog-icon"><i class="material-icons" aria-hidden="true"><%= catalog_icon(target.class) %></i></span>
+          </span>
           <%= render 'admin/catalog/tools', item: target if can?(:update, model_class) %>
         </div>
         <h3><%= link_to item.title, catalog_url(target), class: 'catalog-title' %></h3>
@@ -12,8 +15,11 @@
         <dl>
           <% catalog_facts(item).each do |label, value| %><div><dt><%= label %></dt><dd><%= value %></dd></div><% end %>
         </dl>
-        <strong class="catalog-price"><%= number_to_currency(item.price) %></strong>
+        <div class="catalog-price d-flex align-items-center justify-content-between">
+          <%= render 'admin/catalog/enable_switch', item: target if switchable?(target) %>
+          <strong class="ms-auto"><%= number_to_currency(item.price) %></strong>
+        </div>
       </div>
-    </article>
+    <% end %>
   <% end %>
 </div>

@@ -632,9 +632,20 @@ html {scroll-padding-top:4.75rem}
   .catalog-table {
     th {white-space:nowrap;font-size:.85rem}
     th, td {padding:.625rem .75rem}
-    td:nth-child(2) {min-width:9rem}
+    .title-cell {min-width:9rem}
+    .sort-cell {width:2.5rem;padding-right:0}
     .card-tools {justify-content:flex-end}
   }
+  .sort-hint {margin:0 0 .625rem;font-size:.85rem;color:var(--admin-text);strong {margin-left:.25rem;color:var(--admin-accent);&.text-danger {color:var(--bs-danger-text-emphasis)!important}}}
+  .sort-handle {
+    display:grid;place-items:center;width:2.25rem;height:2.25rem;margin-left:-.375rem;padding:0;border:0;border-radius:.5rem;background:none;color:var(--admin-text);cursor:grab;touch-action:none;
+    &:hover {background:var(--admin-hover);color:var(--admin-accent)}
+    &:focus-visible {outline:2px solid var(--admin-accent)}
+  }
+  .enable-switch {display:flex;align-items:center;gap:.4rem;min-height:0;font-size:.85rem;font-weight:400;.form-check-input {margin-top:0}}
+  tr:has(.enable-switch .form-check-input:not(:checked)) > td:not(.enable-cell,.sort-cell), .card:has(.enable-switch .form-check-input:not(:checked)) :is(h3,small,dl,.catalog-icon,.catalog-price strong) {opacity:.5}
+  tr.sorting > td {background:var(--admin-accent-bg)}
+  .card.sorting {outline:2px solid var(--admin-accent);background:var(--admin-accent-bg)}
   .catalog-cards {
     display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));gap:.875rem;
     .card {margin:0}
@@ -666,6 +677,8 @@ html {scroll-padding-top:4.75rem}
     .catalog-search {order:1;width:100%}
   }
 }
+
+.sorting-now, .sorting-now * {cursor:grabbing!important;user-select:none!important}
 
 /* 예약 달력 */
 .reservation-date {
