@@ -33,9 +33,9 @@ class AdminBranchesTest < ActionDispatch::IntegrationTest
     create_sales_masters
     assert_difference('Branch.count', 1) { post admin_branches_path, params: { branch: { title: '3호점', phone: '0211112222', company_id: @other.company_id } } }
     made = Branch.last
-    assert_equal [@branch.company, %w[cash 카드결제]], [made.company, made.branch_setting.payment_titles]
+    assert_equal [@branch.company, Payment.where(id: [Payment::CASH, Payment::CARD]).order(:id).pluck(:title)], [made.company, made.branch_setting.payment_titles]
     follow_redirect!
-    assert_select '#show-branch .info-list', /02-1111-2222.*cash, 카드결제/m
+    assert_select '#show-branch .info-list', /02-1111-2222.*#{Payment.find(Payment::CASH).title}, 카드결제/m
     delete destroy_user_session_path
     log_in create_admin(made, email: 'new@example.com')
     get admin_root_path

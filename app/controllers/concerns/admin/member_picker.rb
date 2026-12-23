@@ -20,7 +20,7 @@ module Admin::MemberPicker
     field = params[:search_field] == 'phone' ? 'phone' : 'name'
     # 전화번호는 010-1234 처럼 입력해도 찾는다.
     word = word.delete('^0-9').presence || word if field == 'phone'
-    @members = @members.where("#{field} LIKE ? ESCAPE '\\'", "%#{User.sanitize_sql_like(word)}%")
+    @members = @members.where("#{field} LIKE ? ESCAPE '!'", "%#{User.sanitize_sql_like(word, '!')}%")
   end
 
   # 새로 팔 때는 이 지점 회원만 고를 수 있다.

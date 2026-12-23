@@ -16,7 +16,7 @@ module Admin::ProductCatalog
     remember_list_type
     scope = branch_items.search_title(catalog_params[:search_word])
     @total = scope.count
-    @category_counts = scope.group('products.product_category_id').count
+    @category_counts = scope.reorder(nil).group('products.product_category_id').count
     @categories = branch_categories.where(id: @category_counts.keys.compact)
     scope = scope.where(products: { product_category_id: catalog_params[:category] }) if catalog_params[:category]
     @items = scope.preload(preloads).page(params[:page]).per(PER_PAGE)

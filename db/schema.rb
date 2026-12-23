@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_030000) do
   create_table "account_categories", force: :cascade do |t|
     t.string "title", null: false
     t.integer "accounts_count", default: 0, null: false
@@ -810,9 +810,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_010000) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index "(CASE WHEN enable = 1 THEN phone END)", name: "index_users_on_phone", unique: true
     t.index ["branch_id"], name: "index_users_on_branch_id"
     t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["phone"], name: "index_users_on_phone", unique: true, where: "enable = 1"
   end
 
   create_table "visit_routes", force: :cascade do |t|
@@ -823,6 +823,4 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_010000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
-
-  add_foreign_key "sessions", "users"
 end
