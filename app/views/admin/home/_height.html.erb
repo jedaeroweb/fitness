@@ -1,0 +1,36 @@
+<%# 키는 회원마다 하나. 없으면 입력 칸이, 있으면 값과 수정, 삭제 버튼이 나온다. %>
+<% height = @user.user_height %>
+<% value = body_number(height.height) if height %>
+<%= tag.article id: 'user_height', class: 'card h-100', data: ({ controller: 'inline-edit', inline_edit_original_value: value } if height) do %>
+  <h3 class="card-header fs-5"><%= UserHeight.human_attribute_name(:height) %></h3>
+  <div class="card-body">
+    <% if height %>
+      <div class="body-value">
+        <strong><%= value %><small>cm</small></strong>
+        <span class="d-flex gap-2">
+          <% if can?(:update, height) %>
+            <button type="button" class="btn btn-sm btn-secondary" data-inline-edit-target="display" data-action="inline-edit#open"><%= t(:edit) %></button>
+          <% end %>
+          <% if can?(:destroy, height) %>
+            <%= link_to t(:delete), admin_user_height_path(height), class: 'btn btn-sm btn-danger', data: { turbo_method: :delete, turbo_confirm: t('body.height_delete_confirm') } %>
+          <% end %>
+        </span>
+      </div>
+    <% elsif cannot?(:create, UserHeight) %>
+      <p class="text-body-secondary mb-0"><%= t(:not_inserted) %></p>
+    <% end %>
+    <% if height ? can?(:update, height) : can?(:create, UserHeight) %>
+      <%= form_with model: [:admin, height || UserHeight.new], html: { hidden: height.present? }, data: ({ inline_edit_target: 'form', action: 'keydown.esc->inline-edit#cancel' } if height) do |form| %>
+        <%= form.hidden_field :user_id, value: @user.id unless height %>
+        <%= form.label :height, t('body.height_label'), class: 'form-label' %>
+        <div class="input-group">
+          <%= form.number_field :height, value: value, min: 10.1, max: 299.9, step: 0.1, required: true, inputmode: 'decimal', class: 'form-control', data: ({ inline_edit_target: 'input' } if height) %>
+          <%= form.submit t(:save), class: 'btn btn-primary' %>
+          <% if height %>
+            <button type="button" class="btn btn-secondary" data-action="inline-edit#cancel"><%= t(:cancel) %></button>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

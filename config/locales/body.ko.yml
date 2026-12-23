@@ -1,0 +1,27 @@
+ko:
+  body:
+    height_label: "키(cm)"
+    weight_label: "몸무게(kg)"
+    height_delete_confirm: "키를 삭제합니까?"
+    weight_new: "몸무게 입력"
+    weight_add: "추가"
+    weight_delete_confirm: "%{date} 몸무게 %{weight}kg 기록을 삭제합니까?"
+    chart: "몸무게 변화"
+    chart_empty: "측정일이 다른 기록이 2개 이상이면 그래프가 나옵니다."
+    chart_label: "%{name}의 몸무게 변화 그래프, 측정일 %{count}일. 왼쪽, 오른쪽 화살표로 값을 볼 수 있습니다."
+    chart_hint: "같은 날 여러 번 측정했으면 평균으로 표시합니다."
+    list: "몸무게 기록"
+    empty: "입력한 몸무게가 없습니다."
+  activerecord:
+    models:
+      user_height: "키"
+      user_weight: "몸무게"
+    attributes:
+      user_weight:
+        measured_on: "측정일"
+    errors:
+      models:
+        user_weight:
+          attributes:
+            measured_on:
+              future: "은(는) 오늘까지만 고를 수 있습니다"

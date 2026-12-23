@@ -1,0 +1,26 @@
+<title><%= seo_title %></title>
+<meta name="description" content="<%= seo_description %>">
+<% if seo_indexed? %>
+  <link rel="canonical" href="<%= seo_url %>">
+  <% Admin::FooterHelper::SITE_LANGUAGES.each_key do |code| %>
+    <link rel="alternate" hreflang="<%= code %>" href="<%= seo_url(code) %>">
+  <% end %>
+  <link rel="alternate" hreflang="x-default" href="<%= seo_url(I18n.default_locale) %>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= t(:title) %>">
+  <meta property="og:title" content="<%= seo_title %>">
+  <meta property="og:description" content="<%= seo_description %>">
+  <meta property="og:url" content="<%= seo_url %>">
+  <meta property="og:locale" content="<%= SeoHelper::OG_LOCALES.fetch(I18n.locale.to_s) %>">
+  <meta property="og:image" content="<%= seo_image %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<%= t('front.hero') %>">
+  <meta name="twitter:card" content="summary_large_image">
+<% else %>
+  <meta name="robots" content="noindex">
+<% end %>
+<%# 구글 서치콘솔, 네이버 서치어드바이저의 소유 확인 값 %>
+<% { 'google-site-verification' => 'GOOGLE_SITE_VERIFICATION', 'naver-site-verification' => 'NAVER_SITE_VERIFICATION' }.each do |name, key| %>
+  <%= tag.meta(name: name, content: ENV[key]) if ENV[key].present? %>
+<% end %>

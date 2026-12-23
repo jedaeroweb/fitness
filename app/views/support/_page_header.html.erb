@@ -1,0 +1,10 @@
+<%# 고객지원 화면의 제목과 현재 위치. locals: title %>
+<%= breadcrumb_json_ld(title) %>
+<div class="support-header">
+  <h1><%= title %></h1>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><%= link_to t('support.menu.home'), root_path %></li>
+    <li class="breadcrumb-item"><%= t('support.menu.support') %></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= title %></li>
+  </ol>
+</div>

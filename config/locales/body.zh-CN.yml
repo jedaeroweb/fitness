@@ -1,0 +1,27 @@
+zh-CN:
+  body:
+    height_label: "身高（cm）"
+    weight_label: "体重（kg）"
+    height_delete_confirm: "要删除身高吗？"
+    weight_new: "录入体重"
+    weight_add: "添加"
+    weight_delete_confirm: "要删除 %{date} 的体重记录 %{weight}kg 吗？"
+    chart: "体重变化"
+    chart_empty: "有两个不同日期的记录后即可显示图表。"
+    chart_label: "%{name} 的体重变化图，共 %{count} 天。可用左右方向键查看数值。"
+    chart_hint: "同一天多次测量时显示平均值。"
+    list: "体重记录"
+    empty: "还没有体重记录。"
+  activerecord:
+    models:
+      user_height: "身高"
+      user_weight: "体重"
+    attributes:
+      user_weight:
+        measured_on: "测量日期"
+    errors:
+      models:
+        user_weight:
+          attributes:
+            measured_on:
+              future: "不能晚于今天"

@@ -1,0 +1,51 @@
+<% content_for :title, t('manual.seo_title') %>
+<% content_for :description, t('manual.description') %>
+<%= render 'support/page_header', title: t('manual.title') %>
+<div class="manual-hero">
+  <div>
+    <h2><%= t('manual.lead_title') %></h2>
+    <p><%= t('manual.lead') %></p>
+    <%= link_to t('front.start'), new_user_registration_path, class: 'btn btn-light btn-lg' unless user_signed_in? %>
+  </div>
+  <div class="manual-quick">
+    <strong><%= t('manual.quick_title') %></strong>
+    <ol>
+      <% ManualsController::QUICK.each do |step| %>
+        <li><a href="#step-<%= step %>"><%= t("manual.steps.#{step}.title") %></a></li>
+      <% end %>
+    </ol>
+  </div>
+</div>
+<div class="manual-layout">
+  <nav class="manual-toc" aria-label="<%= t('manual.toc') %>">
+    <strong><%= t('manual.toc') %></strong>
+    <ol>
+      <% ManualsController::STEPS.each_key do |step| %>
+        <li><a href="#step-<%= step %>"><%= t("manual.steps.#{step}.title") %></a></li>
+      <% end %>
+    </ol>
+  </nav>
+  <div>
+    <% ManualsController::STEPS.each.with_index(1) do |(step, icon), number| %>
+      <section id="step-<%= step %>" class="panel manual-section">
+        <header>
+          <span class="manual-icon"><i class="material-icons" aria-hidden="true"><%= icon %></i></span>
+          <div>
+            <span class="manual-step"><%= t('manual.step', number: number) %></span>
+            <h2><%= t("manual.steps.#{step}.title") %></h2>
+          </div>
+        </header>
+        <p class="muted"><%= t("manual.steps.#{step}.lead") %></p>
+        <ol class="manual-steps">
+          <% t("manual.steps.#{step}.items").each do |item| %>
+            <li>
+              <h3><%= item[:title] %></h3>
+              <p><%= item[:text] %></p>
+            </li>
+          <% end %>
+        </ol>
+      </section>
+    <% end %>
+  </div>
+</div>
+<%= render 'support/help' %>

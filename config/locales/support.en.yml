@@ -1,0 +1,183 @@
+en:
+  support:
+    menu:
+      features: "Features"
+      pricing: "Plans"
+      support: "Support"
+      manual: "User guide"
+      faq: "FAQ"
+      open: "Open menu"
+      home: "Home"
+    help_title: "Didn't find your answer?"
+    help_text: "Leave a message with Jedaeroweb and we will get back to you."
+    contact: "Contact us"
+  faq:
+    title: "Frequently asked questions"
+    seo_title: "Gym Management Software FAQ"
+    description: "Answers about the free plan, paid plans, PT sessions, moving lockers, staff roles and sending texts with our gym management software."
+    all: "All"
+    categories:
+      start:
+        name: "Plans and sign-up"
+        items:
+          free:
+            q: "Is it really free?"
+            a: "Yes. Up to 1,000 members you can use the basic features, including members, enrollments, lockers, reservations and consultations, with no monthly fee."
+          install:
+            q: "Do I need to install anything?"
+            a: "No. It is a web program, so you use it in the browser on your computer or phone."
+          begin:
+            q: "How soon can I start after signing up?"
+            a: "Right away. Enter your gym name, your name, email and password, and your gym is created and the admin screen opens."
+          plans:
+            q: "What is the difference between Special and Premium?"
+            a: "Both add branches, groups and search to the basic features. Special is 30,000 won per month for up to 3,000 members. Premium is 50,000 won per month with no member limit."
+          paid:
+            q: "How do I get a paid plan?"
+            a: "Choose the plan in the price list and sign up. It starts once we confirm your request, and you can use the free plan right away until then."
+          upgrade:
+            q: "Can I move from the free plan to a paid one?"
+            a: "Yes. If you already signed up, use the contact button at the bottom of this page and tell us your gym name and the plan you want. Your data stays as it is."
+      usage:
+        name: "Using it"
+        items:
+          pt:
+            q: "Can it keep track of remaining PT sessions?"
+            a: "Yes. Add the PT course with sessions as its unit, and every reservation reduces the sessions left. Deleting a reservation gives the session back, and a no-show counts as used."
+          reopen:
+            q: "I marked a reservation as complete by mistake."
+            a: "Open the reservation and press 'Undo'. It goes back to reserved."
+          locker:
+            q: "Can I move a member to another locker?"
+            a: "Yes. On the locker rental screen, select the locker in use and choose to move it. A locker marked as broken can't be rented."
+          role:
+            q: "Can each employee see different screens?"
+            a: "Yes. Each employee gets one of six roles. Only the highest role can change the company information, and only the two highest can change settings such as branches."
+          leave:
+            q: "What do I do when an employee leaves?"
+            a: "Change the employment status to left. The employee can no longer sign in, and the sales and consultation records are kept."
+          mobile:
+            q: "Does it work on a phone?"
+            a: "Yes. The screens adapt to their size, so you can use the browser on a phone or tablet."
+      message:
+        name: "Texts and data"
+        items:
+          sms:
+            q: "What do I need to send texts?"
+            a: "You need a branch phone number as the sender and points. Enter the number under Settings > Branches, and contact us to add points."
+          excel:
+            q: "Can I bring in my member list from Excel?"
+            a: "There is no Excel upload yet. If you have too many members to type in, please contact us first."
+          privacy:
+            q: "Can other gyms see our members?"
+            a: "No. Only your own staff can see your members, sales and consultations."
+          delete:
+            q: "Does deleting a member delete the payments too?"
+            a: "No. The member only disappears from the list. Payment and enrollment records are kept."
+          password:
+            q: "I forgot my password."
+            a: "Press 'Forgot your password?' on the login screen and enter your email. We send a reset link that works for 15 minutes."
+  manual:
+    title: "User guide"
+    seo_title: "Gym Management Software User Guide"
+    description: "Step by step from sign-up to staff, products, enrollments, locker rentals, PT reservations, consultations and texts."
+    lead_title: "From sign-up to your first member"
+    lead: "New here? Do these four things first. Look up the rest in the contents when you need it."
+    quick_title: "Do these first"
+    toc: "Contents"
+    step: "STEP %{number}"
+    steps:
+      signup:
+        title: "Sign up and log in"
+        lead: "Signing up creates your gym together with its highest admin account."
+        items:
+          - title: "Sign up"
+            text: "Press 'Start for free' and enter the plan, gym name, your name, email and password. The admin screen opens as soon as you finish."
+          - title: "Log in next time"
+            text: "Press 'Log in' at the top right and enter the same email and password."
+      center:
+        title: "Fill in your gym's details"
+        lead: "Complete the company and branch information under 'Settings' at the bottom left."
+        items:
+          - title: "Company name and logo"
+            text: "Change the name and upload an image under Settings > Company. They appear at the top left. Your current plan is shown here too."
+          - title: "Branch phone number"
+            text: "Enter it under Settings > Branches. It becomes the sender number of your texts."
+      staff:
+        title: "Add your staff"
+        lead: "Add the people you work with under 'Employee' on the left. Skip this if you run the gym alone."
+        items:
+          - title: "Choose duties"
+            text: "Only an FC or trainer can be put in charge of members. PT lessons need a trainer."
+          - title: "Role and login"
+            text: "Pick the role that fits the job. Enter an email and password for employees who sign in, and leave them blank for those who don't."
+      products:
+        title: "Add what you sell"
+        lead: "Use the tabs at the top of 'Product' to add courses, lockers, sportswear and other products."
+        items:
+          - title: "Memberships by period"
+            text: "Enter the name, price and period in the Course tab. The price covers the whole period, so a 3-month membership takes the 3-month price."
+          - title: "PT by session"
+            text: "Set the unit to sessions and enter how many. This is what lets reservations count the sessions left."
+          - title: "Lockers"
+            text: "Enter the number of lockers and the start number. Start number 11 with 3 lockers makes numbers 11 to 13."
+      members:
+        title: "Add members and record visits"
+        lead: "Add members under 'Member' on the left. Select one to see all of their records in tabs."
+        items:
+          - title: "Add a member"
+            text: "Press 'Add member' and enter the name, phone number and so on. Take or upload the photo on the member's screen."
+          - title: "Record a check-in"
+            text: "In the Check-in tab at the top, find the member by name or phone number. The visit is saved with the current time."
+          - title: "Body index and memos"
+            text: "Enter height and weight in the member's body index tab to see the weight as a chart. Keep other notes in the memo tab."
+      enrolls:
+        title: "Sell a course and record the payment"
+        lead: "Sell courses to members under 'Order' on the left."
+        items:
+          - title: "Choose the member and course"
+            text: "Find the member and pick a course. The price and end date are filled in, and you can change the dates if needed."
+          - title: "Discounts and payment"
+            text: "Changing the selling price records a discount. Payment can be card, cash, or an amount split between the two."
+          - title: "Check the records"
+            text: "Sales stay in the member's enrollment and settlement tabs."
+      lockers:
+        title: "Rent out lockers"
+        lead: "'Locker rental' on the left shows the status of every number."
+        items:
+          - title: "Rent"
+            text: "Select a free number and enter the member, period and price."
+          - title: "Move or end"
+            text: "Select a number in use to move it to another number or end the rental."
+          - title: "Broken lockers"
+            text: "Mark a number as broken, and clear the mark once it is repaired."
+      reservations:
+        title: "Reserve PT and consultations"
+        lead: "See the schedule by day, week or month under 'Reservation' on the left."
+        items:
+          - title: "Make a reservation"
+            text: "Choose the member, the person in charge and the time. PT needs an enrollment with sessions left."
+          - title: "After the lesson"
+            text: "Open the reservation and press 'Complete' or 'No-show'. A no-show also uses a session."
+          - title: "Pressed the wrong one?"
+            text: "Press 'Undo' to return it to reserved."
+      counsels:
+        title: "Keep consultation records"
+        lead: "Log phone calls and visits under 'Consultation' on the left."
+        items:
+          - title: "Non-members too"
+            text: "If the person is not a member yet, just enter the name and phone number."
+          - title: "Manager and status"
+            text: "Assign a manager and mark the consultation as completed when done. You can also list only those without a manager."
+          - title: "Text the people you talked to"
+            text: "Press 'Send message' on a searched list to text everyone in it."
+      messages:
+        title: "Send texts and push messages"
+        lead: "Send notices to members under 'Message' on the left."
+        items:
+          - title: "Before you send"
+            text: "Texts need a branch phone number and points. Contact us to add points."
+          - title: "Recipients and content"
+            text: "Send to selected members or to everyone, and check the text in the preview."
+          - title: "Messages you use often"
+            text: "Save them in the 'Message template' tab and load them when sending."

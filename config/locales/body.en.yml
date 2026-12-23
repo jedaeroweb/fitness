@@ -1,0 +1,27 @@
+en:
+  body:
+    height_label: "Height (cm)"
+    weight_label: "Weight (kg)"
+    height_delete_confirm: "Delete the height?"
+    weight_new: "Add weight"
+    weight_add: "Add"
+    weight_delete_confirm: "Delete the weight of %{weight}kg from %{date}?"
+    chart: "Weight over time"
+    chart_empty: "The chart appears once there are records from two different dates."
+    chart_label: "Weight chart for %{name}, %{count} dates. Use the left and right arrow keys to read values."
+    chart_hint: "Several measurements on one day are shown as their average."
+    list: "Weight records"
+    empty: "No weights recorded yet."
+  activerecord:
+    models:
+      user_height: "Height"
+      user_weight: "Weight"
+    attributes:
+      user_weight:
+        measured_on: "Measured on"
+    errors:
+      models:
+        user_weight:
+          attributes:
+            measured_on:
+              future: "can't be in the future"

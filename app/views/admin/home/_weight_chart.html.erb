@@ -1,0 +1,19 @@
+<%# 같은 값이 아래 목록에도 있으므로 그래프는 보조로 보여준다. %>
+<article class="card">
+  <h3 class="card-header fs-5"><%= t('body.chart') %> <small class="text-body-secondary">(kg)</small></h3>
+  <div class="card-body">
+    <% if @weight_points.size < 2 %>
+      <p id="weight_chart_empty" class="text-center text-body-secondary py-4 mb-0">
+        <i class="material-icons d-block fs-1 mb-2" aria-hidden="true">show_chart</i><%= t('body.chart_empty') %>
+      </p>
+    <% else %>
+      <%= tag.div id: 'weight_chart', class: 'weight-chart', tabindex: 0, role: 'img', 'aria-label': t('body.chart_label', name: @user.name, count: @weight_points.size),
+                  data: { controller: 'weight-chart', weight_chart_points_value: @weight_points.to_json,
+                          action: 'pointermove->weight-chart#point pointerdown->weight-chart#point pointerleave->weight-chart#leave blur->weight-chart#leave keydown->weight-chart#key' } do %>
+        <div data-weight-chart-target="plot"></div>
+        <div class="weight-chart-tip" data-weight-chart-target="tip" aria-live="polite" hidden></div>
+      <% end %>
+      <p class="form-text mb-0"><%= t('body.chart_hint') %></p>
+    <% end %>
+  </div>
+</article>

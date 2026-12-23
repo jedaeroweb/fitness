@@ -1,0 +1,7 @@
+<div class="col-12">
+  <div class="form-check form-switch">
+    <%= form.check_box :enable, class: 'form-check-input', role: 'switch', 'aria-describedby': 'enable_hint' %>
+    <%= form.label :enable, t('catalog.used'), class: 'form-check-label' %>
+  </div>
+  <p id="enable_hint" class="form-text mb-0"><%= t('catalog.enable_hint') %></p>
+</div>

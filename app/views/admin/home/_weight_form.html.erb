@@ -1,0 +1,17 @@
+<article class="card h-100">
+  <h3 class="card-header fs-5"><%= t('body.weight_new') %></h3>
+  <div class="card-body">
+    <%= form_with model: [:admin, UserWeight.new], id: 'new_user_weight', class: 'row g-2 align-items-end' do |form| %>
+      <%= form.hidden_field :user_id, value: @user.id %>
+      <div class="col-6 col-sm">
+        <%= form.label :measured_on, class: 'form-label' %>
+        <%= form.date_field :measured_on, value: Date.current, max: Date.current, required: true, class: 'form-control' %>
+      </div>
+      <div class="col-6 col-sm">
+        <%= form.label :weight, t('body.weight_label'), class: 'form-label' %>
+        <%= form.number_field :weight, min: 10.1, max: 299.9, step: 0.1, required: true, inputmode: 'decimal', class: 'form-control' %>
+      </div>
+      <div class="col-12 col-sm-auto"><%= form.submit t('body.weight_add'), class: 'btn btn-primary w-100' %></div>
+    <% end %>
+  </div>
+</article>

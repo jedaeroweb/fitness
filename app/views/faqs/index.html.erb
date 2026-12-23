@@ -1,0 +1,20 @@
+<% content_for :title, t('faq.seo_title') %>
+<% content_for :description, t('faq.description') %>
+<%= faq_json_ld(@faqs) unless @category %>
+<%= render 'support/page_header', title: t('faq.title') %>
+<nav aria-label="<%= t('faq.title') %>">
+  <ul class="nav nav-pills faq-categories">
+    <% [[nil, t('faq.all')], *@categories.map { |key, category| [key, category[:name]] }].each do |key, name| %>
+      <li class="nav-item"><%= link_to name, faqs_path(category: key), class: ['nav-link', { active: key == @category }], 'aria-current': ('page' if key == @category) %></li>
+    <% end %>
+  </ul>
+</nav>
+<div class="faq-list">
+  <% @faqs.each do |key, faq| %>
+    <%= tag.details id: "faq-#{key}", name: 'faq' do %>
+      <summary><%= faq[:q] %><i class="material-icons" aria-hidden="true">add</i></summary>
+      <p><%= faq[:a] %></p>
+    <% end %>
+  <% end %>
+</div>
+<%= render 'support/help' %>
