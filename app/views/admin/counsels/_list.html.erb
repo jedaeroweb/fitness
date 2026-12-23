@@ -13,7 +13,7 @@
     <table id="counsel_list" class="table table-bordered table-hover">
       <thead class="thead-default">
       <tr>
-        <% %w[manager counselor user phone type question_course content show_content date result].each do |column| %>
+        <% %w[manager counselor user phone type question_course content date result].each do |column| %>
           <th class="text-nowrap"><%= t("counsels.columns.#{column}") %></th>
         <% end %>
         <% if editable %>
@@ -24,7 +24,7 @@
       <tbody data-controller="modal counsel-manager">
       <% if @counsels.empty? %>
         <tr>
-          <td colspan="11" class="text-center"><%= t(:no_data) %></td>
+          <td colspan="10" class="text-center"><%= t(:no_data) %></td>
         </tr>
       <% end %>
       <% @counsels.each do |counsel| %>
@@ -39,20 +39,18 @@
             <% end %>
           <% end %>
           <td class="text-nowrap"><%= counsel_value(counsel.admin&.name) %></td>
-          <td>
-            <% if counsel.user %>
-              <%= link_to counsel.user.name, admin_user_path(counsel.user) %>
-            <% elsif counsel.temp_user %>
-              <%= link_to counsel.temp_user.name, admin_temp_user_path(counsel.temp_user) %>
-            <% else %>
-              <%= t('counsels.deleted_user') %>
-            <% end %>
-          </td>
+          <td><%= counsel_person_link(counsel) %></td>
           <td class="phone text-nowrap"><%= add_hyphen(counsel.person&.phone) %></td>
           <td class="text-nowrap"><%= t("counsels.types.#{counsel.counsel_type}") %></td>
           <td class="text-nowrap"><%= t("counsels.question_courses.#{counsel.question_course}") %></td>
-          <td style="min-width:90px"><%= link_to counsel.title, admin_counsel_path(counsel) %></td>
-          <td class="text-nowrap"><%= link_to t(:show_content), admin_counsel_path(counsel), class: 'btn btn-sm btn-secondary btn-modal', data: { action: 'click->modal#open' } %></td>
+          <td class="counsel-content">
+            <div>
+              <%= link_to counsel.summary, admin_counsel_path(counsel) %>
+              <% if counsel.summarized? %>
+                <%= link_to admin_counsel_path(counsel), class: 'counsel-more', title: t('counsels.more'), 'aria-label': t('counsels.more'), data: { action: 'click->modal#open' } do %><i class="material-icons" aria-hidden="true">more_horiz</i><% end %>
+              <% end %>
+            </div>
+          </td>
           <td class="text-nowrap"><%= get_dt_format(counsel.registered_date) %></td>
           <td class="text-nowrap">
             <% if counsel.complete? %>

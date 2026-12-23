@@ -14119,6 +14119,42 @@ html {
   user-select: none !important;
 }
 
+.counsel-text {
+  color: var(--admin-strong);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.counsel-text p:last-child {
+  margin: 0;
+}
+
+/* 상담 목록의 내용. 길면 끝의 아이콘으로 팝업을 연다. */
+.counsel-content {
+  min-width: 10rem;
+}
+.counsel-content > div {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+.counsel-content .counsel-more {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem 0;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+.counsel-content .counsel-more:hover {
+  background: var(--admin-accent-bg);
+}
+.counsel-content .counsel-more:focus-visible {
+  outline: 2px solid var(--admin-accent);
+}
+
 /* 예약 달력 */
 .reservation-date {
   position: relative;

@@ -15,3 +15,8 @@ ko:
     product: '상품'
     content: '내용'
     delete_confirm: '정말로 메모를 삭제합니까?'
+    enroll: "수강 메모"
+    write: "입력"
+    view: "보기"
+    exists: "이미 등록된 메모가 있습니다. '보기'를 눌러 확인하세요."
+    locker_rental: "락커대여 메모"

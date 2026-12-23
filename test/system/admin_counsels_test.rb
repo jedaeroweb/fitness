@@ -27,7 +27,7 @@ class AdminCounselsSystemTest < ApplicationSystemTestCase
     end
     assert_no_selector '#counsel_visitor'
     page.save_screenshot("#{ENV['SHOT_DIR']}/counsel_new.png") if ENV['SHOT_DIR']
-    fill_in 'counsel[counsel_content_attributes][content]', with: '회원권 문의'
+    fill_in 'counsel[counsel_content_attributes][content]', with: '회원권 문의입니다. 3개월과 6개월 가격, 운동복 포함인지 알려 달라고 했습니다.'
     click_button I18n.t('counsels.submit')
 
     assert_selector '#counsel_list td', text: '김회원'
@@ -64,12 +64,20 @@ class AdminCounselsSystemTest < ApplicationSystemTestCase
     within('#search_counsel_field_form') { click_button I18n.t(:search) }
     assert_selector '#counsel_list td', text: '김회원'
 
-    click_link I18n.t(:show_content)
-    assert_selector '#myModal .modal-body', text: '회원권 문의'
+    page.save_screenshot("#{ENV['SHOT_DIR']}/counsel_list.png") if ENV['SHOT_DIR']
+    find('.counsel-more').click
+    assert_selector '#myModal .modal-body', text: '알려 달라고 했습니다.'
     sleep 0.5
     within('#myModal') { click_button I18n.t(:close) }
     assert_no_selector '#myModal.show'
-    accept_confirm { click_link I18n.t(:delete) }
+    find('.counsel-content a:not(.counsel-more)').click
+    assert_selector '#view-counsel .info-list', text: '010-1111-2222'
+    page.save_screenshot("#{ENV['SHOT_DIR']}/counsel_show.png") if ENV['SHOT_DIR']
+    current_window.resize_to(420, 900)
+    assert evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')
+    page.save_screenshot("#{ENV['SHOT_DIR']}/counsel_show_mobile.png") if ENV['SHOT_DIR']
+    current_window.resize_to(1400, 1400)
+    accept_confirm { find('#view-counsel .danger').click }
     assert_selector '#counsel_list td', text: I18n.t(:no_data)
   end
 

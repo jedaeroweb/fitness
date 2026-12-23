@@ -1,4 +1,6 @@
 class Counsel < ApplicationRecord
+  TITLE_LENGTH = 26
+
   # 전화, 방문
   TYPES = %w[A E].freeze
   # 회원권, PT
@@ -71,6 +73,16 @@ class Counsel < ApplicationRecord
     super || build_counsel_content
   end
 
+  # 목록에 보여줄 내용 앞부분
+  def summary
+    counsel_content.content.presence&.squish&.truncate(TITLE_LENGTH, omission: '…') || title
+  end
+
+  # 목록에 다 나오지 않아서 더보기가 필요한지
+  def summarized?
+    counsel_content.content.to_s.squish.length > TITLE_LENGTH
+  end
+
   def person
     user || temp_user
   end
@@ -111,7 +123,7 @@ class Counsel < ApplicationRecord
 
   # 제목은 따로 입력받지 않고 내용 앞부분을 쓴다.
   def set_title
-    self.title = counsel_content.content.squish.truncate(26, omission: '…') if counsel_content.content.present?
+    self.title = summary if counsel_content.content.present?
   end
 
   def people_belong_to_branch

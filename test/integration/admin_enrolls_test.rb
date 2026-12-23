@@ -78,7 +78,7 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
 
     { back => back, admin_enrolls_path => admin_enrolls_path }.each do |from, to|
       get from
-      get css_select('#enroll_list a.btn').first['href']
+      get css_select("#enroll_list a[href*='/edit']").first['href']
       assert_select ".form-submit a[href='#{to}']"
       member = css_select('form input[name=member]').first&.[]('value')
       patch admin_enroll_path(Enroll.last), params: { member: member, enroll: { price: 15_000, payment_method: 'card' } }.compact

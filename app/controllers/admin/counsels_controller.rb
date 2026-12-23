@@ -11,12 +11,12 @@ class Admin::CounselsController < Admin::AdminController
     params[:per_page] = 10 unless params[:per_page].present?
 
     @counsel_count = searched_counsels.count
-    list = searched_counsels.includes(:user, :temp_user, :admin, :manager).order(id: :desc)
+    list = searched_counsels.includes(:user, :temp_user, :admin, :manager, :counsel_content).order(id: :desc)
 
     respond_to do |format|
       format.html { @counsels = list.page(params[:page]).per(params[:per_page]) }
       format.xlsx do
-        send_data CounselExcel.new(list.includes(:counsel_content)).to_s,
+        send_data CounselExcel.new(list).to_s,
                   filename: "#{t(:counsel_list)}.xlsx", type: Mime[:xlsx]
       end
     end

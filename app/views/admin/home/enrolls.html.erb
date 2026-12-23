@@ -7,7 +7,7 @@
         <%= render 'not_found' %>
       <% else %>
         <%= render 'admin/users/nav' %>
-        <article id="user_enrolls" class="card">
+        <article id="user_enrolls" class="card" data-controller="modal">
           <% if can?(:create, Enroll) %>
             <div class="card-header text-end">
               <%= link_to t(:new_enroll), new_admin_enroll_path(user_id: @user, member: 1), class: 'btn btn-primary' %>

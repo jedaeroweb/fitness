@@ -680,6 +680,18 @@ html {scroll-padding-top:4.75rem}
 
 .sorting-now, .sorting-now * {cursor:grabbing!important;user-select:none!important}
 
+.counsel-text {color:var(--admin-strong);line-height:1.8;overflow-wrap:anywhere;p:last-child {margin:0}}
+/* 상담 목록의 내용. 길면 끝의 아이콘으로 팝업을 연다. */
+.counsel-content {
+  min-width:10rem;
+  > div {display:flex;align-items:flex-end;justify-content:space-between;gap:.25rem}
+  .counsel-more {
+    display:grid;flex:none;place-items:center;width:2rem;height:2rem;margin:-.25rem 0;border-radius:.5rem;text-decoration:none;
+    &:hover {background:var(--admin-accent-bg)}
+    &:focus-visible {outline:2px solid var(--admin-accent)}
+  }
+}
+
 /* 예약 달력 */
 .reservation-date {
   position:relative;padding:.375rem .5rem;border-radius:.375rem;white-space:nowrap;

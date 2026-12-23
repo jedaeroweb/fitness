@@ -218,6 +218,43 @@ class AdminCounselsTest < ActionDispatch::IntegrationTest
     assert_select 'td', text: '김회원, 박방문'
   end
 
+  test 'the list shows the content once and offers more only when it is cut' do
+    exact = create_counsel('짧은', '01000000001', content: '가' * 26)
+    long = create_counsel('긴', '01000000002', content: "<b>#{'나' * 20}</b>\n둘째 줄")
+    get admin_counsels_path
+    assert_equal 1, css_select('#counsel_list th').count { |th| th.text.start_with?('내용') }
+    assert_equal css_select('#counsel_list th').size, css_select('#counsel_list tbody tr').first.css('> td').size
+    texts = css_select('.counsel-content a:not(.counsel-more)').to_h { |link| [link['href'], link.text] }
+    assert_equal '가' * 26, texts[admin_counsel_path(exact)]
+    assert_equal "<b>#{'나' * 20}</…", texts[admin_counsel_path(long)]
+    assert_equal [admin_counsel_path(long)], css_select(".counsel-more[data-action='click->modal#open']").pluck('href')
+    get admin_counsel_path(long, popup: true)
+    assert_select '.modal-body', /둘째 줄/
+  end
+
+  test 'the detail page shows everything the list does' do
+    counsel = create_counsel('방문자', '01000000001', content: "<b>첫 줄</b>\n둘째 줄", manager: @fc, admin: @fc, counsel_type: 'E', question_course: 'pt', registered_date: '2026-03-10', complete: true)
+    empty = Counsel.create!(branch: @branch, user: @member, registered_date: Date.current, counsel_content_attributes: { content: '문의' })
+    [counsel, empty].each do |item|
+      get admin_counsels_path
+      row = css_select('#counsel_list tbody tr').find { |tr| tr.at("a[href='#{admin_counsel_path(item)}']") }
+      name, phone, type, course, date, result = [3, 4, 5, 6, 8, 9].map { |n| row.at("> td:nth-child(#{n})").text.strip }
+      get admin_counsel_path(item)
+      shown = css_select('#view-counsel .info-list > div').to_h { |div| [div.at('dt').text, div.at('dd').text.strip] }
+      assert_equal({ '상담회원' => name, '전화번호' => phone, '구분' => type, '문의유형' => course, '상담일' => date, '상담결과' => result },
+                   shown.slice('상담회원', '전화번호', '구분', '문의유형', '상담일', '상담결과'))
+      assert_equal item == counsel ? [@fc.name] * 2 : ['입력안됨'] * 2, shown.values_at('담당자', '상담자')
+      assert_select '#view-counsel .translation_missing', 0
+    end
+    get admin_counsel_path(counsel)
+    assert_select '.info-card h2 .badge', '비회원 상담'
+    assert_select '.counsel-text', /<b>첫 줄<\/b>\s+둘째 줄/
+    assert_select '.card-tools a', 2
+    log_in create_admin(@branch, email: 'rd2@example.com', role: 'reader')
+    get admin_counsel_path(counsel)
+    assert_select '.card-tools a', 0
+  end
+
   private
 
   def log_in(user)

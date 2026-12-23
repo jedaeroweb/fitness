@@ -72,6 +72,95 @@ class AdminMemosTest < ActionDispatch::IntegrationTest
     assert_select '#order_memo_list td', text: '락커'
   end
 
+  test 'an enrollment memo is written, seen, changed and removed from the enrollment list' do
+    create_sales_masters
+    course = Course.create!(product: Product.create!(branch: @branch, title: '헬스', price: 1_000))
+    sell = ->(user) { Enroll.new(user_id: user.id, course_id: course.id, quantity: 1, start_date: Date.current, end_date: Date.current + 29, price: 1_000, payment_method: 'card', transaction_date: Date.current).tap { |enroll| assert enroll.save_sale(user.branch_id) } }
+    11.times { sell[@member] }
+    order = sell[@member].order
+    list = admin_home_enrolls_path(@member)
+
+    get list
+    assert_select '#enroll_list th', '메모'
+    links = css_select("#enroll_list a.btn-primary[data-action='click->modal#open']")
+    assert_equal [new_admin_order_content_path(order_id: order.id), '입력'], [links.first['href'], links.first.text]
+    get new_admin_order_content_path(order_id: order.id, enroll_page: 2, popup: true)
+    assert_select '.modal-header', /김회원 · 헬스/
+    assert_select "input[name=enroll_page][value='2']"
+    post admin_order_contents_path, params: { order_content: { order_id: order.id, content: ' ' } }
+    assert_response :unprocessable_entity
+    post admin_order_contents_path, params: { enroll_page: 2, order_content: { order_id: order.id, content: "<b>무릎</b> 주의" } }
+    assert_redirected_to admin_home_enrolls_path(@member, enroll_page: 2)
+
+    memo = order.reload.order_content
+    get list
+    assert_select "#enroll_list a.btn-secondary[href='#{admin_order_content_path(memo)}']", '보기'
+    assert_select '#enroll_list a', { text: '입력', count: 9 }
+    get admin_order_content_path(memo, popup: true)
+    assert_select '.modal-body', /<b>무릎<\/b> 주의/
+    assert_select '.modal-footer a', '수정'
+    assert_select '.modal-footer button', '삭제'
+    get new_admin_order_content_path(order_id: order.id)
+    assert_redirected_to admin_order_content_path(memo)
+    assert_no_difference('OrderContent.count') { post admin_order_contents_path, params: { order_content: { order_id: order.id, content: '덮어쓰기' } } }
+    assert_equal '<b>무릎</b> 주의', memo.reload.content
+
+    other = sell[@member].order
+    patch admin_order_content_path(memo), params: { order_content: { content: '고침', order_id: other.id } }
+    assert_redirected_to list
+    assert_equal ['고침', order.id], memo.reload.values_at(:content, :order_id)
+    get edit_admin_enroll_path(order.enrolls.first)
+    assert_select 'textarea', '고침'
+    get admin_enrolls_path
+    assert_select '#enroll_list th', { text: '메모', count: 0 }
+
+    log_in create_admin(@branch, email: 'rd@example.com', role: 'reader')
+    get admin_order_content_path(memo, popup: true)
+    assert_select '.modal-footer .btn', 1
+    delete admin_order_content_path(memo)
+    assert_response :forbidden
+
+    log_in create_admin(create_branch('b2'), email: 'other@example.com')
+    [[:get, new_admin_order_content_path(order_id: other.id)], [:get, admin_order_content_path(memo)], [:delete, admin_order_content_path(memo)]].each do |verb, path|
+      send(verb, path)
+      assert_response :not_found, path
+    end
+    post admin_order_contents_path, params: { order_content: { order_id: other.id, content: 'x' } }
+    assert_response :not_found
+
+    log_in User.find_by!(email: 'rd@example.com').tap { |user| user.admin.role_admin.update!(role: Role.find_by!(title: 'super_administrator')) }
+    delete admin_order_content_path(memo)
+    assert_redirected_to list
+    assert_nil order.reload.order_content
+  end
+
+  test 'a locker rental memo works the same and returns to the rentals' do
+    create_sales_masters
+    locker = create_locker(@branch)
+    rental = LockerRental.new(user_id: @member.id, locker_id: locker.id, no: 1, quantity: 1, start_date: Date.current, end_date: Date.current + 29, price: 1_000, payment_method: 'card', transaction_date: Date.current)
+    assert rental.save_sale(@branch.id)
+    list = admin_home_locker_rentals_path(@member)
+    button = -> { get list; css_select("#locker_rental_list a[data-action='click->modal#open']").map { |link| [link['href'], link.text] } }
+
+    assert_equal [[new_admin_order_content_path(order_id: rental.order_id), '입력']], button.()
+    get new_admin_order_content_path(order_id: rental.order_id, locker_rental_page: 2, popup: true)
+    assert_select '.modal-header', /락커대여 메모\s*김회원 · 여자락커/
+    assert_select "input[name=locker_rental_page][value='2']"
+    post admin_order_contents_path, params: { locker_rental_page: 2, order_content: { order_id: rental.order_id, content: '열쇠 분실' } }
+    assert_redirected_to admin_home_locker_rentals_path(@member, locker_rental_page: 2)
+    memo = rental.order.reload.order_content
+    assert_equal [[admin_order_content_path(memo), '보기']], button.()
+    get admin_order_content_path(memo, popup: true)
+    assert_select '.modal-body', /열쇠 분실/
+    patch admin_order_content_path(memo), params: { order_content: { content: '찾음' } }
+    assert_redirected_to list
+    get admin_locker_rentals_path(rental_id: rental.id)
+    assert_select '#selected_locker dd', '찾음'
+    delete admin_order_content_path(memo)
+    assert_redirected_to list
+    assert_equal '입력', button.()[0][1]
+  end
+
   test 'other branches and readers are refused' do
     foreign = User.create!(branch: create_branch('b2'), name: 'x')
     memo = UserContent.create!(user: foreign, content: 'x')

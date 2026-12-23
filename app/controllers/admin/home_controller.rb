@@ -28,7 +28,7 @@ class Admin::HomeController < Admin::AdminController
     common_index
 
     # page 는 왼쪽 회원 목록이 쓴다.
-    @enrolls = Enroll.for_branch(session[:branch_id]).where(orders: { user_id: @user }).preload(enroll_trainer: :admin, order: { order_products: :product })
+    @enrolls = Enroll.for_branch(session[:branch_id]).where(orders: { user_id: @user }).preload(enroll_trainer: :admin, order: [:order_content, { order_products: :product }])
                      .order(end_date: :desc, id: :desc).page(params[:enroll_page]).per(10)
   end
 
@@ -37,7 +37,7 @@ class Admin::HomeController < Admin::AdminController
 
     # 종료한 대여도 내역에 남긴다. page 는 왼쪽 회원 목록이 쓴다.
     @locker_rentals = LockerRental.joins(:order).where(enable: true, orders: { user_id: @user, branch_id: session[:branch_id], enable: true })
-                                  .preload(:order, locker: :product).order(start_date: :desc, id: :desc).page(params[:locker_rental_page]).per(10)
+                                  .preload(locker: :product, order: :order_content).order(start_date: :desc, id: :desc).page(params[:locker_rental_page]).per(10)
   end
 
   def stops

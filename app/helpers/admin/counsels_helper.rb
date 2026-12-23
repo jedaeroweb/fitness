@@ -11,6 +11,17 @@ module Admin::CounselsHelper
     [[t('counsels.processing'), '0'], [t('counsels.complete'), '1']]
   end
 
+  # 회원이나 비회원의 화면으로 가는 이름
+  def counsel_person_link(counsel)
+    if counsel.user
+      link_to counsel.user.name, admin_user_path(counsel.user)
+    elsif counsel.temp_user
+      link_to counsel.temp_user.name, admin_temp_user_path(counsel.temp_user)
+    else
+      t('counsels.deleted_user')
+    end
+  end
+
   def counsel_value(value)
     value.presence || tag.span(t('counsels.not_inserted'), class: 'text-warning')
   end

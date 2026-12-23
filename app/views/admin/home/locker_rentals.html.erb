@@ -7,7 +7,7 @@
         <%= render 'not_found' %>
       <% else %>
         <%= render 'admin/users/nav' %>
-        <article id="user_locker_rentals" class="card">
+        <article id="user_locker_rentals" class="card" data-controller="modal">
           <% if can?(:create, LockerRental) %>
             <div class="card-header text-end">
               <%= link_to t(:new_rent), new_admin_locker_rental_path(user_id: @user, member: 1), class: 'btn btn-primary' %>

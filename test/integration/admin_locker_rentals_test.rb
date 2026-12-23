@@ -36,7 +36,7 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     assert rental.reload.finish(end_on: Date.current)
     get back
     assert_select '#locker_rental_list tbody tr', /3.*종료/m
-    assert_select '#locker_rental_list tbody a', 0
+    assert_equal ['입력'], css_select('#locker_rental_list tbody a').map(&:text), '끝난 대여는 메모만 적을 수 있다'
     get admin_home_locker_rentals_path(User.create!(branch: @branch, name: '다른회원'))
     assert_no_match '여자락커', css_select('#locker_rental_list').text
   end

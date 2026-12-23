@@ -1,0 +1,28 @@
+<%# 팝업과 일반 화면이 같이 쓰는 메모 보기. locals: memo, title, name, back(목록 주소), page(수정, 삭제한 뒤 돌아갈 쪽) %>
+<% popup = params[:popup].present? %>
+<%= tag.div id: memo.model_name.singular, class: popup ? nil : 'card', data: { controller: 'modal' } do %>
+  <div class="<%= popup ? 'modal-header' : 'card-header' %>">
+    <h2 class="modal-title fs-4"><%= title %> <small class="text-body-secondary"><%= name %></small></h2>
+    <% if popup %>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+    <% end %>
+  </div>
+  <div class="<%= popup ? 'modal-body' : 'card-body' %>">
+    <div class="text-break"><%= simple_format(h(memo.content)) %></div>
+    <small class="text-body-secondary"><%= t('memos.created_at') %> <%= l(memo.created_at) %></small>
+  </div>
+  <div class="<%= popup ? 'modal-footer' : 'card-footer d-flex justify-content-end gap-2' %>">
+    <% if can?(:destroy, memo) %>
+      <%# 팝업 안은 Turbo 가 꺼져 있어서 확인창을 띄우려면 다시 켜야 한다. %>
+      <%= button_to t(:delete), polymorphic_path([:admin, memo], page), method: :delete, class: 'btn btn-danger', form_class: 'me-auto', form: { data: { turbo: true, turbo_confirm: t('memos.delete_confirm') } } %>
+    <% end %>
+    <% if can?(:update, memo) %>
+      <%= link_to t(:edit), polymorphic_path([:edit, :admin, memo], page), class: 'btn btn-secondary', data: ({ action: 'click->modal#open' } if popup) %>
+    <% end %>
+    <% if popup %>
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t(:close) %></button>
+    <% else %>
+      <%= link_to t(:link_list), back, class: 'btn btn-secondary' %>
+    <% end %>
+  </div>
+<% end %>

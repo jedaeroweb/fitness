@@ -92,6 +92,7 @@ class LocalesTest < ActionDispatch::IntegrationTest
     assert LockerRental.new(**sale, locker_id: locker.id, no: 1).save_sale(@branch.id)
     CheckIn.create!(branch: @branch, user: member, in_time: Time.current)
     UserContent.create!(user: member, content: 'memo')
+    Enroll.last.order.create_order_content!(content: 'memo')
     post user_session_path, params: { user: { email: user.email, password: PASSWORD } }
     @ids = { 'user' => member.id, 'admin' => user.admin.id, 'employee' => user.admin.id }
   end

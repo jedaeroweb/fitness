@@ -1,0 +1,2 @@
+<%= render 'admin/shared/memo_form', memo: order_content, title: order_memo_title(order_content), name: order_memo_name(order_content), back: list_path,
+           hidden: { 'order_content[order_id]': (order_content.order_id if order_content.new_record?), **page_params } %>

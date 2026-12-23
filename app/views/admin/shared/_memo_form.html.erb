@@ -1,0 +1,28 @@
+<%# 팝업과 일반 화면이 같이 쓰는 메모 폼. locals: memo, title, name, back(목록 주소), hidden(같이 보낼 값) %>
+<% popup = params[:popup].present? %>
+<%= form_with(model: [:admin, memo], id: "#{memo.model_name.singular}_form") do |form| %>
+  <% hidden.compact.each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
+  <%= tag.div class: popup ? nil : 'card' do %>
+    <div class="<%= popup ? 'modal-header' : 'card-header' %>">
+      <h2 class="modal-title fs-4"><%= title %> <small class="text-body-secondary"><%= name %></small></h2>
+      <% if popup %>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+      <% end %>
+    </div>
+    <div class="<%= popup ? 'modal-body' : 'card-body' %>">
+      <% memo.errors.full_messages.each do |message| %>
+        <div class="alert alert-danger"><%= message %></div>
+      <% end %>
+      <%= form.label :content, class: 'form-label' %>
+      <%= form.text_area :content, rows: 6, required: true, autofocus: popup, placeholder: t('memos.placeholder'), class: 'form-control' %>
+    </div>
+    <div class="<%= popup ? 'modal-footer' : 'card-footer text-end' %>">
+      <% if popup %>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t(:close) %></button>
+      <% else %>
+        <%= link_to t(:link_list), back, class: 'btn btn-secondary' %>
+      <% end %>
+      <%= form.submit t(:save), class: 'btn btn-primary' %>
+    </div>
+  <% end %>
+<% end %>

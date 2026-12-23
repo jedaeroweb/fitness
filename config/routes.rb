@@ -89,6 +89,7 @@ Rails.application.routes.draw do
       patch :field, on: :member
     end
     resources :user_contents
+    resources :order_contents, except: [:index]
     resources :user_heights, only: [:create, :update, :destroy]
     resources :user_weights, only: [:create, :destroy]
     resources :temp_users

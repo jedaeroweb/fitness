@@ -1,5 +1,6 @@
 en:
   counsels:
+    more: 'Show full content'
     default_search: Basic search
     field_search: Search by field
     check_classification: Category
@@ -44,7 +45,6 @@ en:
       type: Type
       question_course: Enquiry
       content: Content
-      show_content: View
       date: Date
       result: Result
   activerecord:

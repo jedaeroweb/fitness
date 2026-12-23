@@ -1,5 +1,6 @@
 ko:
   counsels:
+    more: '내용 더보기'
     default_search: '기본 검색'
     field_search: '항목별 검색'
     check_classification: '조회구분'
@@ -44,7 +45,6 @@ ko:
       type: '구분'
       question_course: '문의유형'
       content: '내용'
-      show_content: '내용보기'
       date: '상담일'
       result: '상담결과'
   activerecord:

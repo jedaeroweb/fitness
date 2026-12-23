@@ -1,0 +1,9 @@
+<%# 메모가 없으면 입력, 있으면 보기 팝업을 연다. locals: order %>
+<% memo = order.order_content; page = params.permit(*Admin::OrderContentsController::PAGES).to_h.symbolize_keys.compact_blank %>
+<% if memo %>
+  <%= link_to t('memos.view'), admin_order_content_path(memo, page), class: 'btn btn-sm btn-secondary', data: { action: 'click->modal#open' } %>
+<% elsif can?(:create, OrderContent) %>
+  <%= link_to t('memos.write'), new_admin_order_content_path(order_id: order.id, **page), class: 'btn btn-sm btn-primary', data: { action: 'click->modal#open' } %>
+<% else %>
+  -
+<% end %>

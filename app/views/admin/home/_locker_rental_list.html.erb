@@ -8,12 +8,13 @@
       <th><%= t('locker_rentals.columns.period') %></th>
       <th><%= t('enrolls.status') %></th>
       <th class="text-end"><%= LockerRental.human_attribute_name(:price) %></th>
+      <th class="text-center"><%= t(:memo) %></th>
       <% if can?(:update, LockerRental) %><th class="text-center"><%= t(:manage) %></th><% end %>
     </tr>
     </thead>
     <tbody>
     <% if rentals.empty? %>
-      <tr><td colspan="6" class="text-center text-body-secondary py-4"><%= t('locker_rentals.empty') %></td></tr>
+      <tr><td colspan="7" class="text-center text-body-secondary py-4"><%= t('locker_rentals.empty') %></td></tr>
     <% end %>
     <% rentals.each do |rental| %>
       <% ended = rental.status == :ended %>
@@ -23,6 +24,7 @@
         <td class="text-nowrap"><%= t('locker_rentals.months', count: rental.quantity) %><br><small class="text-body-secondary"><%= rental.start_date %> ~ <%= rental.end_date %></small></td>
         <td><span class="badge text-bg-<%= locker_status_color(rental.status) %>"><%= t("locker_rentals.statuses.#{rental.status}") %></span></td>
         <td class="text-end text-nowrap"><%= locker_price(rental.order.sell_price) %></td>
+        <td class="text-center text-nowrap"><%= render 'admin/order_contents/button', order: rental.order %></td>
         <% if can?(:update, LockerRental) %>
           <td class="text-center"><%= link_to t(:edit), edit_admin_locker_rental_path(rental, member: 1), class: 'btn btn-sm btn-secondary' unless ended %></td>
         <% end %>

@@ -15,3 +15,8 @@ zh-CN:
     product: 商品
     content: 内容
     delete_confirm: 确定要删除备注吗？
+    enroll: "报名备注"
+    write: "填写"
+    view: "查看"
+    exists: "已有备注，请点击“查看”确认。"
+    locker_rental: "储物柜租用备注"
