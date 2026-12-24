@@ -15,6 +15,8 @@ SitemapGenerator::Sitemap.create(include_root: false) do
   # 새 화면은 SeoHelper::INDEXED 에도 넣어야 검색에 나온다.
   add_page.call root_path, priority: 1.0, changefreq: 'weekly'
   add_page.call new_user_registration_path, priority: 0.9, changefreq: 'monthly'
+  add_page.call features_path, priority: 0.9, changefreq: 'monthly'
+  add_page.call pricing_path, priority: 0.9, changefreq: 'monthly'
   add_page.call manual_path, priority: 0.8, changefreq: 'monthly'
   add_page.call faqs_path, priority: 0.8, changefreq: 'monthly'
 end

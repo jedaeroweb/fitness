@@ -12442,6 +12442,99 @@ a.panel:hover {
   color: var(--accent);
 }
 
+.feature-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.feature-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.feature-points {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .feature-points {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.feature-points li {
+  display: flex;
+  gap: 0.75rem;
+}
+.feature-points .material-icons {
+  flex: none;
+  color: var(--accent);
+}
+.feature-points p {
+  margin: 0;
+}
+
+.plan-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.plan-details .panel > h3:first-child {
+  margin-bottom: 0.5rem;
+}
+.plan-details .plan-for {
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+.plan-details p, .plan-details li {
+  word-break: keep-all;
+}
+.plan-details ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.plan-details li {
+  padding: 0.2rem 0;
+}
+
+.plan-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--foreground);
+  --bs-table-border-color: var(--border);
+  min-width: 36rem;
+  margin: 0;
+}
+.plan-table th, .plan-table td {
+  padding: 0.8rem 1.25rem;
+  vertical-align: middle;
+  word-break: keep-all;
+}
+.plan-table th:not(:first-child), .plan-table td {
+  width: 18%;
+  text-align: center;
+}
+.plan-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.plan-table small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.plan-table .yes {
+  color: var(--accent);
+}
+.plan-table .no {
+  color: var(--muted);
+}
+
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));

@@ -1,0 +1,73 @@
+<section id="permissions" class="catalog">
+  <div class="catalog-bar">
+    <h2><%= t('admin_menu.permissions') %></h2>
+    <%= link_to t('admin_menu.roles'), admin_roles_path, class: 'btn btn-secondary' %>
+  </div>
+  <nav class="permission-kinds" aria-label="<%= t('admin_menu.permissions') %>">
+    <%= link_to t('permissions.by_role'), admin_permissions_path, class: ('active' unless @by_employee), 'aria-current': ('page' unless @by_employee) %>
+    <%= link_to t('permissions.by_employee'), admin_permissions_path(by: 'employee'), class: ('active' if @by_employee), 'aria-current': ('page' if @by_employee) %>
+  </nav>
+  <% if @by_employee %>
+    <% if @subject.nil? %>
+      <div class="card card-body text-center text-body-secondary py-5"><%= t('permissions.no_employees') %></div>
+    <% else %>
+      <%= form_with url: admin_permissions_path, method: :get, class: 'permission-employee', data: { controller: 'auto-submit' } do %>
+        <%= label_tag :employee_id, t('people.employees'), class: 'form-label mb-0' %>
+        <%= select_tag :employee_id, options_for_select(@employees.map { |employee| ["#{employee.name} (#{employee.role.title})", employee.id] }, @subject.id), class: 'form-select', autocomplete: 'off', data: { action: 'auto-submit#submit' } %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <nav class="catalog-categories" aria-label="<%= t('permissions.by_role') %>">
+      <% @roles.each do |role| %>
+        <%= link_to role.title, admin_permissions_path(role_id: role), class: ('active' if role == @subject), 'aria-current': ('page' if role == @subject) %>
+      <% end %>
+    </nav>
+  <% end %>
+  <% if @subject %>
+    <p class="sort-hint"><%= t(@by_employee ? 'permissions.employee_hint' : 'permissions.role_hint') %></p>
+    <%= form_with url: admin_permissions_path(subject_params), method: :patch, id: 'permission-form', data: { controller: 'permission-matrix' } do %>
+      <article class="card overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 permission-table">
+            <thead class="thead-default">
+            <tr>
+              <th scope="col" class="ps-3"><%= t('permissions.feature') %></th>
+              <% Permission::ACTIONS.each do |action| %><th scope="col" class="text-center"><%= t("permissions.actions.#{action}") %></th><% end %>
+            </tr>
+            </thead>
+            <% Permission::GROUPS.each do |group, features| %>
+              <tbody>
+              <tr class="permission-group"><th colspan="5" scope="rowgroup" class="ps-3"><%= t("permissions.groups.#{group}") %></th></tr>
+              <% features.each do |feature, actions| %>
+                <% name = t("permissions.features.#{feature}") %>
+                <tr>
+                  <th scope="row" class="ps-3"><%= name %><% if feature == :group && !@current_branch.use_groups? %><small><%= t('permissions.group_unused') %></small><% end %></th>
+                  <% Permission::ACTIONS.each do |action| %>
+                    <% next concat(tag.td('–', class: 'text-center text-body-tertiary', 'aria-hidden': true)) unless actions.include?(action) %>
+                    <% allowed = @allowed[feature.to_s][action]; base = @base[feature.to_s][action] %>
+                    <td class="text-center">
+                      <label class="permission-cell <%= 'changed' if allowed != base %>">
+                        <%= check_box_tag "permissions[#{feature}][]", action, allowed, id: "permission_#{feature}_#{action}", class: 'form-check-input', autocomplete: 'off',
+                                          'aria-label': "#{name} #{t("permissions.actions.#{action}")}", data: { base: base, action: 'permission-matrix#change' } %>
+                      </label>
+                    </td>
+                  <% end %>
+                </tr>
+              <% end %>
+              </tbody>
+            <% end %>
+          </table>
+        </div>
+      </article>
+      <div class="permission-save">
+        <small><i aria-hidden="true"></i><%= t(@by_employee ? 'permissions.differs_from_role' : 'permissions.differs_from_default') %></small>
+        <% if @allowed != @base %>
+          <%= link_to t(@by_employee ? 'permissions.reset_employee' : 'permissions.reset_role'), admin_permissions_path(subject_params), class: 'btn btn-secondary',
+                      data: { turbo_method: :delete, turbo_confirm: t('permissions.reset_confirm') } %>
+        <% end %>
+        <%= submit_tag t('catalog.save'), name: nil, class: 'btn btn-primary' %>
+      </div>
+    <% end %>
+    <p class="form-text"><%= t('permissions.fixed') %></p>
+  <% end %>
+</section>

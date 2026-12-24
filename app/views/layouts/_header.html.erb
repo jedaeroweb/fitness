@@ -8,8 +8,9 @@
     <div id="site-menu" class="collapse navbar-collapse">
       <ul class="site-menu">
         <% unless user_signed_in? %>
-          <li><%= link_to t('support.menu.features'), root_path(anchor: 'features') %></li>
-          <li><%= link_to t('support.menu.pricing'), root_path(anchor: 'pricing') %></li>
+          <% [['features', features_path], ['pricing', pricing_path]].each do |name, path| %>
+            <li><%= link_to t("support.menu.#{name}"), path, class: ('active' if controller_name == name), 'aria-current': ('page' if controller_name == name) %></li>
+          <% end %>
         <% end %>
         <li class="dropdown">
           <button type="button" class="dropdown-toggle<%= ' active' if support %>" data-bs-toggle="dropdown" aria-expanded="false"><%= t('support.menu.support') %></button>

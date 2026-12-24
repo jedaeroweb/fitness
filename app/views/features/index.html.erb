@@ -1,0 +1,53 @@
+<% content_for :title, t('features_page.seo_title') %>
+<% content_for :description, t('features_page.description') %>
+<%= render 'support/page_header', title: t('support.menu.features'), support: false %>
+<div class="manual-hero">
+  <div>
+    <h2><%= t('front.features_title') %></h2>
+    <p><%= t('features_page.lead') %></p>
+    <%= link_to t('front.start'), new_user_registration_path, class: 'btn btn-light btn-lg' unless user_signed_in? %>
+  </div>
+  <nav class="manual-quick" aria-label="<%= t('manual.toc') %>">
+    <ul class="feature-links">
+      <% FeaturesController::FEATURES.each do |name, icon| %>
+        <li><a href="#feature-<%= name %>"><i class="material-icons" aria-hidden="true"><%= icon %></i><%= t("front.features.#{name}.title") %></a></li>
+      <% end %>
+    </ul>
+  </nav>
+</div>
+<div class="mt-4">
+  <% FeaturesController::FEATURES.each do |name, icon| %>
+    <section id="feature-<%= name %>" class="panel manual-section">
+      <header>
+        <span class="manual-icon"><i class="material-icons" aria-hidden="true"><%= icon %></i></span>
+        <h2><%= t("front.features.#{name}.title") %></h2>
+      </header>
+      <p class="muted"><%= t("features_page.items.#{name}.lead") %></p>
+      <ul class="feature-points">
+        <% t("features_page.items.#{name}.points").each do |point| %>
+          <li>
+            <i class="material-icons" aria-hidden="true">check</i>
+            <div>
+              <h3><%= point[:title] %></h3>
+              <p><%= point[:text] %></p>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+</div>
+<h2><%= t('features_page.extras_title') %></h2>
+<div class="features">
+  <% FeaturesController::EXTRAS.each do |name, icon| %>
+    <article class="panel">
+      <h3><i class="material-icons" aria-hidden="true"><%= icon %></i><%= t("features_page.extras.#{name}.title") %></h3>
+      <p><%= t("features_page.extras.#{name}.text") %></p>
+    </article>
+  <% end %>
+</div>
+<div class="d-flex flex-wrap gap-2 mt-4">
+  <%= link_to t('features_page.to_pricing'), pricing_path, class: 'btn btn-primary' %>
+  <%= link_to t('support.menu.manual'), manual_path, class: 'btn btn-outline-primary' %>
+</div>
+<%= render 'support/help' %>

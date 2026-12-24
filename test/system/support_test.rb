@@ -24,7 +24,7 @@ class SupportSystemTest < ApplicationSystemTestCase
 
     current_window.resize_to(420, 900)
     execute_script("localStorage.setItem('theme', 'dark')")
-    [root_path, faqs_path, manual_path].each do |path|
+    [root_path, faqs_path, features_path, pricing_path, manual_path].each do |path|
       visit path
       assert evaluate_script('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), path
     end
@@ -37,6 +37,26 @@ class SupportSystemTest < ApplicationSystemTestCase
     assert evaluate_script("document.querySelector('.site-header .dropdown-menu').getBoundingClientRect().bottom <= document.querySelector('.site-menu > li:last-child').getBoundingClientRect().top"), '펼친 메뉴가 아래 메뉴를 가린다'
     click_link '자주 묻는 질문'
     assert_selector 'h1', text: '자주 묻는 질문'
+  end
+
+  test 'the header opens the features and the pricing pages' do
+    visit root_path
+    execute_script("localStorage.setItem('theme', 'light')")
+    visit root_path
+    within('.site-header') { click_link '기능' }
+    assert_selector 'h1', text: '기능'
+    shot 'features'
+    click_link '요금 보기'
+    assert_selector '.plan-table'
+    find('.plan-special .price').click
+    assert_selector '.plan-special.selected .btn-primary'
+    current_window.resize_to(1400, 3000)
+    shot 'pricing'
+    current_window.resize_to(420, 3000)
+    [features_path, pricing_path].each do |path|
+      visit path
+      shot "mobile#{path.tr('/', '_')}"
+    end
   end
 
   private

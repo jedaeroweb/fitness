@@ -2,7 +2,8 @@
 module SeoHelper
   # 요청의 Host 를 쓰면 다른 주소로 들어왔을 때 대표 주소가 달라지므로 고정한다. robots.txt 와 같아야 한다.
   SITE_URL = 'https://fitness.jedaeroweb.co.kr'.freeze
-  INDEXED = { 'home' => %w[index], 'users/registrations' => %w[new], 'faqs' => %w[index], 'manuals' => %w[show] }.freeze
+  INDEXED = { 'home' => %w[index], 'users/registrations' => %w[new], 'faqs' => %w[index], 'manuals' => %w[show],
+              'features' => %w[index], 'pricing' => %w[index] }.freeze
   CONTACT_URL = 'https://www.jedaeroweb.co.kr/contacts'.freeze
   OG_LOCALES = { 'ko' => 'ko_KR', 'en' => 'en_US', 'zh-CN' => 'zh_CN' }.freeze
   PLAN_PRICES = { 'free' => 0, 'special' => 30_000, 'premium' => 50_000 }.freeze

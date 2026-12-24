@@ -1,0 +1,14 @@
+<%# 직원 정보 카드의 항목 하나. locals: admin, key(EmployeeField::FIELDS), field(저장에 실패했을 때), input, saved %>
+<% field = local_assigns[:field] || EmployeeField.new(admin, key, editor: current_admin) %>
+<% editable = can?(:update, admin) && field.editable? %>
+<% if key == 'email' && editable && admin.user.nil? %>
+  <%# 계정을 만들려면 비밀번호도 있어야 하므로 수정 화면으로 보낸다. %>
+  <div>
+    <dt><%= field.label %></dt>
+    <dd><%= link_to edit_admin_employee_path(admin, anchor: 'admin_email'), class: 'inline-button empty', title: t(:edit) do %><span><%= t('employees.no_account') %></span><i class="material-icons" aria-hidden="true">edit</i><% end %></dd>
+  </div>
+<% elsif key == 'email' && field.value.blank? %>
+  <%= info_item field.label, t('employees.no_account') %>
+<% else %>
+  <%= render 'admin/people/field', field: field, url: field_admin_employee_path(admin, list_params), editable: editable, input: local_assigns[:input], saved: local_assigns[:saved] %>
+<% end %>

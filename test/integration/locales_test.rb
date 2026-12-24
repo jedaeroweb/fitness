@@ -48,7 +48,7 @@ class LocalesTest < ActionDispatch::IntegrationTest
 
   test 'signed out pages are translated' do
     %w[en zh-CN].each do |locale|
-      [new_user_session_path, new_user_registration_path, new_user_password_path, root_path].each do |path|
+      [new_user_session_path, new_user_registration_path, new_user_password_path, root_path, features_path, pricing_path].each do |path|
         get path, params: { locale: locale }
         assert_response :success, path
         assert_no_match(/[가-힣]/, visible(response.body).gsub(LANGUAGE_NAME, ''), "#{locale} #{path}")

@@ -89,7 +89,7 @@ class SeoTest < ActionDispatch::IntegrationTest
     SitemapGenerator::Sitemap.reset!
   end
 
-  def indexed_paths = [root_path, new_user_registration_path, faqs_path, manual_path]
+  def indexed_paths = [root_path, new_user_registration_path, faqs_path, manual_path, features_path, pricing_path]
 
   def address(path, locale) = "#{SITE}#{path}#{"?locale=#{locale}" unless locale == 'ko'}"
 end

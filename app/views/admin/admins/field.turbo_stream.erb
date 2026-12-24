@@ -1,0 +1,10 @@
+<% if @field.error %>
+  <%= turbo_stream.replace "field_#{@field.key}" do %><%= render 'admin/admins/field', admin: @admin, key: @field.key, field: @field, input: params[:value] %><% end %>
+<% else %>
+  <%# 담당업무에 따라 수당과 탭이 생기고 없어지므로 카드를 통째로 바꾼다. 왼쪽의 사진 카드와 목록도 맞춘다. %>
+  <%= turbo_stream.replace 'employee_info_card' do %><%= render 'admin/admins/content', saved: @field.key %><% end %>
+  <%= turbo_stream.replace 'employee_tabs' do %><%= render 'admin/admins/nav' %><% end %>
+  <%= turbo_stream.replace 'person_profile' do %><%= render 'admin/admins/profile' %><% end %>
+  <%= turbo_stream.update dom_id(@admin, :list_name), @admin.name %>
+  <%= turbo_stream.update dom_id(@admin, :list_status) do %><%= employee_status_badge(@admin) %><% end %>
+<% end %>

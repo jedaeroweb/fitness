@@ -21,6 +21,8 @@ zh-CN:
     free_badge: "%{count} 名会员以内免费"
     free_note: "月费为 0，无需安装，打开浏览器即可使用。"
     features_title: "健身房运营所需的功能，一应俱全"
+    features_more: "查看功能详情"
+    pricing_more: "查看价格详情"
     features:
       members:
         title: "会员管理"

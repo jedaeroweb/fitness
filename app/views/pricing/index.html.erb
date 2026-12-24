@@ -1,0 +1,87 @@
+<% content_for :title, t('pricing_page.seo_title') %>
+<% content_for :description, t('pricing_page.description') %>
+<% plans = ServiceLevel::PLANS.values %>
+<%= render 'support/page_header', title: t('support.menu.pricing'), support: false %>
+<h2 class="mt-0"><%= t('front.pricing') %></h2>
+<%= render 'pricing/plans' %>
+
+<h2><%= t('pricing_page.details_title') %></h2>
+<div class="plan-details">
+  <% plans.each do |plan| %>
+    <section id="plan-<%= plan %>" class="panel">
+      <h3><%= t("plans.names.#{plan}") %></h3>
+      <p class="plan-for"><%= t("pricing_page.plans.#{plan}.for") %></p>
+      <p class="muted"><%= t("pricing_page.plans.#{plan}.text") %></p>
+      <ul>
+        <% t("pricing_page.plans.#{plan}.points").each do |point| %>
+          <li><%= point %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+</div>
+
+<h2 id="compare"><%= t('pricing_page.compare_title') %></h2>
+<div class="table-responsive position-relative panel p-0" tabindex="0" role="region" aria-labelledby="compare">
+  <table class="table plan-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('pricing_page.item') %></th>
+        <% plans.each do |plan| %><th scope="col"><%= t("plans.names.#{plan}") %></th><% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><%= t('pricing_page.fee') %></th>
+        <% SeoHelper::PLAN_PRICES.each_value do |price| %><td><%= number_to_currency(price) %></td><% end %>
+      </tr>
+      <tr>
+        <th scope="row"><%= t('pricing_page.member_limit') %></th>
+        <% [1_000, 3_000].each do |count| %><td><%= t('pricing_page.up_to', count: number_with_delimiter(count)) %></td><% end %>
+        <td><%= t('pricing_page.no_limit') %></td>
+      </tr>
+      <% PricingController::COMPARISON.each do |name, values| %>
+        <tr>
+          <th scope="row"><%= t("pricing_page.rows.#{name}.title") %><small><%= t("pricing_page.rows.#{name}.text") %></small></th>
+          <% values.each do |value| %>
+            <td>
+              <% if value == :soon %>
+                <%= t('pricing_page.soon') %>
+              <% else %>
+                <i class="material-icons <%= value ? 'yes' : 'no' %>" aria-hidden="true"><%= value ? 'check' : 'remove' %></i><span class="visually-hidden"><%= t(value ? 'pricing_page.included' : 'pricing_page.not_included') %></span>
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="muted mt-3 mb-0"><%= t('pricing_page.message_note') %></p>
+
+<h2><%= t('pricing_page.steps_title') %></h2>
+<div class="panel">
+  <ol class="manual-steps mt-0">
+    <% t('pricing_page.steps').each do |step| %>
+      <li>
+        <h3 class="h6 fw-bold"><%= step[:title] %></h3>
+        <p><%= step[:text] %></p>
+      </li>
+    <% end %>
+  </ol>
+</div>
+
+<h2><%= t('faq.title') %></h2>
+<div class="faq-list">
+  <% @faqs.each do |key, faq| %>
+    <%= tag.details id: "faq-#{key}", name: 'faq' do %>
+      <summary><%= faq[:q] %><i class="material-icons" aria-hidden="true">add</i></summary>
+      <p><%= faq[:a] %></p>
+    <% end %>
+  <% end %>
+</div>
+<div class="d-flex flex-wrap gap-2 mt-4">
+  <%= link_to t('pricing_page.to_features'), features_path, class: 'btn btn-outline-primary' %>
+  <%= link_to t('pricing_page.all_questions'), faqs_path, class: 'btn btn-outline-primary' %>
+</div>
+<%= render 'support/help' %>

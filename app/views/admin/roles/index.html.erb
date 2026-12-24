@@ -1,0 +1,45 @@
+<section id="roles" class="catalog">
+  <div class="catalog-bar">
+    <h2><%= t('admin_menu.roles') %> <span class="badge"><%= t('catalog.count', count: @roles.size) %></span></h2>
+    <%= link_to new_admin_role_path, class: 'btn btn-primary catalog-add' do %><i class="material-icons" aria-hidden="true">add</i><%= t('roles.new') %><% end %>
+  </div>
+  <p class="sort-hint"><%= t('roles.hint') %></p>
+  <article class="card overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 catalog-table">
+        <thead class="thead-default">
+        <tr>
+          <th class="ps-3"><%= t('roles.title') %></th>
+          <th><%= t('roles.rank') %></th>
+          <th><%= t('people.employees') %></th>
+          <th><%= t('roles.features') %></th>
+          <th class="text-end pe-3"><%= t(:manage) %></th>
+        </tr>
+        </thead>
+        <tbody>
+        <% @roles.each do |role| %>
+          <% allowed = Permission.of(role, @current_branch.company_id) %>
+          <tr>
+            <td class="ps-3">
+              <strong><%= role.title %></strong>
+              <span class="badge text-bg-<%= role.custom? ? 'primary' : 'secondary' %> ms-1"><%= t(role.custom? ? 'roles.custom' : 'roles.default') %></span>
+            </td>
+            <td class="text-nowrap"><%= role_rank_name(role.role) %></td>
+            <td class="text-nowrap"><%= t('people.count', count: @people[role.id].to_i) %></td>
+            <td class="text-nowrap"><%= role.super? ? t('roles.everything') : t('roles.feature_count', count: allowed.count { |_, actions| actions['read'] }, total: allowed.size) %></td>
+            <td class="pe-3">
+              <span class="card-tools">
+                <%= card_tool 'tune', t('roles.set_permissions', title: role.title), admin_permissions_path(role_id: role) unless role.super? %>
+                <% if role.custom? %>
+                  <%= card_tool 'edit', t(:edit), edit_admin_role_path(role) %>
+                  <%= card_tool 'delete', t(:delete), admin_role_path(role), class: 'danger', data: { turbo_method: :delete, turbo_confirm: t('settings.delete_confirm', title: role.title) } %>
+                <% end %>
+              </span>
+            </td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>

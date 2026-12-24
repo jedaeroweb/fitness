@@ -6,6 +6,10 @@ Rails.application.routes.draw do
 
   root 'home#index'
 
+  # 기능, 요금 소개
+  get 'features', to: 'features#index'
+  get 'pricing', to: 'pricing#index'
+
   # 고객지원
   resources :faqs, only: [:index]
   resource :manual, only: [:show]

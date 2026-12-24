@@ -1,0 +1,163 @@
+en:
+  features_page:
+    seo_title: "Gym Management Features"
+    description: "A closer look at everything you need to run a gym: members, enrollments and sales, lockers, PT bookings, inquiries, texts and push messages."
+    lead: "From the first inquiry to sign-up, training and renewal, handle every step in one program. See what each feature can do for you."
+    to_pricing: "See pricing"
+    items:
+      members:
+        lead: "Select a member and every record appears on one screen, so you can answer a call without digging through ledgers."
+        points:
+          - title: "Everything at a glance"
+            text: "Cards sum up enrollments, remaining PT sessions, lockers, sportswear, payments and the latest visit. Open a tab for the full history."
+          - title: "Photos and staff in charge"
+            text: "Take a photo with a webcam or upload a file. You can assign a membership consultant (FC) and a trainer to each member."
+          - title: "Visit records"
+            text: "Find a member by name or phone number and record the visit. Daily lists and a calendar for each member show how often they come."
+          - title: "Body data and notes"
+            text: "Record height and weight to see weight changes on a chart. Share injuries and requests with your staff in notes."
+      sales:
+        lead: "Record the payment while you enroll a member, and keep track of who bought what, for how much and how they paid."
+        points:
+          - title: "By period or by session"
+            text: "Sell courses by period, such as a 3-month membership, or by session, such as 10 PT sessions. End dates for periods are filled in for you."
+          - title: "Discounts"
+            text: "Enter a discount rate or amount and the selling price is calculated. You see the original and the selling price side by side."
+          - title: "Card, cash or both"
+            text: "Record a payment made one way, or enter the card and cash amounts of a split payment separately."
+          - title: "Payment history by member"
+            text: "Money received and refunded for enrollments and lockers is listed by date in the member's payment tab, easy to check later."
+      lockers:
+        lead: "Every locker number is laid out on a board, so finding a free one or spotting an expired one takes no time."
+        points:
+          - title: "Board by number"
+            text: "Free, in use, expired and broken lockers are shown separately with a count of each. Manage areas such as men's and women's lockers apart."
+          - title: "Rentals and reservations"
+            text: "Choose a free number to rent it out, or reserve the next period of one in use. Overlapping periods for the same number are not accepted."
+          - title: "Move, end and refund"
+            text: "Move a member to another number or end a rental early. When you end it, you can record a full refund or one calculated from the time left."
+          - title: "Broken lockers"
+            text: "Mark a number as broken and it cannot be rented until it is fixed, so nobody is given it by mistake."
+      reservations:
+        lead: "Manage PT, free PT, orientation and consultation schedules on one calendar. Remaining PT sessions are counted with every booking."
+        points:
+          - title: "Day, week and month views"
+            text: "Switch the calendar to the view you need or show just one trainer. The booking list can be downloaded as an Excel file."
+          - title: "Automatic session count"
+            text: "Booking uses a session and deleting the booking gives it back. PT cannot be booked when no sessions are left."
+          - title: "Completed and no-show"
+            text: "Mark each session as completed or no-show. The trainer's commission is calculated and kept for completed sessions."
+          - title: "Overlap check and push alerts"
+            text: "You are told if the staff member has another booking at that time. Members with app alerts on can get a push when a booking is made, changed or canceled."
+      counsels:
+        lead: "Keep a record of every call and visit, put someone in charge and follow through to sign-up."
+        points:
+          - title: "Inquiries from non-members"
+            text: "A name and phone number are enough to log someone who has not joined yet. Note whether they asked about a membership or PT."
+          - title: "Staff in charge and status"
+            text: "In-progress and completed inquiries are kept apart so none is missed. Assign all inquiries without anyone in charge at once."
+          - title: "Search, Excel and texts"
+            text: "Find inquiries by period and other conditions, then download them as an Excel file or text everyone in the results."
+          - title: "Edit history"
+            text: "When an inquiry is edited, the program records who changed what and when."
+      messages:
+        lead: "Send renewal reminders, closing notices and event news straight from the admin screen."
+        points:
+          - title: "Texts and push"
+            text: "Choose texts or app push messages, or send a push to members who can receive it and a text to everyone else."
+          - title: "Selected members or everyone"
+            text: "Send to the members you pick or to all members of the branch. The same phone number gets the message only once."
+          - title: "Long texts and images"
+            text: "Short or long text is chosen by length, and you can attach an image. Check the preview before you send."
+          - title: "Saved messages"
+            text: "Save the messages you send often and load them again. Texts use your branch phone number as the sender and are paid from the points you charge."
+    extras_title: "Also included"
+    extras:
+      staff:
+        title: "Staff and permissions"
+        text: "Give each employee a role, then set which screens can be viewed and who can add, edit or delete, by role or by person. Employees who leave can no longer log in."
+      products:
+        title: "Products"
+        text: "Register courses, lockers, sportswear and other products with their prices. Drag to change the order and switch off courses and lockers you are not using."
+      devices:
+        title: "Anywhere, nothing to install"
+        text: "Use it in the browser of a computer, tablet or phone, in Korean, English or Chinese."
+  pricing_page:
+    seo_title: "Gym Management Software Pricing"
+    description: "Free for up to 1,000 members, Special at 30,000 won and Premium at 50,000 won per month. Compare features, member limits and how to apply."
+    details_title: "About each plan"
+    plans:
+      free:
+        for: "For new gyms and gyms with one branch"
+        text: "Use all the basic features with no monthly fee. It is not a trial, it stays free."
+        points:
+          - "Up to 1,000 members"
+          - "Members, sales, lockers, bookings, inquiries, texts and push"
+          - "Staff accounts with permissions by role"
+          - "Ready as soon as you sign up"
+      special:
+        for: "For gyms with over 1,000 members or several branches"
+        text: "Adds tools for managing several branches and a larger number of members to the basic features."
+        points:
+          - "Up to 3,000 members"
+          - "Everything in Free"
+          - "The super administrator can switch branches while logged in"
+          - "Organize members into groups"
+      premium:
+        for: "For gyms that want to grow without a member limit"
+        text: "The same features as Special with no member limit. A good fit if you have, or will soon have, more than 3,000 members."
+        points:
+          - "No member limit"
+          - "Everything in Special"
+          - "The same fee as branches and members grow"
+    compare_title: "Compare plans"
+    item: "Item"
+    fee: "Monthly fee"
+    member_limit: "Members"
+    up_to: "Up to %{count}"
+    no_limit: "No limit"
+    included: "Included"
+    not_included: "Not included"
+    soon: "Coming soon"
+    rows:
+      members:
+        title: "Members"
+        text: "Member info, visits, body data, notes"
+      sales:
+        title: "Enrollments and sales"
+        text: "Enrollments, discounts, payment records"
+      lockers:
+        title: "Lockers"
+        text: "Board, rentals, moves, broken lockers"
+      reservations:
+        title: "PT and class bookings"
+        text: "Schedule, remaining sessions, no-shows"
+      counsels:
+        title: "Inquiries"
+        text: "Calls and visits, staff in charge, Excel"
+      messages:
+        title: "Texts and push messages"
+        text: "Texts are paid separately with points"
+      staff:
+        title: "Staff and permissions"
+        text: "Permissions by role and by person"
+      branches:
+        title: "Branches"
+        text: "Switch between branches to manage them"
+      groups:
+        title: "Groups"
+        text: "Group members, and turn groups on or off per branch"
+      search:
+        title: "Search"
+        text: "Find members by enrollment, locker, payment and more"
+    message_note: "The cost of sending texts is not part of the monthly fee. Charge points in advance and they are used as you send. Contact us to charge points."
+    steps_title: "How to apply"
+    steps:
+      - title: "Choose a plan"
+        text: "Pick a plan from the table above and sign up. Not sure which one fits? Start with Free."
+      - title: "Start right away"
+        text: "Your gym is created when you sign up and the admin screen opens. If you chose a paid plan, you can use the free plan until it is applied."
+      - title: "Paid plan applied"
+        text: "We switch you to the paid plan once we confirm your request. Everything you have entered stays as it is."
+    to_features: "See all features"
+    all_questions: "See all questions"

@@ -21,6 +21,8 @@ en:
     free_badge: "Free for up to %{count} members"
     free_note: "No monthly fee. Nothing to install, it runs in your browser."
     features_title: "Everything you need to run your gym"
+    features_more: "See all features in detail"
+    pricing_more: "See pricing in detail"
     features:
       members:
         title: "Members"

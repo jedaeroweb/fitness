@@ -1,10 +1,10 @@
-<%# 고객지원 화면의 제목과 현재 위치. locals: title %>
+<%# 고객지원과 소개 화면의 제목과 현재 위치. locals: title, support(고객지원에 속하는 화면인지, 기본값 true) %>
 <%= breadcrumb_json_ld(title) %>
 <div class="support-header">
   <h1><%= title %></h1>
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><%= link_to t('support.menu.home'), root_path %></li>
-    <li class="breadcrumb-item"><%= t('support.menu.support') %></li>
+    <% if local_assigns.fetch(:support, true) %><li class="breadcrumb-item"><%= t('support.menu.support') %></li><% end %>
     <li class="breadcrumb-item active" aria-current="page"><%= title %></li>
   </ol>
 </div>

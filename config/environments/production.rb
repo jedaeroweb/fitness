@@ -30,7 +30,10 @@ Rails.application.configure do
   config.assets.compile = false
 
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
-  config.asset_host = "//#{ENV['AZURE_STORAGE_ACCOUNT_NAME']}.blob.core.windows.net/#{ENV['FOG_DIRECTORY']}"
+  # Azure 에는 /assets 만 올라간다(asset_sync). public 의 /images 는 사이트에서 내려준다.
+  # CSS 도 사이트에서 내려야 그 안의 /fonts, /images 가 Azure 가 아닌 사이트 주소로 풀린다.
+  asset_host = "//#{ENV['AZURE_STORAGE_ACCOUNT_NAME']}.blob.core.windows.net/#{ENV['FOG_DIRECTORY']}"
+  config.asset_host = ->(source) { asset_host unless source.start_with?('/images/', '/fonts/') || source.end_with?('.css') }
 
   # Specifies the header that your server uses for sending files.
   # config.action_dispatch.x_sendfile_header = "X-Sendfile" # for Apache
