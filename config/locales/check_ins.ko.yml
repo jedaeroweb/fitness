@@ -1,7 +1,7 @@
 ko:
   time:
     formats:
-      check_in: '%Y년 %m월 %d일 (%a) %H:%M'
+      check_in: '%Y년 %-m월 %-d일 (%a) %H:%M'
   activerecord:
     errors:
       models:

@@ -103,14 +103,14 @@ class Reservation < ApplicationRecord
   end
 
   def enroll_is_usable
-    owned = Enroll.for_branch(branch_id).counted.find_by(id: enroll_id, orders: { user_id: user_id })
+    owned = Enroll.for_branch(branch_id).counted.not_ended.find_by(id: enroll_id, orders: { user_id: user_id })
     return errors.add(:enroll_id, :blank) unless owned
 
     errors.add(:enroll_id, :used_up) unless owned.remaining(except: id).positive?
   end
 
   def period_enroll_covers_date
-    covered = Enroll.for_branch(branch_id).where(orders: { user_id: user_id }).where.not(period_type_id: Course::COUNT).exists?(end_date: start_time.to_date..)
+    covered = Enroll.for_branch(branch_id).where(orders: { user_id: user_id }).where.not(period_type_id: Course::COUNT).open_on(start_time.to_date).exists?
     errors.add(:base, :no_period_enroll, name: user.name) unless covered
   end
 end

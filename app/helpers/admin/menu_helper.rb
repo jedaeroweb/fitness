@@ -56,7 +56,7 @@ module Admin::MenuHelper
       [:permissions, 'admin_panel_settings', can?(:manage, Permission)],
       [:order_block_excels, 'fitness_center', staff],
       [:enroll_pts, 'fitness_center', staff],
-      [:no_fcs, 'fitness_center', staff],
+      [:no_fcs, 'fitness_center', can?(:read, Admin) && can?(:read, User)],
       [:order_edit_logs, 'device_hub', staff],
       [:account_edit_logs, 'device_hub', staff],
       [:counsel_edit_logs, 'device_hub', can?(:read, CounselEditLog)]

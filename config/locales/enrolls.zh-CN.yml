@@ -1,5 +1,6 @@
 zh-CN:
   enrolls:
+    delete_confirm: '要删除 %{title} 报名吗？报名和订单将被彻底删除，无法恢复。付款（结算）记录会保留。'
     period: 期间
     course_info: 课程信息
     enroll_info: 报名基本信息
@@ -17,8 +18,12 @@ zh-CN:
       using: 进行中
       expired: 已到期
       reserved: 预约
+      ended: 已结束
     messages:
       enrolled: 报名成功
+      ended: '报名已结束'
+      deleted: '报名已删除'
+      not_ended: '尚未结束的报名不能删除，请先结束'
   activerecord:
     attributes:
       course:
@@ -43,8 +48,11 @@ zh-CN:
           attributes:
             base:
               mix_mismatch: 付款金额与现金+信用卡之和不一致。
+              invalid_refund: '请确认退款金额。'
+              already_ended: '该报名已经结束'
             end_date:
               before_start_date: 不能早于开始日期
+              invalid: '必须在开始日期与原结束日期之间'
             quantity:
               in: 必须在 %{count} 之间
               multiple: 必须以 %{period} 为单位

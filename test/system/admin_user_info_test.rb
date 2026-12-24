@@ -25,7 +25,14 @@ class AdminUserInfoSystemTest < ApplicationSystemTestCase
     bar = find('.card-more')
     bar.click(x: 10 - (bar.native.size.width / 2), y: 0)
     assert_text '김하나상사'
+    # 노란색에서 서서히 원래 색으로 돌아온다.
+    assert_equal 3, evaluate_script("[...document.querySelector('#user_additional_info').children].filter(e => e.getAnimations().length).length")
+    shot 'info_fade'
     assert_selector '.card-more[aria-expanded=true]'
+    assert_equal [true, true], evaluate_script(<<~JS), '추가정보는 등록일 앞에 나오고 막대는 본문과 같은 색이다'
+      (() => { const top = id => document.getElementById(id).getBoundingClientRect().top, color = e => getComputedStyle(document.querySelector('#user_info_card ' + e)).backgroundColor
+               return [top('field_trainer') <= top('field_company') && top('field_company') <= top('field_registration_date'), color('.card-more') === color('.card-body')] })()
+    JS
     sleep 0.3
     shot 'info_open'
 
@@ -48,6 +55,7 @@ class AdminUserInfoSystemTest < ApplicationSystemTestCase
     execute_script("localStorage.setItem('theme', 'light')")
     visit admin_user_path(kim)
     shot 'info_light'
+    assert_equal true, evaluate_script("new Set(['.card-more', '.card-body'].map(e => getComputedStyle(document.querySelector('#user_info_card ' + e)).backgroundColor)).size === 1")
     current_window.resize_to(420, 1500)
     visit admin_user_path(kim)
     assert_selector '#user_wear_card'

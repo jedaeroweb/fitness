@@ -9,7 +9,7 @@
       <th><%= t('enrolls.status') %></th>
       <th class="text-end"><%= Enroll.human_attribute_name(:price) %></th>
       <% unless show_user %><th class="text-center"><%= t(:memo) %></th><% end %>
-      <% if can?(:update, Enroll) %><th class="text-center"><%= t(:manage) %></th><% end %>
+      <% if can?(:update, Enroll) || can?(:destroy, Enroll) %><th class="text-center"><%= t(:manage) %></th><% end %>
     </tr>
     </thead>
     <tbody>
@@ -27,9 +27,7 @@
         <td><%= enroll_status_badge(enroll.status) %></td>
         <td class="text-end text-nowrap"><%= number_to_currency(enroll.order.sell_price) %></td>
         <% unless show_user %><td class="text-center text-nowrap"><%= render 'admin/order_contents/button', order: enroll.order %></td><% end %>
-        <% if can?(:update, enroll) %>
-          <td class="text-center"><%= link_to t(:edit), edit_admin_enroll_path(enroll, member: (1 unless show_user)), class: 'btn btn-sm btn-secondary' %></td>
-        <% end %>
+        <%= render 'admin/sales/manage', sale: enroll, member: (1 unless show_user) if can?(:update, Enroll) || can?(:destroy, Enroll) %>
       </tr>
     <% end %>
     </tbody>

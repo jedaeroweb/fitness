@@ -1,11 +1,3 @@
-<% statuses = FcMembers::STATUSES.map { |status| [t("employees.statuses.#{status}"), status] } %>
-<%= render layout: 'tab', locals: { tab: 'users', fields: [[:status, t('employees.columns.status'), statuses], [:period, t('employees.columns.period'), fc_period_options]] } do %>
-  <%= render layout: 'table', locals: { headers: %w[status period transaction_date].map { |column| t("employees.columns.#{column}") } } do |user| %>
-    <% enroll = @enrolls[user.id] %>
-    <% available = enroll && enroll.status != :expired %>
-    <td><%= link_to employee_person_label(user), admin_user_path(user), target: '_blank' %></td>
-    <td class="text-end"><span class="<%= available ? 'text-success' : 'text-warning' %>"><%= t("employees.statuses.#{available ? 'available' : 'expired'}") %></span></td>
-    <td class="text-end text-nowrap"><%= enroll ? "#{enroll.quantity}#{t("enrolls.units.#{enroll.period_unit}")}" : '-' %></td>
-    <td class="text-end text-nowrap"><%= get_dt_format(enroll.order.last_transaction_date) if enroll %></td>
-  <% end %>
+<%= render layout: 'tab', locals: { tab: 'users', fields: fc_member_search_fields } do %>
+  <%= render 'member_table' %>
 <% end %>

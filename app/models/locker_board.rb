@@ -6,7 +6,7 @@ class LockerBoard
   attr_reader :cells, :unassigned
 
   def initialize(locker)
-    rentals = locker.locker_rentals.active.includes(order: { user: { user_fc: :admin } }).order(:start_date, :id).to_a
+    rentals = locker.locker_rentals.active.includes(order: { order_end: {}, user: { user_fc: :admin } }).order(:start_date, :id).to_a
     # 번호가 미정이거나, 락커 수를 줄여서 현황판에 자리가 없는 대여
     @unassigned, assigned = rentals.partition { |rental| rental.no.nil? || !locker.numbers.cover?(rental.no) }
     by_no = assigned.group_by(&:no)

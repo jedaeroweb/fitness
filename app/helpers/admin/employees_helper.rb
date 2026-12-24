@@ -28,6 +28,12 @@ module Admin::EmployeesHelper
     FcMembers::PERIODS.keys.map { |period| [period == '-' ? '-' : t("employees.periods.m#{period}"), period] }
   end
 
+  # 담당회원, FC 미지정 회원의 검색 항목
+  def fc_member_search_fields
+    statuses = FcMembers::STATUSES.map { |status| [t("employees.statuses.#{status}"), status] }
+    [[:status, t('employees.columns.status'), statuses], [:period, t('employees.columns.period'), fc_period_options]]
+  end
+
   def employee_person_label(person)
     "#{person.name} / #{add_hyphen(person.phone.presence) || t(:not_inserted)}"
   end

@@ -6,7 +6,7 @@ class Permission < ApplicationRecord
   # 묶음 => { 기능 => 고를 수 있는 권한 }
   GROUPS = {
     members: { user: ACTIONS, group: ACTIONS, check_in: %w[read create destroy], body: ACTIONS, memo: ACTIONS },
-    sales: { enroll: %w[read create update], locker_rental: %w[read create update], sports_wear_rental: ACTIONS, order: ACTIONS, account: ACTIONS },
+    sales: { enroll: ACTIONS, locker_rental: ACTIONS, sports_wear_rental: ACTIONS, order: ACTIONS, account: ACTIONS },
     products: { course: ACTIONS, locker: ACTIONS, sports_wear: ACTIONS, product: ACTIONS },
     operation: { reservation: ACTIONS, counsel: ACTIONS, counsel_edit_log: %w[read destroy], message: ACTIONS, notice: ACTIONS, employee: ACTIONS }
   }.freeze
@@ -67,7 +67,7 @@ class Permission < ApplicationRecord
       when 'group', 'product' then false
       when 'employee' then action == 'read'
       when 'order', 'account' then action.in?(%w[read create])
-      when 'counsel_edit_log' then action != 'destroy'
+      when 'counsel_edit_log', 'enroll', 'locker_rental' then action != 'destroy'
       else true
       end
     end

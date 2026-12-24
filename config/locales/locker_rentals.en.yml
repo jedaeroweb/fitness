@@ -30,9 +30,10 @@ en:
             base:
               mix_mismatch: The payment does not match the sum of cash and card.
               invalid_refund: Please check the refund amount.
+              already_ended: 'This rental has already ended'
             end_date:
               before_start_date: cannot be before the start date
-              invalid: must be between the start date and today (or the end date if already expired)
+              invalid: 'must be between the start date and the original end date'
             quantity:
               in: must be in %{count}
             locker:
@@ -67,6 +68,7 @@ en:
       reserved: Reserved
       ended: 'Ended'
     empty: 'No locker rentals.'
+    delete_confirm: 'Delete the rental of %{title}? The rental and its order are erased for good and cannot be restored. Payment records are kept.'
     unavailable:
       using: in use
       breakdown: broken
@@ -85,6 +87,8 @@ en:
       rented: The locker has been rented
       moved: The rental has been moved to another locker
       ended: The rental has ended
+      deleted: 'The rental has been deleted'
+      not_ended: 'A rental that has not ended cannot be deleted. End it first'
       breakdown_added: The locker has been marked as broken
       breakdown_removed: The locker is no longer marked as broken
     titles:

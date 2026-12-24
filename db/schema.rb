@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
   create_table "access_controller_devices", force: :cascade do |t|
     t.integer "access_controller_id", null: false
     t.string "send_ip", limit: 15, null: false
@@ -304,6 +304,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_000000) do
     t.index ["period_type_id"], name: "index_enrolls_on_period_type_id"
   end
 
+  create_table "error_reports", force: :cascade do |t|
+    t.integer "branch_id", null: false
+    t.integer "admin_id", null: false
+    t.string "title", limit: 60, null: false
+    t.text "content", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_error_reports_on_admin_id"
+    t.index ["branch_id"], name: "index_error_reports_on_branch_id"
+  end
+
   create_table "exercise_categories", force: :cascade do |t|
     t.integer "branch_id"
     t.string "title", null: false
@@ -392,8 +404,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_000000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "locker_id"
-    t.datetime "ended_at"
-    t.date "origin_end_date"
     t.index ["locker_id", "no"], name: "index_locker_rentals_on_locker_id_and_no"
     t.index ["order_id"], name: "index_locker_rentals_on_order_id"
     t.index ["period_type_id"], name: "index_locker_rentals_on_period_type_id"
@@ -511,6 +521,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_000000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["order_id"], name: "index_order_contents_on_order_id"
+  end
+
+  create_table "order_ends", force: :cascade do |t|
+    t.integer "order_id", null: false
+    t.date "origin_end_date", null: false
+    t.date "change_end_date", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_order_ends_on_order_id", unique: true
   end
 
   create_table "order_products", force: :cascade do |t|

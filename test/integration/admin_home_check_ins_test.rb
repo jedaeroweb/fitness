@@ -54,7 +54,7 @@ class AdminHomeCheckInsTest < ActionDispatch::IntegrationTest
   test 'lists only the month on the calendar' do
     check_in(@member, '2026-11-30 23:59:59')
     check_in(@member, '2026-12-01 00:00:00')
-    { nil => '12월 01일', '2026-11' => '11월 30일', '2027-05' => '12월 01일', 'x' => '12월 01일' }.each do |month, day|
+    { nil => '12월 1일', '2026-11' => '11월 30일', '2027-05' => '12월 1일', 'x' => '12월 1일' }.each do |month, day|
       get admin_home_check_ins_path(@member, month: month)
       assert_select '#check_in_list tbody tr', { count: 1, text: /#{day}/ }, month
     end

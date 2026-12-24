@@ -1,6 +1,7 @@
 ko:
   sales:
     pick_again: '다시 선택'
+    end_date_changed: '종료일을 %{date}로 바꿨습니다'
     date: '거래일'
     category: '분류'
     user: '회원'

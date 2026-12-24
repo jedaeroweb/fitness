@@ -473,18 +473,15 @@ html {scroll-padding-top:4.75rem}
 #anon_body {display:flex;flex-direction:column;min-height:100vh}
 #anon_body > #mom {flex:1 0 auto}
 
-/* 카드 아래쪽의 더보기 막대: 막대 어디를 눌러도 된다. */
+/* 카드 아래쪽의 더보기 막대: 막대 어디를 눌러도 된다. 카드 본문과 같은 색이라 눈에 띄지 않는다. */
 .card-more {
-  display:flex;align-items:center;justify-content:center;width:100%;padding:.375rem;
-  border-width:1px 0 0;color:var(--admin-text);transition:background-color .15s,color .15s;
-  .material-icons {
-    display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;
-    background:var(--admin-accent-bg);color:var(--admin-accent);font-size:2rem;transition:background-color .15s,color .15s;
-  }
-  &:hover {background:var(--admin-hover)}
-  &:hover .material-icons {background:var(--admin-accent);color:var(--admin-panel)}
+  display:flex;align-items:center;justify-content:center;width:100%;padding:.125rem;
+  border:0;background:transparent;color:var(--admin-text);transition:color .15s;
+  .material-icons {font-size:1.25rem}
+  &:hover {color:var(--admin-accent)}
   &:focus-visible {outline:2px solid var(--admin-accent);outline-offset:-2px}
 }
+[data-bs-theme="dark"] .card-more {background:var(--bs-secondary-bg)}
 
 /* 회원 화면의 정보 카드(사용자 정보, 메모) */
 .info-card {
@@ -501,6 +498,8 @@ html {scroll-padding-top:4.75rem}
     display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 8rem), 1fr));gap:1.125rem 1.5rem;margin:0;
     @media (min-width: 1200px) {grid-template-columns:repeat(3, 1fr)}
     &.one {grid-template-columns:1fr}
+    /* 접었다 펴는 항목들. 펴면 다른 항목과 같은 줄에 이어진다. */
+    .info-extra:not([hidden]) {display:contents}
     + .info-list {margin-top:1.125rem;padding-top:1.125rem;border-top:1px solid var(--bs-border-color)}
     dt {margin-bottom:.125rem;color:var(--admin-text);font-size:.8rem;font-weight:400}
     dd {margin:0;color:var(--admin-strong);font-weight:700;overflow-wrap:anywhere}
@@ -531,7 +530,7 @@ html {scroll-padding-top:4.75rem}
   .summary-card .info-list .wide {grid-column:1 / -1}
 }
 /* 누르면 그 자리에서 고치는 회원 정보 */
-.info-card .inline-button {
+:is(.info-card, .inline-date) .inline-button {
   display:inline-flex;align-items:center;gap:.375rem;max-width:100%;margin:-.1875rem 0 -.1875rem -.5rem;padding:.125rem .5rem;border:1px dashed var(--bs-border-color);border-radius:.5rem;
   background:transparent;color:var(--admin-strong);font-weight:700;text-align:left;transition:background-color .15s,border-color .15s,color .15s;
   > span {min-width:0;overflow-wrap:anywhere}
@@ -544,6 +543,33 @@ html {scroll-padding-top:4.75rem}
     .material-icons {opacity:0;transition:opacity .15s}
     &:not(:hover, :focus-visible, .show) {border-color:transparent}
     &:hover, &:focus-visible, &.show {.material-icons {opacity:1}}
+  }
+}
+/* 남, 여 글자 앞의 아이콘 */
+.gender-icon {
+  flex-shrink:0;width:1em;height:1em;margin-right:.2em;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  &.male {color:#3b82f6}
+  &.female {color:#ec4899}
+  .inline-button > & {margin-right:-.125rem}
+}
+/* 이름과 그 옆에 작게 붙는 성별 */
+.info-card .name-fields {
+  display:flex;align-items:flex-end;align-items:last baseline;gap:.5rem;min-width:0;
+  > :first-child {min-width:0}
+  /* 버튼이 왼쪽으로 나간 만큼 더 넓어야 이름이 꺾이지 않는다. */
+  .inline-button {max-width:calc(100% + .5rem)}
+  > :first-child.editing {flex:1;+ * {display:none}}
+  > :nth-child(2) {
+    flex-shrink:0;
+    dd {font-size:.875rem;font-weight:400}
+    dd, .inline-button:not(.empty, :hover, .show) {color:var(--admin-text)}
+    .inline-button {font-weight:400}
+    /* 사라진 뒤에도 자리를 차지해 이름이 꺾이지 않게 위쪽에 띄운다. */
+    .inline-saved {position:absolute;bottom:100%;left:0;margin:0;font-size:.8rem;white-space:nowrap}
+  }
+  /* 안 보이는 아이콘 자리 때문에 이름과 성별이 떨어지지 않게 한다. */
+  @media (hover: hover), not all and (any-pointer: coarse) {
+    .inline-button .material-icons {display:none}
   }
 }
 .inline-menu {
@@ -564,7 +590,7 @@ html {scroll-padding-top:4.75rem}
 }
 .inline-error {flex-basis:100%;margin:0;color:var(--bs-danger-text-emphasis);font-size:.8rem;font-weight:400}
 @media (max-width: 1199px) {
-  .info-card .info-list > .editing {grid-column:1 / -1}
+  .info-card :is(.info-list, .info-extra) > :is(.editing, :has(> .editing):not(.info-extra)) {grid-column:1 / -1}
 }
 .inline-none {margin:0;padding:.55rem .875rem;color:var(--admin-text);font-size:.85rem;font-weight:400}
 .inline-saved {
@@ -810,6 +836,14 @@ html {scroll-padding-top:4.75rem}
   p {margin:0;white-space:pre-wrap}
   img {max-width:100%;margin:.375rem 0;border-radius:.5rem}
   [data-empty]:empty::before {content:attr(data-empty);color:var(--admin-text);opacity:.6}
+}
+/* 제출 완료 안내 */
+.submit-done {
+  align-items:center;padding:3rem 1.25rem;text-align:center;
+  > .material-icons {display:grid;place-items:center;width:4.5rem;height:4.5rem;margin-bottom:1.25rem;border-radius:50%;background:var(--bs-success-bg-subtle);color:var(--bs-success-text-emphasis);font-size:2.5rem}
+  h2 {margin:0;font-size:1.4rem}
+  p {margin:.5rem 0 1.25rem;color:var(--admin-text)}
+  strong {max-width:100%;margin-bottom:1.5rem;padding:.625rem 1rem;border-radius:.5rem;background:var(--admin-hover);color:var(--admin-strong);overflow-wrap:anywhere}
 }
 .message-text {white-space:pre-wrap;overflow-wrap:anywhere}
 /* 직원 검색의 담당업무, 재직상태 */

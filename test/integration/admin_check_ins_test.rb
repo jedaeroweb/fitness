@@ -27,8 +27,11 @@ class AdminCheckInsTest < ActionDispatch::IntegrationTest
     assert_select ".list-group-item.active[href='#{admin_check_in_path(late)}']"
     assert_select '.translation_missing', 0
 
+    assert_select '.gender-icon', 0
+    @kim.update!(gender: true)
     get admin_check_in_path(early)
     assert_select '#check_in_member_name', '김하나'
+    assert_select '#check_in_member svg.gender-icon.male', 1
     assert_select '#check_in_member dd', '2회'
     assert_select '#check_in_member dd', /12월 22일 \(화\) 23:59/
 

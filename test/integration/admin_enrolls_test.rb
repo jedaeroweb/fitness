@@ -230,12 +230,156 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
   end
 
+  test 'an enrollment is ended with a refund, then really deleted, and the payment records stay' do
+    enroll(price: 30_000, content: '메모', trainer_id: @trainer.id, start_date: Date.current - 10, end_date: Date.current + 20)
+    record = Enroll.last
+    back = admin_home_enrolls_path(@member)
+    get back
+    assert_equal %w[수정 종료], buttons
+    # 끝나기 전에는 주소로도 지울 수 없다.
+    assert_no_difference('Enroll.count') { delete admin_enroll_path(record) }
+    assert_equal '아직 끝나지 않은 수강은 삭제할 수 없습니다. 먼저 종료해 주세요', flash[:alert]
+
+    get back
+    get css_select("#enroll_list a[data-action='click->modal#open']").find { |a| a.text == '종료' }['href'], params: { popup: true }
+    assert_select "#sale_finish_form[data-payment-all-value='30000'][data-payment-calculated-value='20000']", /헬스/
+    assert_select "[hidden] #finish_end_date[value='#{Date.current}'][max='#{Date.current + 20}']"
+    assert_select '#finish_end_date_button', /\(오늘\)/
+    assert_select '.translation_missing', 0
+    [{ end_date: Date.current + 21 }, { end_date: Date.current - 11 }, { end_date: '' }, { end_date: Date.current, insert_refund: 1, price: 30_001, payment_method: 'cash' },
+     { end_date: Date.current, insert_refund: 1, price: 5_000, payment_method: 'mix', mix_cash: 1, mix_card: 2 }].each do |bad|
+      assert_no_difference(['Account.count', 'OrderEnd.count']) { patch finish_admin_enroll_path(record), params: bad, headers: { referer: back } }
+      assert_redirected_to back
+      assert flash[:alert].present? && flash[:alert].exclude?('translation'), bad.inspect
+    end
+    assert_difference({ 'Account.count' => 2, 'OrderEnd.count' => 1 }) do
+      patch finish_admin_enroll_path(record), headers: { referer: back },
+                                              params: { member: 1, end_date: Date.current, insert_refund: 1, price: 20_000, payment_method: 'mix', mix_cash: 5_000, mix_card: 15_000 }
+    end
+    assert_redirected_to back
+    assert_equal '수강을 종료했습니다', flash[:notice]
+    assert_equal [:ended, Date.current, Date.current + 20, Date.current], record.reload.then { |r| [r.status, r.end_date, *r.order.order_end.values_at(:origin_end_date, :change_end_date)] }
+    assert_equal [20_000, [0]], record.order.accounts.where(account_category_id: Account::REFUND).then { |list| [list.sum(:account), list.pluck(:income).uniq] }
+
+    assert_no_difference(['Account.count', 'OrderEnd.count']) { patch finish_admin_enroll_path(record), params: { end_date: Date.current, insert_refund: 1, price: 1_000, payment_method: 'cash' } }
+    assert_equal '이미 종료한 수강입니다', flash[:alert]
+    [[:get, edit_admin_enroll_path(record)], [:patch, admin_enroll_path(record)], [:get, finish_admin_enroll_path(record)]].each do |verb, path|
+      send(verb, path)
+      assert_response :not_found, path
+    end
+
+    [admin_enrolls_path, back].each do |path|
+      get path
+      assert_equal %w[삭제], buttons
+      assert_select '#enroll_list .badge', '종료'
+    end
+    assert_difference({ 'Enroll.count' => -1, 'Order.count' => -1, 'OrderEnd.count' => -1, 'OrderProduct.count' => -1, 'OrderContent.count' => -1, 'EnrollTrainer.count' => -1, 'Account.count' => 0 }) do
+      delete css_select('#enroll_list a[data-turbo-method=delete]').first['href'], headers: { referer: back }
+    end
+    assert_redirected_to back
+    [back, admin_home_accounts_path(@member), admin_accounts_path, admin_user_path(@member)].each do |path|
+      get path
+      assert_response :success, path
+    end
+    assert_select '#user_accounts_card', /30,000/
+  end
+
+  test 'an enrollment is over after its last day or once it is ended, and then counts nowhere as in use' do
+    enroll(start_date: Date.current - 1, end_date: Date.current)
+    record = Enroll.last
+    assert_equal :using, record.status
+    travel(1.day) { assert_equal [:expired, []], [record.status, Enroll.open_on(Date.current).to_a] }
+
+    assert_equal [record], Enroll.open_on(Date.current).to_a
+    assert record.finish(end_on: Date.current)
+    assert_empty Enroll.open_on(Date.current)
+    # 어제는 다니던 회원이다.
+    travel(1.day) { assert_equal [record], Enroll.open_on(Date.current - 2).to_a }
+    assert_empty FcMembers.unassigned(@branch.id, { status: 'available' })
+    get admin_user_path(@member)
+    assert_select '#user_enrolls_card tbody tr', /진행 중인 수강이 없습니다/
+    [admin_searches_path, admin_no_fcs_path, admin_check_ins_path].each do |path|
+      get path
+      assert_response :success, path
+    end
+  end
+
+  test 'an end date in the future can be chosen up to the original one' do
+    enroll
+    record = Enroll.last
+    # 아직 끝난 것이 아니므로 종료 기록은 남기지 않고 종료일만 바꾼다.
+    assert_no_difference('OrderEnd.count') do
+      patch finish_admin_enroll_path(record), params: { end_date: Date.current + 7, insert_refund: 1, price: 15_000, payment_method: 'cash' }
+    end
+    assert_match(/종료일을 .*로 바꿨습니다/, flash[:notice])
+    assert_equal [Date.current + 7, :using], record.reload.then { |r| [r.end_date, r.status] }
+    assert_equal [record], Enroll.open_on(Date.current).to_a
+    # 다시 종료할 수 있어도 결제한 금액보다 많이 환불하지 못한다.
+    get finish_admin_enroll_path(record, popup: true)
+    assert_select "#sale_finish_form[data-payment-all-value='5000'] #refund_price[max='5000']"
+    assert_no_difference('Account.count') { patch finish_admin_enroll_path(record), params: { end_date: Date.current, insert_refund: 1, price: 5_001, payment_method: 'cash' } }
+    assert_not record.reload.ended?
+    patch finish_admin_enroll_path(record), params: { end_date: Date.current, insert_refund: 1, price: 5_000, payment_method: 'cash' }
+    assert_equal [:ended, Date.current + 7], record.reload.then { |r| [r.status, r.order.order_end.origin_end_date] }
+  end
+
+  test 'a refund of sessions is counted by the sessions left' do
+    pt = create_course(@branch, 'PT', 500_000, lesson_period: 10, period_type_id: Course::COUNT)
+    enroll(course_id: pt.id, quantity: 10, price: 500_000)
+    record = Enroll.last
+    3.times { |i| Reservation.create!(branch: @branch, user: @member, manager: @trainer, enroll: record, date: Date.current + 1, time: "1#{i}:00", progress_time: 50, reservation_type: 'PT', status: 'waiting') }
+    assert_equal 350_000, record.calculated_refund
+    assert record.finish(end_on: Date.current)
+    # 종료한 수강으로는 더 예약할 수 없다.
+    more = Reservation.new(branch: @branch, user: @member, manager: @trainer, enroll: record, date: Date.current + 2, time: '10:00', progress_time: 50, reservation_type: 'PT', status: 'waiting')
+    assert_not more.valid?
+    assert more.errors.include?(:enroll_id)
+  end
+
+  test 'a reserved enrollment is cancelled with its period kept, and one past its period is deleted' do
+    enroll(start_date: Date.current + 3)
+    reserved = Enroll.last
+    get finish_admin_enroll_path(reserved, popup: true)
+    assert_select '#finish_end_date', 0
+    patch finish_admin_enroll_path(reserved)
+    assert_equal [Date.current + 3, Date.current + 29, :ended], reserved.reload.then { |r| [r.start_date, r.end_date, r.status] }
+    travel(5.days) { assert_empty Enroll.open_on(Date.current) }
+
+    enroll(start_date: Date.current - 30, end_date: Date.current - 1)
+    get admin_enrolls_path
+    assert_equal %w[수정 삭제 삭제], buttons
+    delete admin_enroll_path(Enroll.last)
+    assert_equal [reserved], Enroll.all.to_a
+  end
+
+  test 'ending and deleting need the permission and the own branch' do
+    enroll
+    record = Enroll.last
+    log_in create_admin(create_branch('b4'), email: 'b4@example.com')
+    [[:get, finish_admin_enroll_path(record)], [:patch, finish_admin_enroll_path(record)], [:delete, admin_enroll_path(record)]].each do |verb, path|
+      send(verb, path)
+      assert_response :not_found
+    end
+    { 'reader' => [:forbidden, []], 'sub_operator' => [:see_other, []] }.each do |role, (response_code, shown)|
+      log_in create_admin(@branch, email: "#{role}@example.com", role: role)
+      patch finish_admin_enroll_path(record), params: { end_date: Date.current }
+      assert_response response_code
+      delete admin_enroll_path(record)
+      assert_response :forbidden
+      get admin_enrolls_path
+      assert_equal shown, buttons
+    end
+    assert record.reload.ended?
+  end
+
   test 'sports wear rental form opens without a chosen member' do
     get new_admin_sports_wear_rental_path
     assert_response :success
   end
 
   private
+
+  def buttons = css_select('#enroll_list td:last-child .btn').map(&:text)
 
   def create_course(branch, title, price, **attributes)
     Course.create!(product: Product.create!(branch: branch, title: title, price: price), **attributes)

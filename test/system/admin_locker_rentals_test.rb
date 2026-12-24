@@ -86,6 +86,18 @@ class AdminLockerRentalsSystemTest < ApplicationSystemTestCase
 
     within('#locker_buttons') { click_link '종료' }
     in_modal do
+      # 종료일은 글자로 보이고, 누르면 날짜 칸으로 바뀐다.
+      assert_no_field 'finish_end_date'
+      button = find('#finish_end_date_button', text: '(오늘)')
+      assert_equal 'rgba(0, 0, 0, 0)', button.style('border-top-color')['border-top-color']
+      button.hover
+      assert_equal 'pointer', button.style('cursor')['cursor']
+      sleep 0.3
+      assert_equal '1', button.find('.material-icons').style('opacity')['opacity']
+      shot 'locker_finish_hover'
+      button.click
+      assert_field 'finish_end_date', with: Date.current.iso8601, focused: true
+      assert_no_selector '#finish_end_date_button'
       check '환불입력'
       choose '계산환불'
       choose '전액환불'

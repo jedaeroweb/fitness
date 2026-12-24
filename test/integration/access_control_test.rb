@@ -55,6 +55,17 @@ class AccessControlTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'an enrollment ended by the staff closes the door' do
+    perform_enqueued_jobs do
+      sale = enroll(@member)
+      assert_equal ymd(Date.current + 29), valid_until
+      assert sale.finish(end_on: Date.current)
+      assert_equal ymd(Date.current - 1), valid_until
+    end
+    @controller.sync_all
+    assert_equal ymd(Date.current - 1), valid_until
+  end
+
   test 'a deleted member, a future enrollment and PT sessions do not open the door' do
     perform_enqueued_jobs do
       enroll(@member)

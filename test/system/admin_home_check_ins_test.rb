@@ -53,7 +53,7 @@ class AdminHomeCheckInsSystemTest < ApplicationSystemTestCase
     click_button '등록'
     # 등록한 달의 달력과 목록이 그대로 보인다.
     assert_selector '#check_in_list tbody tr', count: 3
-    assert_text day.strftime('%Y년 %m월 %d일')
+    assert_text day.strftime('%Y년 %-m월 %-d일')
     assert_selector '[data-attended]', count: 3
     click_button '오늘'
     assert_equal today.to_s, in_time[0, 10]

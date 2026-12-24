@@ -140,7 +140,7 @@ class AdminMemosTest < ActionDispatch::IntegrationTest
     rental = LockerRental.new(user_id: @member.id, locker_id: locker.id, no: 1, quantity: 1, start_date: Date.current, end_date: Date.current + 29, price: 1_000, payment_method: 'card', transaction_date: Date.current)
     assert rental.save_sale(@branch.id)
     list = admin_home_locker_rentals_path(@member)
-    button = -> { get list; css_select("#locker_rental_list a[data-action='click->modal#open']").map { |link| [link['href'], link.text] } }
+    button = -> { get list; css_select("#locker_rental_list a[href*=order_contents]").map { |link| [link['href'], link.text] } }
 
     assert_equal [[new_admin_order_content_path(order_id: rental.order_id), '입력']], button.()
     get new_admin_order_content_path(order_id: rental.order_id, locker_rental_page: 2, popup: true)

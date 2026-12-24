@@ -43,6 +43,23 @@ class AdminUserFieldSystemTest < ApplicationSystemTestCase
     assert_text '고를 수 있는 직원이 없습니다'
     assert_current_path admin_user_path(member)
 
+    # 성별은 이름 옆에서 고치고, 이름을 고치는 동안에는 숨는다.
+    click_button '성별 선택'
+    assert_selector '#field_gender .dropdown-item svg', count: 2
+    shot 'gender_menu'
+    within('#field_gender') { click_button '여' }
+    assert_selector '#field_gender .inline-button', text: '여'
+    assert_selector '#field_gender .inline-saved', text: '저장됨'
+    assert_equal false, member.reload.gender
+    assert_equal true, evaluate_script(<<~JS), '이름과 성별은 한 줄에 붙어 있다'
+      (() => { const [name, gender] = ['name', 'gender'].map(key => document.querySelector(`#field_${key}_button span`).getBoundingClientRect())
+               const icon = document.querySelector('#field_gender_button svg').getBoundingClientRect()
+               return icon.left > name.right && icon.left - name.right < 40 && icon.right < gender.left && Math.abs(gender.bottom - name.bottom) < 6 })()
+    JS
+    find('h3', text: '사용자 정보').hover
+    sleep 3.2 if ENV['SHOT_DIR']
+    shot 'gender'
+
     # 글자는 그 자리에서 입력 칸으로 바뀐다. 다른 칸에 적던 것은 저장해도 남는다.
     # 누른 항목만 입력 칸이 되고, 그때 값은 숨는다.
     open_fields = -> { evaluate_script("[...document.querySelectorAll('#user_info_card .inline-form')].filter(f => getComputedStyle(f).display !== 'none').map(f => f.querySelector('[name=value]').id)") }
@@ -54,9 +71,11 @@ class AdminUserFieldSystemTest < ApplicationSystemTestCase
     fill_in 'field_phone_input', with: '01012'
     click_button '김회원'
     assert_equal 'field_name_input', evaluate_script('document.activeElement.id')
+    assert_no_selector '#field_gender_button'
     shot 'edit'
     fill_in 'field_name_input', with: "박새이름\n"
     assert_selector '#field_name .inline-saved'
+    assert_selector '#field_gender_button', text: '여'
     assert_selector '.profile-name', text: '박새이름'
     assert_selector '#user-list', text: '박새이름'
     assert_match '박새이름 회원', find('#delete_user')['data-turbo-confirm']
@@ -86,6 +105,7 @@ class AdminUserFieldSystemTest < ApplicationSystemTestCase
       find('#field_birthday_button').click if page.has_css?('#field_birthday_button', wait: 0)
       assert_equal true, evaluate_script("(c => c.scrollWidth <= c.clientWidth)(document.querySelector('#user_info_card .card-body'))"), width
       assert_equal ['field_birthday_input'], open_fields.call
+      assert_equal 1, evaluate_script("document.querySelector('#field_name_button span').getClientRects().length && Math.round(document.querySelector('#field_name_button span').offsetHeight / parseFloat(getComputedStyle(document.querySelector('#field_name_button')).lineHeight))"), '이름이 꺾이지 않는다'
       execute_script("document.querySelector('#user_info_card').scrollIntoView()")
       sleep 0.3
       shot "width_#{width}"

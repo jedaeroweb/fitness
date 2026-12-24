@@ -1,8 +1,7 @@
 # 직원 화면의 FC 탭: 담당회원, 상담회원 (기본정보는 AdminsController)
 class Admin::EmployeesController < Admin::AdminController
   include Admin::PeopleList
-
-  PER_PAGE = 10
+  include Admin::PeopleSelection
 
   skip_load_and_authorize_resource
   before_action :authorize_admin
@@ -62,11 +61,6 @@ class Admin::EmployeesController < Admin::AdminController
     set_admin_list
   end
 
-  def set_people(scope)
-    @people = scope.order(id: :desc).page(params[:list_page]).per(PER_PAGE)
-    @people_count = @people.total_count
-  end
-
   def members
     FcMembers.search(@admin, search_params)
   end
@@ -80,23 +74,6 @@ class Admin::EmployeesController < Admin::AdminController
       keys = action_name.end_with?('users') ? %i[status period] : %i[complete counsel_type]
       params.permit(*keys).to_h.symbolize_keys.compact_blank
     end
-  end
-
-  # 전체, 홀수/짝수 페이지 선택에서 따로 뺀 것은 빼고, 따로 고른 것은 더한다.
-  # 보낸 id 를 그대로 믿지 않고 이 FC 의 목록에 있는 것만 바꾼다.
-  def selected_ids(scope)
-    ids = scope.order(id: :desc).ids
-    picked = case params[:select_mode]
-             when 'all' then ids
-             when 'odd', 'even'
-               ids.each_slice(PER_PAGE).with_index(1).select { |_, page| page.odd? == (params[:select_mode] == 'odd') }.flat_map(&:first)
-             else []
-             end
-    ids & ((picked - id_list(:unselect_ids)) | id_list(:select_ids))
-  end
-
-  def id_list(key)
-    Array(params[key]).map(&:to_i)
   end
 
   def other_fcs

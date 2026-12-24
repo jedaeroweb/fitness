@@ -176,8 +176,8 @@ class Admin::ReservationsController < Admin::AdminController
   def usable_enrolls(user_id, reservation)
     return [] unless user_id
 
-    Enroll.for_branch(session[:branch_id]).counted.where(orders: { user_id: user_id }).preload(enroll_trainer: :admin, order: { order_products: :product }).order(:id)
-          .select { |enroll| enroll.remaining(except: reservation.id).positive? }
+    Enroll.for_branch(session[:branch_id]).counted.where(orders: { user_id: user_id }).preload(enroll_trainer: :admin, order: [:order_end, { order_products: :product }]).order(:id)
+          .select { |enroll| (!enroll.ended? || enroll.id == reservation.enroll_id_in_database) && enroll.remaining(except: reservation.id).positive? }
           .sort_by.with_index { |enroll, index| [enroll.enroll_trainer&.admin_id == reservation.manager_id && reservation.manager_id ? 0 : 1, index] }
   end
 

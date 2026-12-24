@@ -1,10 +1,20 @@
 module Admin::PeopleHelper
-  # "여 · 31세". 입력된 것만 보여준다.
+  # "♀ 여 · 31세". 입력된 것만 보여준다.
   def person_summary(person)
     return if person.nil?
 
-    gender = t(person.gender ? :male : :female) unless person.gender.nil?
-    [gender, (t(:age, count: age_of(person.birthday)) if person.birthday)].compact.join(' · ')
+    gender = safe_join([gender_icon(person.gender), t(person.gender ? :male : :female)]) unless person.gender.nil?
+    safe_join([gender, (t(:age, count: age_of(person.birthday)) if person.birthday)].compact, ' · ')
+  end
+
+  # 성별 글자 앞의 ♂, ♀. 아이콘 글꼴에 없어서 그림으로 넣는다. 성별이 없으면 nil
+  GENDER_ICONS = { true => ['male', 'M14 4h6v6M20 4l-6.5 6.5M15 15a6 6 0 1 1-12 0a6 6 0 0 1 12 0'], false => ['female', 'M12 15v7M8.5 19h7M18 9a6 6 0 1 1-12 0a6 6 0 0 1 12 0'] }.freeze
+
+  def gender_icon(gender)
+    name, path = GENDER_ICONS[gender]
+    return if name.nil?
+
+    tag.svg tag.path(d: path), class: "gender-icon #{name}", viewBox: '0 0 24 24', 'aria-hidden': true
   end
 
   # 만 나이

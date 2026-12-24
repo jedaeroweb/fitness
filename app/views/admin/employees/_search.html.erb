@@ -1,3 +1,4 @@
+<%# locals: url, keep(같이 보낼 값), fields(검색 항목) %>
 <% open = search_params.any? %>
 <article id="employee_people_search" class="card" data-controller="card-toggle">
   <button type="button" class="card-header d-flex align-items-center justify-content-between w-100 border-0 text-start text-body" aria-expanded="<%= open %>" aria-controls="employee_people_search_body"
@@ -6,8 +7,8 @@
     <i class="material-icons" aria-hidden="true" data-card-toggle-target="icon"><%= open ? 'keyboard_arrow_up' : 'keyboard_arrow_down' %></i>
   </button>
   <%= tag.div id: 'employee_people_search_body', class: 'card-body', hidden: !open, data: { card_toggle_target: 'body' } do %>
-    <%= form_with url: url_for(action: action_name, id: @admin.id, only_path: true), method: :get do %>
-      <% list_params.each do |key, value| %>
+    <%= form_with url: url, method: :get do %>
+      <% keep.each do |key, value| %>
         <%= hidden_field_tag key, value, id: nil %>
       <% end %>
       <div class="row">

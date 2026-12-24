@@ -1,5 +1,5 @@
 module Admin::EnrollsHelper
-  ENROLL_STATUS_COLORS = { using: 'success', expired: 'warning', reserved: 'info' }.freeze
+  ENROLL_STATUS_COLORS = { using: 'success', expired: 'warning', reserved: 'info', ended: 'secondary' }.freeze
 
   def enroll_status_badge(status)
     tag.span t("enrolls.statuses.#{status}"), class: "badge text-bg-#{ENROLL_STATUS_COLORS.fetch(status)}"

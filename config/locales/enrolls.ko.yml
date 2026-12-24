@@ -1,5 +1,6 @@
 ko:
   enrolls:
+    delete_confirm: '%{title} 수강을 삭제할까요? 수강과 주문이 완전히 지워지고 되돌릴 수 없습니다. 결제(정산) 기록은 남습니다.'
     period: '기간'
     course_info: '과목정보'
     enroll_info: '수강기본정보'
@@ -17,8 +18,12 @@ ko:
       using: '수강중'
       expired: '만료'
       reserved: '예약'
+      ended: '종료'
     messages:
       enrolled: '수강신청이 되었습니다'
+      ended: '수강을 종료했습니다'
+      deleted: '수강을 삭제했습니다'
+      not_ended: '아직 끝나지 않은 수강은 삭제할 수 없습니다. 먼저 종료해 주세요'
   activerecord:
     attributes:
       course:
@@ -43,8 +48,11 @@ ko:
           attributes:
             base:
               mix_mismatch: '결제값과 현금+카드 입력합이 일치하지 않습니다.'
+              invalid_refund: '환불금액을 확인하세요.'
+              already_ended: '이미 종료한 수강입니다'
             end_date:
               before_start_date: '은 시작일보다 빠를 수 없습니다'
+              invalid: '은 시작일부터 원래 종료일까지만 됩니다'
             quantity:
               in: '은 %{count} 사이로 입력하세요'
               multiple: '은 %{period} 단위로 입력하세요'

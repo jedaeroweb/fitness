@@ -30,9 +30,10 @@ zh-CN:
             base:
               mix_mismatch: 付款金额与现金+信用卡之和不一致。
               invalid_refund: 请确认退款金额。
+              already_ended: '该租用已经结束'
             end_date:
               before_start_date: 不能早于开始日期
-              invalid: 必须在开始日期与今天（已到期则为结束日期）之间
+              invalid: '必须在开始日期与原结束日期之间'
             quantity:
               in: 必须在 %{count} 之间
             locker:
@@ -67,6 +68,7 @@ zh-CN:
       reserved: 预约
       ended: '已结束'
     empty: '没有储物柜租用记录。'
+    delete_confirm: '要删除 %{title} 的租用吗？租用和订单将被彻底删除，无法恢复。付款（结算）记录会保留。'
     unavailable:
       using: 使用中
       breakdown: 故障
@@ -85,6 +87,8 @@ zh-CN:
       rented: 储物柜已租用
       moved: 储物柜租用已移动
       ended: 已结束租用
+      deleted: '租用已删除'
+      not_ended: '尚未结束的租用不能删除，请先结束'
       breakdown_added: 已登记为故障储物柜
       breakdown_removed: 已解除储物柜故障
     titles:

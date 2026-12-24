@@ -33,7 +33,7 @@ module Admin::ReservationsHelper
   def reservation_enroll_options(enrolls, reservation)
     options = enrolls.map do |enroll|
       text = [enroll.order.order_products.map { |line| line.product.title }.join(', '), t('reservations.remaining', count: enroll.remaining(except: reservation.id)), enroll.enroll_trainer&.admin&.name].compact.join(' · ')
-      text += " (#{t('enrolls.statuses.expired')})" if enroll.status == :expired
+      text += " (#{t("enrolls.statuses.#{enroll.status}")})" if enroll.over?
       [text, enroll.id, { data: { trainer_id: enroll.enroll_trainer&.admin_id } }]
     end
     options_for_select(options, reservation.enroll_id || enrolls.first&.id)

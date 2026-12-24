@@ -24,6 +24,7 @@ ko:
       reserved: '예약'
       ended: '종료'
     empty: '락커 대여 내역이 없습니다.'
+    delete_confirm: '%{title} 대여를 삭제할까요? 대여와 주문이 완전히 지워지고 되돌릴 수 없습니다. 결제(정산) 기록은 남습니다.'
     unavailable:
       using: '사용중인 락커'
       breakdown: '고장난 락커'
@@ -42,6 +43,8 @@ ko:
       rented: '락커가 대여되었습니다'
       moved: '락커대여 시설,번호가 이동되었습니다'
       ended: '종료처리 되었습니다'
+      deleted: '락커 대여를 삭제했습니다'
+      not_ended: '아직 끝나지 않은 대여는 삭제할 수 없습니다. 먼저 종료해 주세요'
       breakdown_added: '고장락커로 등록되었습니다'
       breakdown_removed: '고장락커가 해제되었습니다'
     titles:
@@ -115,9 +118,10 @@ ko:
             base:
               mix_mismatch: '결제값과 현금+카드 입력합이 일치하지 않습니다.'
               invalid_refund: '환불금액을 확인하세요.'
+              already_ended: '이미 종료한 대여입니다'
             end_date:
               before_start_date: '은 시작일보다 빠를 수 없습니다'
-              invalid: '은 시작일부터 오늘(이미 만료됐으면 종료일)까지만 됩니다'
+              invalid: '은 시작일부터 원래 종료일까지만 됩니다'
             quantity:
               in: '는 %{count} 사이로 입력하세요'
             locker:

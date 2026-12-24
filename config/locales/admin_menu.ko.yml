@@ -6,7 +6,7 @@ ko:
     settings: '설정'
     company: '회사정보'
     notices: '공지사항관리'
-    error_reports: '지점수정요청'
+    error_reports: '수정요청'
     counsel_requests: 'App 상담문의'
     user_stop_requests: 'App 휴회신청'
     branches: '지점관리'

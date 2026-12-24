@@ -140,7 +140,7 @@ zh-CN:
       - 五
       - 六
     formats:
-      default: ! '%Y-%m-%d'
+      default: ! '%Y-%-m-%-d'
       long: ! '%Y年%b%d日'
       short: ! '%b%d日'
     month_names:

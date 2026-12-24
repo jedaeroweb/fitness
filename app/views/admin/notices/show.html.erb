@@ -1,30 +1,13 @@
-<section id="show-notice" class="container">
-  <div class="row">
-    <h2 class="col-12"><%= t(:show_notice) %></h2>
-  </div>
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @notice.errors, :notice => notice, :alert => alert } %>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <h3 class="card-header"><%=@notice.title %></h3>
-        <div class="card-body">
-          <div>
-            <label><%= t(:content, scope: [:activerecord, :attributes, :notice_content]) %></label>
-            <p><%=@notice.notice_content.content %></p>
-          </div>
-        </div>
-      </div>
+<section id="show-notice" class="catalog catalog-form">
+  <%= link_to admin_notices_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:notice_list) %><% end %>
+  <article class="card info-card">
+    <div class="card-header">
+      <h2><i class="material-icons" aria-hidden="true">campaign</i><%= @notice.title %></h2>
+      <%= render 'tools', item: @notice %>
     </div>
-  </div>
-  <div class="row mt-3">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_notices_path, class: 'btn btn-secondary' %>
+    <div class="card-body">
+      <p class="message-text"><%= @notice.notice_content.content %></p>
+      <small class="text-body-secondary"><%= [@notice.admin&.name, get_dt_format(@notice.created_at)].compact.join(' · ') %></small>
     </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%= link_to t(:edit), edit_admin_notice_path(@notice), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_notice_path(@notice), class: 'btn btn-danger' %>
-    </div>
-  </div>
+  </article>
 </section>

@@ -1,7 +1,8 @@
 class Admin::LockerRentalsController < Admin::AdminController
   include Admin::MemberPicker
+  include Admin::SaleEnding
 
-  before_action :set_locker_rental, only: [:edit, :update, :move, :update_move, :finish, :update_finish]
+  before_action :set_locker_rental, only: [:edit, :update, :move, :update_move]
   before_action :set_lockers
   before_action :set_members, only: [:new, :create]
 
@@ -87,25 +88,16 @@ class Admin::LockerRentalsController < Admin::AdminController
     end
   end
 
-  # GET /locker_rentals/1/finish
-  def finish
-  end
-
-  # PATCH /locker_rentals/1/finish
-  def update_finish
-    if params[:insert_refund].present?
-      refund = LockerRental.payment_amounts(params[:payment_method], params[:price], params[:mix_cash], params[:mix_card])
-      refund = {} if refund.values.sum != params[:price].to_i
-    end
-
-    if @locker_rental.finish(end_on: Counsel.parse_date(params[:end_date]), refund: refund)
-      redirect_to board_path(@locker_rental), status: :see_other, notice: t('locker_rentals.messages.ended')
-    else
-      redirect_to board_path(@locker_rental), status: :see_other, alert: @locker_rental.errors.full_messages.to_sentence
-    end
-  end
-
   private
+
+  # 종료한 대여까지
+  def branch_sales
+    LockerRental.joins(:order).where(enable: true, orders: { enable: true, branch_id: session[:branch_id] })
+  end
+
+  def ended_path
+    params[:member].present? ? url_for_back : board_path(@sale)
+  end
 
   def branch_rentals
     LockerRental.for_branch(session[:branch_id])
@@ -152,7 +144,7 @@ class Admin::LockerRentalsController < Admin::AdminController
   end
 
   def board_path(rental)
-    return admin_locker_rentals_path(locker_id: rental.locker_id) if rental.ended_at && rental.no.nil?
+    return admin_locker_rentals_path(locker_id: rental.locker_id) if rental.ended? && rental.no.nil?
     return admin_locker_rentals_path(rental_id: rental.id) if rental.no.nil?
 
     admin_locker_rentals_path(locker_id: rental.locker_id, no: rental.no, anchor: "locker-#{rental.no}")

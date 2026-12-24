@@ -36,7 +36,7 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     assert rental.reload.finish(end_on: Date.current)
     get back
     assert_select '#locker_rental_list tbody tr', /3.*종료/m
-    assert_equal ['입력'], css_select('#locker_rental_list tbody a').map(&:text), '끝난 대여는 메모만 적을 수 있다'
+    assert_equal %w[입력 삭제], css_select('#locker_rental_list tbody a').map(&:text), '종료한 대여는 고칠 수 없다'
     get admin_home_locker_rentals_path(User.create!(branch: @branch, name: '다른회원'))
     assert_no_match '여자락커', css_select('#locker_rental_list').text
   end
@@ -206,7 +206,7 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
 
     patch finish_admin_locker_rental_path(reservation)
     assert_equal [first.end_date + 1, first.end_date + 30], reservation.reload.values_at(:start_date, :end_date)
-    assert reservation.ended_at
+    assert_equal :ended, reservation.status
   end
 
   test 'editing replaces the account and keeps the member' do
@@ -252,19 +252,19 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     rent(no: 1, start_date: Date.current - 10, end_date: Date.current + 20)
     rental = LockerRental.last
     get finish_admin_locker_rental_path(rental, popup: true)
-    assert_select '#rental_finish_form[data-payment-calculated-value="7000"]'
+    assert_select '#sale_finish_form[data-payment-calculated-value="7000"]'
 
-    [{ end_date: Date.tomorrow }, { end_date: Date.current - 11 }, { end_date: 'x' },
+    [{ end_date: Date.current + 21 }, { end_date: Date.current - 11 }, { end_date: 'x' },
      { end_date: Date.current, insert_refund: 1, price: 10_001, payment_method: 'cash' },
      { end_date: Date.current, insert_refund: 1, price: 0, payment_method: 'cash' },
      { end_date: Date.current, insert_refund: 1, price: 5_000, payment_method: 'mix', mix_cash: 1, mix_card: 2 }].each do |bad|
       assert_no_difference('Account.count') { patch finish_admin_locker_rental_path(rental), params: bad }
-      assert_nil rental.reload.ended_at, bad.inspect
+      assert_not rental.reload.ended?, bad.inspect
       assert flash[:alert].present?, bad.inspect
     end
 
     patch finish_admin_locker_rental_path(rental), params: { end_date: Date.current, insert_refund: 1, price: 7_000, payment_method: 'cash' }
-    assert_equal [Date.current, Date.current + 20], rental.reload.values_at(:end_date, :origin_end_date)
+    assert_equal [Date.current, Date.current + 20], rental.reload.then { |r| [r.end_date, r.order.order_end.origin_end_date] }
     refund = rental.order.accounts.find_by!(account_category_id: Account::REFUND)
     assert_equal [7_000, 0, [Payment::CASH]], [refund.account, refund.income, refund.payment_ids]
     follow_redirect!
@@ -277,13 +277,55 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     assert_response :redirect
   end
 
+  test 'a future end date only shortens the rental, also when its locker is broken' do
+    rent(no: 1)
+    rental = LockerRental.last
+    LockerBreakdown.create!(locker: @locker, no: 1)
+    assert_no_difference('OrderEnd.count') { patch finish_admin_locker_rental_path(rental), params: { end_date: Date.current + 3 } }
+    assert_equal [Date.current + 3, :using], rental.reload.then { |r| [r.end_date, r.status] }
+  end
+
   test 'expired rentals stay until they are finished' do
     rent(no: 1, start_date: Date.current - 40, end_date: Date.current - 10)
     get admin_locker_rentals_path(locker_id: @locker.id, no: 1, order: 'expired')
     assert_select '.locker-board > div:first-child #locker-1[data-status=expired]'
     assert_select '#locker_buttons a', text: '대여'
     patch finish_admin_locker_rental_path(LockerRental.last), params: { end_date: Date.current - 10 }
-    assert LockerRental.last.ended_at
+    assert_equal [:ended, Date.current - 10], LockerRental.last.then { |r| [r.status, r.end_date] }
+    get admin_locker_rentals_path(locker_id: @locker.id)
+    assert_select '#locker-1[data-status=await]'
+  end
+
+  test 'on the member page a rental is ended with a refund and then really deleted' do
+    rent(no: 1, price: 20_000, quantity: 2, content: '메모')
+    record = LockerRental.last
+    back = admin_home_locker_rentals_path(@member)
+    get back
+    assert_equal %w[수정 종료], buttons
+    assert_no_difference('LockerRental.count') { delete admin_locker_rental_path(record) }
+    assert_equal '아직 끝나지 않은 대여는 삭제할 수 없습니다. 먼저 종료해 주세요', flash[:alert]
+
+    get finish_admin_locker_rental_path(record, member: 1, popup: true)
+    assert_select '#sale_finish_form input[name=member]'
+    assert_difference({ 'Account.count' => 1, 'OrderEnd.count' => 1 }) do
+      patch finish_admin_locker_rental_path(record), headers: { referer: back }, params: { member: 1, end_date: Date.current, insert_refund: 1, price: 20_000, payment_method: 'card' }
+    end
+    assert_redirected_to back
+    patch finish_admin_locker_rental_path(record), params: { end_date: Date.current }
+    assert_equal '이미 종료한 대여입니다', flash[:alert]
+
+    # 기간만 지난 대여는 종료하지 않아도 지울 수 있고, 지우면 번호가 빈다.
+    rent(no: 2, start_date: Date.current - 40, end_date: Date.current - 10)
+    get back
+    assert_equal %w[삭제 수정 삭제], buttons
+    delete admin_locker_rental_path(LockerRental.last)
+    get admin_locker_rentals_path(locker_id: @locker.id)
+    assert_select '.locker-board [data-status=await]', 5
+
+    assert_difference({ 'LockerRental.count' => -1, 'Order.count' => -1, 'OrderEnd.count' => -1, 'OrderContent.count' => -1, 'Account.count' => 0 }) { delete admin_locker_rental_path(record) }
+    assert_redirected_to back
+    get admin_accounts_path
+    assert_select 'td', text: /-20,000/
   end
 
   test 'breakdowns block a number until removed' do
@@ -309,16 +351,26 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     patch finish_admin_locker_rental_path(rental), params: { end_date: Date.current }
     assert_response :forbidden
 
+    delete admin_locker_rental_path(rental)
+    assert_response :forbidden
+    log_in create_admin(@branch, email: 'so@example.com', role: 'sub_operator')
+    get admin_home_locker_rentals_path(@member)
+    assert_equal %w[수정 종료], buttons
+    delete admin_locker_rental_path(rental)
+    assert_response :forbidden
+
     log_in create_admin(create_branch('b2'), email: 'b2@example.com')
-    [[:get, edit_admin_locker_rental_path(rental)], [:patch, move_admin_locker_rental_path(rental)], [:patch, finish_admin_locker_rental_path(rental)],
+    [[:delete, admin_locker_rental_path(rental)], [:get, edit_admin_locker_rental_path(rental)], [:patch, move_admin_locker_rental_path(rental)], [:patch, finish_admin_locker_rental_path(rental)],
      [:get, available_admin_locker_rentals_path(locker_id: @locker.id)], [:get, new_admin_locker_breakdown_path(locker_id: @locker.id, no: 1)]].each do |verb, path|
       send(verb, path)
       assert_response :not_found, path
     end
-    assert_nil rental.reload.ended_at
+    assert_not rental.reload.ended?
   end
 
   private
+
+  def buttons = css_select('#locker_rental_list td:last-child .btn').map(&:text)
 
   def log_in(user)
     delete destroy_user_session_path

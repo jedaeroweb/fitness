@@ -64,12 +64,6 @@ class Enroll < ApplicationRecord
     (order.sell_price.fdiv(quantity) * trainer.commission_rate / 100).round
   end
 
-  def status
-    return :expired if end_date < Date.current
-
-    start_date > Date.current ? :reserved : :using
-  end
-
   # 시작일부터 기간만큼 지난 종료일
   def period_end
     case period_unit
@@ -90,6 +84,11 @@ class Enroll < ApplicationRecord
   end
 
   private
+
+  # 횟수로 판 것은 남은 횟수로 센다.
+  def refund_units
+    counted? ? [quantity, remaining] : super
+  end
 
   def sold_product
     persisted? ? order.order_products.first&.product : course&.product

@@ -117,7 +117,7 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
     assert_redirected_to admin_locker_path(@locker)
     follow_redirect!
     assert_select '.alert', /대여 중인 회원이 있어서/
-    rental.update!(ended_at: Time.current)
+    assert rental.finish(end_on: Date.current)
     delete admin_locker_path(@locker)
     assert_redirected_to admin_lockers_path
     assert_equal @locker, rental.reload.locker
@@ -295,7 +295,7 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
     patch move_admin_locker_rental_path(rental), params: { locker_id: locker.id, no: 3 }
     assert_equal second, rental.reload.locker
 
-    rental.update!(ended_at: Time.current)
+    assert rental.finish(end_on: Date.current)
     second.update!(enable: false)
     get admin_locker_rentals_path
     assert_select '#locker_rentals .card-body', /사용 중인 락커가 없습니다/

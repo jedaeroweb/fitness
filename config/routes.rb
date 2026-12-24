@@ -123,8 +123,13 @@ Rails.application.routes.draw do
     resources :sports_wears, concerns: :movable
     resources :orders
     resources :searches
-    resources :enrolls, except: [:show, :destroy]
-    resources :locker_rentals, except: [:show, :destroy] do
+    resources :enrolls, except: [:show] do
+      member do
+        get :finish
+        patch :finish, action: :update_finish
+      end
+    end
+    resources :locker_rentals, except: [:show] do
       get :available, on: :collection
       member do
         get :move
@@ -156,14 +161,19 @@ Rails.application.routes.draw do
     resources :roles, except: [:show]
     resource :permissions, only: [:show, :update, :destroy]
 
+    # 수정요청
+    resources :error_reports, only: [:index, :show, :new, :create]
+
+    # FC 미지정 회원
+    resources :no_fcs, only: [:index]
+    patch 'no_fcs', to: 'no_fcs#update'
+
     # 관리자메뉴. 아직 경로만 있고 컨트롤러는 없다.
-    resources :error_reports
     resources :counsel_requests
     resources :user_stop_requests
     resources :centers
     resources :order_block_excels
     resources :enroll_pts
-    resources :no_fcs
     resources :order_edit_logs
     resources :account_edit_logs
   end

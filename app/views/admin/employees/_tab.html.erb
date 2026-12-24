@@ -7,7 +7,7 @@
     <%= render 'admin/employees/aside' %>
     <div class="col-12 col-xl-8 col-xxl-9 user_sub">
       <%= render 'admin/admins/nav' %>
-      <%= render 'search', fields: fields %>
+      <%= render 'search', url: url_for(action: tab, id: @admin.id, only_path: true), keep: list_params, fields: fields %>
       <article class="card mt-3">
         <div class="card-body">
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
@@ -15,7 +15,7 @@
             <p class="summary mb-0"><%= raw t("employees.there_are_n_#{tab}", count: number_with_delimiter(@people_count)) %></p>
           </div>
           <%= form_with url: url_for(action: "change_#{tab}", id: @admin.id, only_path: true), method: :patch, id: 'change_people_form',
-                        data: { controller: 'people-select', people_select_total_value: @people_count, people_select_per_page_value: Admin::EmployeesController::PER_PAGE } do %>
+                        data: { controller: 'people-select', people_select_total_value: @people_count, people_select_per_page_value: Admin::PeopleSelection::PER_PAGE } do %>
             <% search_params.merge(list_params).each do |key, value| %>
               <%= hidden_field_tag key, value, id: nil %>
             <% end %>
@@ -24,7 +24,8 @@
               <%= paginate @people, param_name: :list_page %>
             <% end %>
             <% if @people_count.positive? && can?(:update, tab == 'users' ? User : Counsel) %>
-              <%= render 'change_fields' %>
+              <%= render 'change_fields', button: t('employees.change'),
+                         options: [[t('employees.set_to_none'), 0]] + other_fcs.map { |fc| [t('employees.change_to', name: fc.name), fc.id] } %>
             <% end %>
           <% end %>
         </div>

@@ -34,6 +34,11 @@ class AdminAbility
     # 회사정보와 역할, 권한은 최고관리자만 고친다.
     cannot :manage, [Company, Role, Permission] unless admin.role.super?
 
+    # 수정요청은 누구나 보내고 최고관리자만 본다.
+    cannot :manage, ErrorReport
+    can :create, ErrorReport
+    can :read, ErrorReport if admin.role.super?
+
     # 왼쪽 "설정" 메뉴의 화면
     cannot :manage, [Branch, Job, VisitRoute] unless admin.settings_manager?
 

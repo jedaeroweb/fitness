@@ -1,6 +1,7 @@
 zh-CN:
   sales:
     pick_again: 重新选择
+    end_date_changed: '结束日期已改为 %{date}'
     date: 交易日期
     category: 分类
     user: 会员

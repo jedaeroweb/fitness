@@ -1,5 +1,6 @@
 class Admin::EnrollsController < Admin::AdminController
   include Admin::MemberPicker
+  include Admin::SaleEnding
 
   before_action :set_enroll, only: [:edit, :update]
   before_action :set_members, only: [:new, :create]
@@ -9,7 +10,7 @@ class Admin::EnrollsController < Admin::AdminController
   def index
     set_categories
     scope = @category ? branch_enrolls.in_category(@category == 'none' ? nil : @category) : branch_enrolls
-    @enrolls = scope.preload(:enroll_trainer, order: [:user, { order_products: :product }]).order(id: :desc).page(params[:page]).per(10)
+    @enrolls = scope.preload(:enroll_trainer, order: [:user, :order_end, { order_products: :product }]).order(id: :desc).page(params[:page]).per(10)
     @enroll_count = @enrolls.total_count
   end
 
@@ -67,6 +68,14 @@ class Admin::EnrollsController < Admin::AdminController
     @enroll.course.product.product_category_id || 'none' if @category
   end
 
+  def branch_sales
+    branch_enrolls
+  end
+
+  def ended_path
+    url_for_back
+  end
+
   def branch_enrolls
     Enroll.for_branch(session[:branch_id])
   end
@@ -84,7 +93,7 @@ class Admin::EnrollsController < Admin::AdminController
   end
 
   def set_enroll
-    @enroll = branch_enrolls.readonly(false).find(params[:id])
+    @enroll = branch_enrolls.not_ended.readonly(false).find(params[:id])
   end
 
   def set_options

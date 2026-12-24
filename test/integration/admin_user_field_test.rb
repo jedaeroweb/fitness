@@ -63,6 +63,7 @@ class AdminUserFieldTest < ActionDispatch::IntegrationTest
     end
     get admin_user_path(@member)
     assert_select '#user_additional_info .inline-button', 3
+    assert_select '.info-list > #user_additional_info + #field_registration_date', 1
     @member.reload
     assert_equal ['박회원', '01012345678', Date.new(1990, 5, 6), Date.new(2026, 1, 2), 'A-7'], [@member.name, @member.phone, @member.birthday, @member.registration_date, @member.user_unique_number.unique_number]
     assert_equal [route, job, '제대로', 1, 1], [@member.user_additional.visit_route, @member.user_additional.job, @member.user_additional.company, route.reload.user_additionals_count, job.reload.user_additionals_count]
@@ -76,14 +77,21 @@ class AdminUserFieldTest < ActionDispatch::IntegrationTest
 
   test 'the gender is chosen on the card and on the form, and can be left empty' do
     get admin_user_path(@member)
+    # 자기 칸을 쓰지 않고 이름 옆에 붙는다.
+    assert_equal %w[field_name field_gender], css_select('#user_info_card .name-fields > div').map { |item| item['id'] }
+    assert_select '#user_info_card .info-list > #field_gender', 0
     assert_equal %w[남 여], css_select('#field_gender .dropdown-item span').map(&:text)
     assert_select '#field_gender .inline-button.empty', /성별 선택/
+    assert_select '.gender-icon', 2
+    %w[male female].each { |name| assert_select "#field_gender .dropdown-item svg.#{name}", 1 }
     { 'false' => [false, '여'], 'true' => [true, '남'] }.each do |value, (saved, shown)|
       charge 'gender', value
       assert_response :success
       assert_match(/target="field_gender".*<span>#{shown}<\/span>/m, response.body)
       assert_match(/target="user_profile_info".*#{shown}/m, response.body)
       assert_equal saved, @member.reload.gender
+      get admin_user_path(@member)
+      ['#field_gender_button', '#user_profile_info'].each { |place| assert_select "#{place} svg.gender-icon.#{saved ? 'male' : 'female'}", 1 }
     end
     charge 'gender', 'x'
     assert_response :not_found
@@ -124,10 +132,13 @@ class AdminUserFieldTest < ActionDispatch::IntegrationTest
 
   test 'readers and deleted members show only the name' do
     @member.change_charge('fc', @fc)
+    @member.update!(gender: false)
     @me.admin.role_admin.update!(role: Role.create!(role: 'reader', title: 'r'))
     get admin_user_path(@member)
     assert_select '.inline-button', 0
     assert_select '.info-list dd', '상담일'
+    assert_equal %w[김회원 여], css_select('.name-fields dd').map(&:text)
+    assert_select '.name-fields dd svg.gender-icon.female', 1
     charge 'fc', ''
     assert_response :forbidden
     assert @member.reload.user_fc

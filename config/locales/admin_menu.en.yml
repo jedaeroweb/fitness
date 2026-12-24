@@ -6,7 +6,7 @@ en:
     settings: Settings
     company: 'Company'
     notices: Notices
-    error_reports: Branch change requests
+    error_reports: Change requests
     counsel_requests: App enquiries
     user_stop_requests: App pause requests
     branches: Branches

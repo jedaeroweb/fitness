@@ -1,11 +1,11 @@
 <%
-  # 추가정보는 아래쪽 막대를 눌러 접고 편다. 상태는 쿠키에 적어 두고 다음 회원에서도 그대로 쓴다.
+  # 추가정보는 아래쪽 막대를 눌러 등록일 앞에 펴고 접는다. 상태는 쿠키에 적어 두고 다음 회원에서도 그대로 쓴다.
   additional = @user.user_additional
   # 고칠 수 있으면 비어 있어도 채울 수 있게 보여준다.
   has_additional_info = member_editable?(@user) || additional.present? && (additional.visit_route_id.present? || additional.job_id.present? || additional.company.present?)
   show_additional_info = has_additional_info && cookies[:user_additional_open] == '1'
 %>
-<%= tag.article id: 'user_info_card', class: 'card info-card', data: ({ controller: 'card-toggle', card_toggle_cookie_value: 'user_additional_open' } if has_additional_info) do %>
+<%= tag.article id: 'user_info_card', class: 'card info-card', data: ({ controller: 'card-toggle', card_toggle_cookie_value: 'user_additional_open', card_toggle_highlight_value: true } if has_additional_info) do %>
   <div class="card-header">
     <h3><i class="material-icons" aria-hidden="true">person</i><%= t(:user_info) %><% unless @user.enable? %><span class="badge deleted"><%= t('people.deleted') %></span><% end %></h3>
     <% if @user.enable? && can?(:update, @user) %>
@@ -19,16 +19,19 @@
   </div>
   <div class="card-body">
     <dl class="info-list">
-      <% %w[name unique_number phone birthday gender fc trainer registration_date].each do |key| %>
+      <%# 성별은 왼쪽 사진 카드처럼 이름 옆에 붙인다. %>
+      <div class="name-fields"><% %w[name gender].each do |key| %><%= render 'admin/users/field', user: @user, key: key %><% end %></div>
+      <% %w[unique_number phone birthday fc trainer].each do |key| %>
         <% next if key == 'unique_number' && !@current_branch_setting.use_unique_number %>
         <%= render 'admin/users/field', user: @user, key: key %>
       <% end %>
-    </dl>
-    <% if has_additional_info %>
-      <%= tag.dl id: 'user_additional_info', class: 'info-list', hidden: !show_additional_info, data: { card_toggle_target: 'body' } do %>
-        <% %w[visit_route job company].each do |key| %><%= render 'admin/users/field', user: @user, key: key %><% end %>
+      <% if has_additional_info %>
+        <%= tag.div id: 'user_additional_info', class: 'info-extra', hidden: !show_additional_info, data: { card_toggle_target: 'body' } do %>
+          <% %w[visit_route job company].each do |key| %><%= render 'admin/users/field', user: @user, key: key %><% end %>
+        <% end %>
       <% end %>
-    <% end %>
+      <%= render 'admin/users/field', user: @user, key: 'registration_date' %>
+    </dl>
   </div>
   <% if has_additional_info %>
     <button type="button" class="card-footer card-more" title="<%= t('people.additional_info') %>" aria-label="<%= t('people.additional_info') %>" aria-expanded="<%= show_additional_info %>"

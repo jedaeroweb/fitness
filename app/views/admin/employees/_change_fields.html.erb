@@ -1,13 +1,14 @@
+<%# locals: options(고를 FC), button %>
 <div class="row align-items-end mt-3">
   <div class="col-12 col-lg-5 form-group">
     <label for="change_fc_id">
       <span data-people-select-target="none"><%= t('employees.select_people') %></span>
       <span data-people-select-target="some" hidden><%= raw t('employees.selected_people', count: tag.span(0, data: { people_select_target: 'count' })) %></span>
     </label>
-    <%= select_tag :change_fc_id, options_for_select([[t('employees.set_to_none'), 0]] + other_fcs.map { |fc| [t('employees.change_to', name: fc.name), fc.id] }), class: 'form-select' %>
+    <%= select_tag :change_fc_id, options_for_select(options), class: 'form-select', required: true %>
   </div>
   <div class="col-12 col-lg-7 form-group d-flex justify-content-lg-end align-items-center gap-3">
-    <% if @people_count > Admin::EmployeesController::PER_PAGE %>
+    <% if @people_count > Admin::PeopleSelection::PER_PAGE %>
       <%= select_tag nil, options_for_select([[t('employees.pages.none'), ''], [t('employees.pages.odd'), 'odd'], [t('employees.pages.even'), 'even']]),
                      id: 'select_pages', class: 'form-select w-auto', autocomplete: 'off', 'aria-label': t('employees.pages.label'),
                      data: { people_select_target: 'pages', action: 'people-select#choosePages' } %>
@@ -19,6 +20,6 @@
   </div>
   <div class="col-12">
     <div data-people-select-target="fields"></div>
-    <%= submit_tag t('employees.change'), name: nil, class: 'btn btn-primary', disabled: true, data: { people_select_target: 'submit', disable_with: nil } %>
+    <%= submit_tag button, name: nil, class: 'btn btn-primary', disabled: true, data: { people_select_target: 'submit', disable_with: nil } %>
   </div>
 </div>

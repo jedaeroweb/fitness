@@ -1,5 +1,6 @@
 en:
   enrolls:
+    delete_confirm: 'Delete %{title}? The enrollment and its order are erased for good and cannot be restored. Payment records are kept.'
     period: Period
     course_info: Course
     enroll_info: Enrollment
@@ -17,8 +18,12 @@ en:
       using: Active
       expired: Expired
       reserved: Reserved
+      ended: Ended
     messages:
       enrolled: Enrollment completed
+      ended: 'The enrollment has been ended'
+      deleted: 'The enrollment has been deleted'
+      not_ended: 'An enrollment that has not ended cannot be deleted. End it first'
   activerecord:
     attributes:
       course:
@@ -43,8 +48,11 @@ en:
           attributes:
             base:
               mix_mismatch: The payment does not match the sum of cash and card.
+              invalid_refund: 'Please check the refund amount.'
+              already_ended: 'This enrollment has already ended'
             end_date:
               before_start_date: cannot be before the start date
+              invalid: 'must be between the start date and the original end date'
             quantity:
               in: must be in %{count}
               multiple: must be a multiple of %{period}

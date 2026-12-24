@@ -75,7 +75,7 @@ class AccessController < ApplicationRecord
 
     today = Date.current
     Enroll.for_branch(branch_id).where(orders: { user_id: user.id }).where.not(period_type_id: Course::COUNT)
-          .where(start_date: ..today, end_date: today..).order(end_date: :desc).first
+          .where(start_date: ..today).open_on(today).order(end_date: :desc).first
   end
 
   def record_result

@@ -1,4 +1,4 @@
-<%# 회원의 락커 대여 내역. 끝난 대여는 고칠 수 없다. locals: rentals %>
+<%# 회원의 락커 대여 내역. locals: rentals %>
 <div class="table-responsive">
   <table id="locker_rental_list" class="table table-hover align-middle mb-0">
     <thead class="thead-default">
@@ -9,7 +9,7 @@
       <th><%= t('enrolls.status') %></th>
       <th class="text-end"><%= LockerRental.human_attribute_name(:price) %></th>
       <th class="text-center"><%= t(:memo) %></th>
-      <% if can?(:update, LockerRental) %><th class="text-center"><%= t(:manage) %></th><% end %>
+      <% if can?(:update, LockerRental) || can?(:destroy, LockerRental) %><th class="text-center"><%= t(:manage) %></th><% end %>
     </tr>
     </thead>
     <tbody>
@@ -25,9 +25,7 @@
         <td><span class="badge text-bg-<%= locker_status_color(rental.status) %>"><%= t("locker_rentals.statuses.#{rental.status}") %></span></td>
         <td class="text-end text-nowrap"><%= locker_price(rental.order.sell_price) %></td>
         <td class="text-center text-nowrap"><%= render 'admin/order_contents/button', order: rental.order %></td>
-        <% if can?(:update, LockerRental) %>
-          <td class="text-center"><%= link_to t(:edit), edit_admin_locker_rental_path(rental, member: 1), class: 'btn btn-sm btn-secondary' unless ended %></td>
-        <% end %>
+        <%= render 'admin/sales/manage', sale: rental, member: 1 if can?(:update, LockerRental) || can?(:destroy, LockerRental) %>
       </tr>
     <% end %>
     </tbody>

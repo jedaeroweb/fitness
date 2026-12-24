@@ -9,7 +9,7 @@ class Admin::NoticesController < Admin::AdminController
     condition = { branch_id: session[:branch_id], enable: true }
 
     @notice_count = Notice.where(condition).count
-    @notices = Notice.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @notices = Notice.where(condition).preload(:admin, :notice_content).page(params[:page]).per(params[:per_page]).order('id desc')
 
     respond_to do |format|
       format.html # index.html.erb
@@ -35,14 +35,14 @@ class Admin::NoticesController < Admin::AdminController
   # POST /notices
   # POST /notices.json
   def create
-    @notice = Notice.new(notice_params)
+    @notice = Notice.new(notice_params.merge(admin_id: current_admin.id))
 
     respond_to do |format|
       if @notice.save
         format.html { redirect_to [:admin, @notice], notice: t(:message_success_create) }
         format.json { render :show, status: :created, location: @notice }
       else
-        format.html { render action: 'new' }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @notice.errors, status: :unprocessable_entity }
       end
     end
@@ -56,7 +56,7 @@ class Admin::NoticesController < Admin::AdminController
         format.html { redirect_to [:admin, @notice], notice: t(:message_success_update) }
         format.json { render :show, status: :ok, location: @notice }
       else
-        format.html { render action: 'edit' }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @notice.errors, status: :unprocessable_entity }
       end
     end
@@ -67,7 +67,7 @@ class Admin::NoticesController < Admin::AdminController
   def destroy
     @notice.destroy
     respond_to do |format|
-      format.html { redirect_to admin_notices_url }
+      format.html { redirect_to admin_notices_url, status: :see_other, notice: t(:message_success_delete) }
       format.json { head :no_content }
     end
   end
@@ -76,11 +76,11 @@ class Admin::NoticesController < Admin::AdminController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_notice
-    @notice = Notice.find(params[:id])
+    @notice = Notice.where(branch_id: session[:branch_id], enable: true).find(params[:id])
   end
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def notice_params
-    params.require(:notice).permit(:title, :enable, notice_content_attributes: [:content]).merge(admin_id: session[:admin_id], branch_id: session[:branch_id])
+    params.require(:notice).permit(:title, :enable, notice_content_attributes: [:content]).merge(branch_id: session[:branch_id])
   end
 end

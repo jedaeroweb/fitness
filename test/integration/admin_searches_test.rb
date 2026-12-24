@@ -26,6 +26,7 @@ class AdminSearchesTest < ActionDispatch::IntegrationTest
     assert_select '#search_count', '1명'
     assert_select '.translation_missing', 0
     assert_match(/헬스\s*예약.*₩?6,000/m, row(@kim))
+    assert_select 'small svg.gender-icon.female', 1
     # 종료일이 더 중요하므로 크게 보여준다.
     assert_select '#search_list td strong', (Date.current + 40).to_s
     assert_select '#search_list td small', "#{Date.current + 10} ~"

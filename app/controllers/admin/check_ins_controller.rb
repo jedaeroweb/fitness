@@ -99,7 +99,7 @@ class Admin::CheckInsController < Admin::AdminController
     @more_candidates = found.size > CANDIDATES
     @candidates = found.first(CANDIDATES)
     @entered_at = branch_check_ins.where(user_id: @candidates, in_time: @date.all_day).group(:user_id).maximum(:in_time)
-    @enrolled_ids = Enroll.for_branch(session[:branch_id]).where(orders: { user_id: @candidates }, start_date: ..@date, end_date: @date..).distinct.pluck('orders.user_id')
+    @enrolled_ids = Enroll.for_branch(session[:branch_id]).where(orders: { user_id: @candidates }, start_date: ..@date).open_on(@date).distinct.pluck('orders.user_id')
   end
 
   # 고른 출입기록의 회원정보, 끝나지 않은 수강, 쓰고 있는 락커
@@ -111,9 +111,10 @@ class Admin::CheckInsController < Admin::AdminController
     @total_count = history.count
     @previous_time = history.where(in_time: ...@check_in.in_time).maximum(:in_time)
     enrolls = Enroll.for_branch(session[:branch_id]).where(orders: { user_id: @member.id })
-    @enrolls = enrolls.where(end_date: Date.current..).preload(enroll_trainer: :admin, order: { order_products: :product }).order(:start_date, :id).to_a
-    @last_enroll_end = enrolls.maximum(:end_date) if @enrolls.empty?
-    @rentals = LockerRental.for_branch(session[:branch_id]).where(orders: { user_id: @member.id }).preload(locker: :product).order(:end_date, :id).to_a
+    @enrolls = enrolls.open_on(Date.current).preload(enroll_trainer: :admin, order: [:order_end, { order_products: :product }]).order(:start_date, :id).to_a
+    # 시작하기 전에 취소한 수강은 뺀다.
+    @last_enroll_end = enrolls.where(end_date: ..Date.current).maximum(:end_date) if @enrolls.empty?
+    @rentals = LockerRental.for_branch(session[:branch_id]).where(orders: { user_id: @member.id }).preload(locker: :product, order: :order_end).order(:end_date, :id).to_a
   end
 
   # Use callbacks to share common setup or constraints between actions.

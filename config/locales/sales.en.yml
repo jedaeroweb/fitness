@@ -1,6 +1,7 @@
 en:
   sales:
     pick_again: Select again
+    end_date_changed: 'The end date has been changed to %{date}'
     date: Transaction date
     category: Category
     user: Member

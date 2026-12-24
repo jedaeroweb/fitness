@@ -63,6 +63,12 @@ class LocalesTest < ActionDispatch::IntegrationTest
     assert_select '.site-header .logo', /제대로웹 헬스/
   end
 
+  test 'the default date has no leading zeros' do
+    assert_equal '2027년 1월 5일 (화) 09:30', I18n.l(Time.zone.local(2027, 1, 5, 9, 30), format: :check_in, locale: :ko)
+    dates = { ko: '2027년 1월 5일', en: '2027-1-5', 'zh-CN': '2027-1-5' }
+    assert_equal dates, dates.to_h { |locale, _| [locale, I18n.l(Date.new(2027, 1, 5), locale: locale)] }
+  end
+
   private
 
   def flatten(hash, prefix = '')
@@ -92,6 +98,7 @@ class LocalesTest < ActionDispatch::IntegrationTest
     assert LockerRental.new(**sale, locker_id: locker.id, no: 1).save_sale(@branch.id)
     CheckIn.create!(branch: @branch, user: member, in_time: Time.current)
     UserContent.create!(user: member, content: 'memo')
+    ErrorReport.create!(branch: @branch, admin: user.admin, title: 'Phone', content: 'Wrong number')
     Enroll.last.order.create_order_content!(content: 'memo')
     post user_session_path, params: { user: { email: user.email, password: PASSWORD } }
     @ids = { 'user' => member.id, 'admin' => user.admin.id, 'employee' => user.admin.id }
