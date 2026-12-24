@@ -76,10 +76,10 @@ class AdminGroupMembersSystemTest < ApplicationSystemTestCase
     visit admin_root_path
     assert_selector '.people-list-header', text: 'VIP 1명'
     click_link '비소속'
-    assert_selector '.people-list-header', text: '비소속 2명'
+    assert_selector '.people-list-header', text: '비소속 1명'
     shot 'tabs_none'
     click_link '전체'
-    assert_selector '.people-list-header', text: '회원 3명'
+    assert_selector '.people-list-header', text: '회원 2명'
   end
 
   test 'the switch of the branch list is saved at once' do

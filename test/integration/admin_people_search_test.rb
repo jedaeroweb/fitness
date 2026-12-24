@@ -37,11 +37,34 @@ class AdminPeopleSearchTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'employees are not listed as members until they are deleted' do
+    User.create!(branch: @branch, name: '일반회원')
+    staff = create_admin(@branch, email: 'staff@example.com')
+    staff.update!(name: '직원계정')
+    [admin_root_path, admin_users_path, admin_searches_path].each do |path|
+      get path
+      assert_match '일반회원', response.body
+      assert_no_match(/직원계정/, response.body, path)
+    end
+    get admin_root_path(search_word: '직원계정')
+    assert_empty names('#user-list')
+
+    # 삭제된 직원의 계정은 회원 목록에서 지울 수 있게 다시 나온다.
+    staff.admin.soft_delete
+    get admin_root_path
+    assert_includes names('#user-list'), '직원계정'
+
+    # 회원이 한 명도 없어도 화면이 열린다.
+    User.members.where(branch: @branch).update_all(enable: false)
+    [admin_root_path, admin_searches_path].each { |path| get(path) && assert_response(:success, path) }
+    assert_empty User.members.where(branch: @branch, enable: true)
+  end
+
   test 'shows only the members in my charge, by duty, and remembers it per account' do
     mine, taught, = %w[담당 강습 남].map { |name| User.create!(branch: @branch, name: name) }
     UserFc.create!(user: mine, admin: @me.admin)
     UserTrainer.create!(user: taught, admin: @me.admin)
-    everyone = User.where(branch: @branch).count
+    everyone = User.members.where(branch: @branch).count
     cookies["only_my_users_#{@me.admin.id}"] = '1'
     get admin_root_path
     assert_select '#people_search_mine', 0

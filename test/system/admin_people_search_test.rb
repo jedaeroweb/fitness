@@ -36,7 +36,7 @@ class AdminPeopleSearchSystemTest < ApplicationSystemTestCase
     assert_checked_field '내 회원만 보기'
     assert_selector '.people-list-header', text: '내 회원 1명'
     uncheck '내 회원만 보기'
-    assert_selector '.people-list-header', text: '회원 3명'
+    assert_selector '.people-list-header', text: '회원 2명'
     refresh
     assert_unchecked_field '내 회원만 보기'
     check '내 회원만 보기'

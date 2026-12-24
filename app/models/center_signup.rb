@@ -11,11 +11,13 @@ class CenterSignup
   attribute :plan, :string, default: 'free'
 
   attr_reader :user
+  # SNS로 가입하면 { 'provider', 'uid' }. 비밀번호 없이 SNS로만 로그인한다.
+  attr_accessor :oauth
 
   validates :center, presence: true, length: { maximum: 60 }
   validates :email, presence: true, length: { maximum: 60 }
   # 빈 비밀번호는 has_secure_password가 조용히 무시하므로 직접 막는다.
-  validates :password, presence: true
+  validates :password, presence: true, unless: :oauth
   validates :plan, inclusion: { in: ServiceLevel::PLANS.values }
   validate :user_valid
 
@@ -29,8 +31,9 @@ class CenterSignup
 
     ApplicationRecord.transaction do
       user.save!
-      admin = Admin.create!(branch: user.branch, name: name, role_admin_attributes: { role: Role.find_by!(role: 'super_administrator') })
+      admin = Admin.create!(branch: user.branch, name: name, role_admin_attributes: { role: Role.find_by!(role: 'super_administrator', company_id: nil) })
       UserAdmin.create!(user: user, admin: admin)
+      UserAuthentication.link!(user, oauth['provider'], oauth['uid']) if oauth
     end
     user.reload
     true
@@ -46,7 +49,7 @@ class CenterSignup
     company = Company.new(title: center, service_level_id: ServiceLevel::FREE_ID,
                           requested_service_level_id: (ServiceLevel::PLANS.key(plan) if paid_plan?))
     branch = Branch.new(title: center, company: company).tap(&:build_default_setting)
-    @user = User.new(branch: branch, name: name, email: email, password: password)
+    @user = User.new(branch: branch, name: name, email: email, password: (password unless oauth))
   end
 
   def user_valid

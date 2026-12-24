@@ -7,9 +7,9 @@ class Admin::SearchesController < Admin::AdminController
   helper_method :search_params, :searched?
 
   # GET /searches
-  # 아직 조건으로 거르지 않고 지점의 모든 회원을 보여준다.
+  # 아직 조건으로 거르지 않고 직원을 뺀 지점의 모든 회원을 보여준다.
   def index
-    @users = User.where(branch_id: session[:branch_id], enable: true)
+    @users = User.members.where(branch_id: session[:branch_id], enable: true)
                  .preload(:user_picture, user_fc: :admin, user_trainer: :admin).order(id: :desc).page(params[:page]).per(PER_PAGE)
     @user_count = @users.total_count
     @sales = MemberSales.new(session[:branch_id], @users)

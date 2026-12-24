@@ -29,7 +29,8 @@ module Admin::PeopleHelper
     value = field.value
     case value
     when Date then get_dt_format(value)
-    when ApplicationRecord then member_option_text(value)
+    when ApplicationRecord, EmployeeField::Choice then member_option_text(value)
+    when Float then "#{body_number(value)}%" # 수당
     else field.key == 'phone' ? add_hyphen(value.presence) : value.presence
     end
   end
@@ -51,6 +52,11 @@ module Admin::PeopleHelper
         tag.i(icon, class: 'material-icons', 'aria-hidden': true) + tag.span(label)
       end
     end
+  end
+
+  # 회원 화면의 탭을 볼 수 있는지
+  def can_read_tab?(name)
+    can?(:read, Admin::HomeController::TABS.fetch(name).constantize)
   end
 
   # 키, 몸무게. 175.0 은 175 로 보여준다.

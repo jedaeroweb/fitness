@@ -24,6 +24,7 @@ class Users::PasswordsController < ApplicationController
 
     if @user.errors.empty? && @user.update(attributes)
       @user.sessions.destroy_all
+      flash[:email_login] = true
       redirect_to new_user_session_path, notice: t('auth.passwords.updated'), status: :see_other
     else
       render :edit, status: :unprocessable_entity

@@ -2,15 +2,15 @@
 <nav class="sub-nav person-tabs" aria-label="<%= t(:user_detail) %>">
   <ul>
     <%= person_tab 'person', t(:default_info), admin_user_path(@user, list_params), 'index', 'show', 'edit', 'update' %>
-    <%= person_tab 'fitness_center', model[:enroll], admin_home_enrolls_path(@user, list_params), 'enrolls' %>
-    <%= person_tab 'pause_circle_outline', t(:stop_order), admin_home_stops_path(@user, list_params), 'stops' %>
-    <%= person_tab 'lock', model[:locker_rental], admin_home_locker_rentals_path(@user, list_params), 'locker_rentals' %>
-    <%= person_tab 'checkroom', model[:sports_wear_rental], admin_home_sports_wear_rentals_path(@user, list_params), 'sports_wear_rentals' %>
-    <%= person_tab 'meeting_room', model[:check_in], admin_home_check_ins_path(@user, list_params), 'check_ins' %>
-    <%= person_tab 'payments', model[:account], admin_home_accounts_path(@user, list_params), 'accounts' %>
-    <%= person_tab 'monitor_weight', t(:body_index), admin_home_body_indexes_path(@user, list_params), 'body_indexes' %>
-    <%= person_tab 'sticky_note_2', t(:memo), admin_home_memos_path(@user, list_params), 'memos' %>
-    <%= person_tab 'event', model[:reservation], admin_home_reservations_path(@user, list_params), 'reservations' %>
-    <%= person_tab 'chat', model[:message], admin_home_messages_path(@user, list_params), 'messages' %>
+    <%= person_tab 'fitness_center', model[:enroll], admin_home_enrolls_path(@user, list_params), 'enrolls' if can_read_tab?('enrolls') %>
+    <%= person_tab 'pause_circle_outline', t(:stop_order), admin_home_stops_path(@user, list_params), 'stops' if can_read_tab?('stops') %>
+    <%= person_tab 'lock', model[:locker_rental], admin_home_locker_rentals_path(@user, list_params), 'locker_rentals' if can_read_tab?('locker_rentals') %>
+    <%= person_tab 'checkroom', model[:sports_wear_rental], admin_home_sports_wear_rentals_path(@user, list_params), 'sports_wear_rentals' if can_read_tab?('sports_wear_rentals') %>
+    <%= person_tab 'meeting_room', model[:check_in], admin_home_check_ins_path(@user, list_params), 'check_ins' if can_read_tab?('check_ins') %>
+    <%= person_tab 'payments', model[:account], admin_home_accounts_path(@user, list_params), 'accounts' if can_read_tab?('accounts') %>
+    <%= person_tab 'monitor_weight', t(:body_index), admin_home_body_indexes_path(@user, list_params), 'body_indexes' if can_read_tab?('body_indexes') %>
+    <%= person_tab 'sticky_note_2', t(:memo), admin_home_memos_path(@user, list_params), 'memos' if can_read_tab?('memos') %>
+    <%= person_tab 'event', model[:reservation], admin_home_reservations_path(@user, list_params), 'reservations' if can_read_tab?('reservations') %>
+    <%= person_tab 'chat', model[:message], admin_home_messages_path(@user, list_params), 'messages' if can_read_tab?('messages') %>
   </ul>
 </nav>

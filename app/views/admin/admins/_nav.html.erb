@@ -1,9 +1,9 @@
-<nav class="sub-nav person-tabs few" aria-label="<%= t('people.employees') %>">
+<nav id="employee_tabs" class="sub-nav person-tabs few" aria-label="<%= t('people.employees') %>">
   <ul>
-    <%= person_tab 'badge', t(:default_info), admin_employee_path(@admin, list_params), 'index', 'show', 'edit', 'update' %>
+    <%= person_tab 'badge', t(:default_info), admin_employee_path(@admin, list_params), 'index', 'show', 'edit', 'update', 'field' %>
     <% if @admin.is_fc? %>
-      <%= person_tab 'people', t('employees.tabs.users'), admin_employee_users_path(@admin, list_params), 'users' %>
-      <%= person_tab 'support_agent', t('employees.tabs.counsels'), admin_employee_counsels_path(@admin, list_params), 'counsels' %>
+      <%= person_tab 'people', t('employees.tabs.users'), admin_employee_users_path(@admin, list_params), 'users' if can?(:read, User) %>
+      <%= person_tab 'support_agent', t('employees.tabs.counsels'), admin_employee_counsels_path(@admin, list_params), 'counsels' if can?(:read, Counsel) %>
     <% end %>
   </ul>
 </nav>

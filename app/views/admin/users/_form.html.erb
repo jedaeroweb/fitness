@@ -50,6 +50,10 @@
           </div>
         </div>
         <div class="col-12 col-md-6 col-xl-4 form-group">
+          <%= form.label :gender, class: "form-label" %>
+          <%= form.select :gender, [[t(:male), true], [t(:female), false]], { include_blank: t(:not_inserted) }, { class: 'form-control' } %>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 form-group">
           <%= form.fields_for :user_fc do |ufc| %>
             <%= ufc.label :admin_id, class: "form-label" %>
             <%= ufc.select :admin_id, options_from_collection_for_select(Admin.where(branch_id: session[:branch_id], is_fc: true, enable: true).all, 'id', 'name', @user.user_fc.admin_id), { :include_blank => t(:select_user_fc) }, { :class => "form-control" } %>

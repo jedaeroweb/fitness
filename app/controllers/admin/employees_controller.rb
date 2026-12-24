@@ -45,6 +45,7 @@ class Admin::EmployeesController < Admin::AdminController
 
   def authorize_admin
     authorize! :read, Admin
+    authorize! :read, action_name.end_with?('users') ? User : Counsel
     authorize! :update, action_name == 'change_users' ? User : Counsel unless request.get? || request.head?
   end
 

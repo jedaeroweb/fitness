@@ -30,10 +30,10 @@
             </td>
             <td>
               <div style="display:block;width:100px;white-space:nowrap;text-overflow:ellipsis">
-                <%=link_to admin.name, employee_tab_path(admin), data: { action: "click->click-redirect#rowLink"} %>
+                <%=link_to admin.name, employee_tab_path(admin), id: dom_id(admin, :list_name), data: { action: "click->click-redirect#rowLink"} %>
               </div>
             </td>
-            <td class="text-end"><%= employee_status_badge(admin) %></td>
+            <td id="<%= dom_id(admin, :list_status) %>" class="text-end"><%= employee_status_badge(admin) %></td>
           </tr>
         <% end %>
       <% else %>

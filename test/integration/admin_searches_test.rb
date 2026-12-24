@@ -22,10 +22,13 @@ class AdminSearchesTest < ActionDispatch::IntegrationTest
     enroll(@kim, 10, 40, 6_000)
     get admin_searches_path
     assert_response :success
-    assert_equal %w[김하나 admin], names
-    assert_select '#search_count', '2명'
+    assert_equal %w[김하나], names
+    assert_select '#search_count', '1명'
     assert_select '.translation_missing', 0
     assert_match(/헬스\s*예약.*₩?6,000/m, row(@kim))
+    # 종료일이 더 중요하므로 크게 보여준다.
+    assert_select '#search_list td strong', (Date.current + 40).to_s
+    assert_select '#search_list td small', "#{Date.current + 10} ~"
 
     enroll(@kim, -5, 25, 7_000)
     locker = create_locker(@branch)
@@ -33,10 +36,11 @@ class AdminSearchesTest < ActionDispatch::IntegrationTest
     [@kim, lee].each_with_index do |user, i|
       assert LockerRental.new(user_id: user.id, locker: locker, no: i + 1, quantity: 1, start_date: Date.current, end_date: Date.current + 30, price: 8_000, transaction_date: Date.current).save_sale(@branch.id)
     end
+    User.create!(branch: @branch, name: '무이용')
     get admin_searches_path
     assert_match(/헬스\s*수강중\s*외 2건 이용 중.*1개월.*박상담.*7,000/m, row(@kim))
     assert_match(/여자락커 2번\s*사용.*8,000/m, row(lee))
-    assert_match(/이용 내역 없음/, row(User.find_by!(name: 'admin')))
+    assert_match(/이용 내역 없음/, row(User.find_by!(name: '무이용')))
   end
 
   test 'pages the members without extra queries per member' do
@@ -47,7 +51,7 @@ class AdminSearchesTest < ActionDispatch::IntegrationTest
     assert_equal 30, names.size
     assert_operator count_queries { get admin_searches_path }, :<=, few + 10
     get admin_searches_path(page: 2)
-    assert_equal 12, names.size
+    assert_equal 11, names.size
   end
 
   test 'says that searching is not ready but keeps what was chosen' do
@@ -57,7 +61,7 @@ class AdminSearchesTest < ActionDispatch::IntegrationTest
     get admin_searches_path(search_type: 'default', course_id: @course.id, search_status: 'renew', start_date: '2026-12-01', search_word: '없음')
     assert_response :success
     assert_select '#search_not_ready'
-    assert_equal 2, names.size
+    assert_equal 1, names.size
     assert_select '#s_course option[selected]', '헬스'
     assert_select '#s_status option[selected]', '재등록'
     assert_select '#s_start_date[value="2026-12-01"]'

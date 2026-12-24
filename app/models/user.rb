@@ -62,6 +62,14 @@ class User < ApplicationRecord
   accepts_nested_attributes_for :user_unique_number, allow_destroy: true, :reject_if => lambda { |c| c[:unique_number].blank? }
   accepts_nested_attributes_for :user_authentications, allow_destroy: true
 
+  # 직원의 로그인 계정을 뺀 회원. 삭제된 직원의 계정은 회원으로 본다(그래야 회원 목록에서 지울 수 있다).
+  scope :members, -> { where.not(id: UserAdmin.joins(:admin).where(admins: { enable: true }).select(:user_id)) }
+
+  # 첫 화면의 체험용 계정
+  def demo?
+    email == Demo::EMAIL
+  end
+
   # 목록에서만 숨기고 결제, 수강, 메모 같은 기록은 남긴다.
   # 직원의 로그인 계정으로 쓰는 회원은 삭제하지 않는다. 직원이 먼저 삭제됐으면 삭제할 수 있다.
   def soft_delete

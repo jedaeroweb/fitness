@@ -12,8 +12,6 @@ ko:
     branches: '지점관리'
     permissions: '권한관리'
     roles: '역할관리'
-    role_permissions: '역할별권한관리'
-    admin_permissions: '사용자별권한관리'
     jobs: '직업관리'
     visit_routes: '방문경로관리'
     order_block_excels: '엑셀로 수강입력'

@@ -175,8 +175,6 @@ en:
       branch:
         phone: Phone (SMS sender number)
         use_group: 'Use groups'
-      role:
-        title: Role
       roles_admin:
         role_id: Role
         admin_id: Manager

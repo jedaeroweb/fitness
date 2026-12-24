@@ -1,5 +1,6 @@
 <section class="row user-content-section">
   <h2 class="col-12 di-title"><%= t(:user_summary_info) %></h2>
+  <% if can?(:read, UserContent) %>
   <div class="col-12">
     <article id="user_memo_card" class="card info-card" data-controller="modal">
       <div class="card-header">
@@ -38,6 +39,7 @@
       <% end %>
     </article>
   </div>
+  <% end %>
   <%= render 'admin/home/summary_enrolls' if can?(:read, Enroll) %>
   <%= render 'admin/home/summary_accounts' if can?(:read, Account) %>
   <%= render 'admin/home/summary_cards' %>

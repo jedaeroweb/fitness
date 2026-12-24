@@ -74,6 +74,33 @@ class AdminUserFieldTest < ActionDispatch::IntegrationTest
     assert_nil @member.reload.user_additional
   end
 
+  test 'the gender is chosen on the card and on the form, and can be left empty' do
+    get admin_user_path(@member)
+    assert_equal %w[남 여], css_select('#field_gender .dropdown-item span').map(&:text)
+    assert_select '#field_gender .inline-button.empty', /성별 선택/
+    { 'false' => [false, '여'], 'true' => [true, '남'] }.each do |value, (saved, shown)|
+      charge 'gender', value
+      assert_response :success
+      assert_match(/target="field_gender".*<span>#{shown}<\/span>/m, response.body)
+      assert_match(/target="user_profile_info".*#{shown}/m, response.body)
+      assert_equal saved, @member.reload.gender
+    end
+    charge 'gender', 'x'
+    assert_response :not_found
+    get edit_admin_user_path(@member)
+    assert_select 'label[for=user_gender]', '성별'
+    assert_select '#user_gender option[selected]', '남'
+    charge 'gender', ''
+    assert_nil @member.reload.gender
+
+    { 'false' => false, '' => nil }.each do |value, saved|
+      patch admin_user_path(@member), params: { user: { name: '김회원', gender: value } }
+      assert_equal [saved], [@member.reload.gender]
+    end
+    post admin_users_path, params: { user: { name: '새회원', gender: 'true' } }
+    assert User.find_by!(name: '새회원').gender
+  end
+
   test 'wrong values are refused with the reason and nothing is changed' do
     User.create!(branch: @branch, name: '남', phone: '01099998888')
     @member.update!(phone: '01011112222')

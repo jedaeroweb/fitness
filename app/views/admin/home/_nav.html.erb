@@ -1,4 +1,4 @@
-<%= section_tab t(:user, scope: [:activerecord, :models]), admin_root_path, 'home', 'users' %>
+<%= section_tab t(:user, scope: [:activerecord, :models]), admin_root_path, 'home', 'users' if can?(:read, User) %>
 <%= section_tab t(:group, scope: [:activerecord, :models]), admin_groups_path, 'groups' if can?(:read, Group) %>
-<%= section_tab t(:check_in, scope: [:activerecord, :models]), admin_check_ins_path, 'check_ins' %>
-<%= section_tab t(:search, scope: [:activerecord, :models]), admin_searches_path, 'searches' %>
+<%= section_tab t(:check_in, scope: [:activerecord, :models]), admin_check_ins_path, 'check_ins' if can?(:read, CheckIn) %>
+<%= section_tab t(:search, scope: [:activerecord, :models]), admin_searches_path, 'searches' if can?(:read, Search) %>

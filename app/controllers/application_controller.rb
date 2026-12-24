@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
 
   before_action :set_locale
   before_action :set_title
+  include DemoGuard
 
   def set_title
     if user_signed_in?

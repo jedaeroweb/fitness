@@ -1,9 +1,15 @@
-<% providers = Rails.configuration.x.oauth_providers - exclude %>
+<%# 개발 환경에서는 키가 없는 서비스도 흐리게 보여주고, 누르면 필요한 키를 알려준다. 다른 환경에서는 키를 넣은 서비스만 나온다. %>
+<% ready = Rails.configuration.x.oauth_providers %>
+<% providers = (oauth_providers_shown - exclude) %>
 <% if providers.any? %>
-  <div class="d-grid gap-2 mb-3">
+  <div class="sns-buttons">
     <% providers.each do |provider| %>
-      <%= button_to t(link ? 'auth.oauth.link' : 'auth.oauth.sign_in', provider: t("auth.oauth.providers.#{provider}")),
-                    "/users/auth/#{provider}", form: { class: 'd-grid' }, data: { turbo: false }, class: 'btn btn-outline-secondary' %>
+      <% label = t(link ? 'auth.oauth.link' : 'auth.oauth.sign_in', provider: t("auth.oauth.providers.#{provider}")) %>
+      <% off = ready.exclude?(provider) %>
+      <%= button_to "/users/auth/#{provider}", form: { class: 'sns-form' }, data: { turbo: false }, class: ["sns-button", "sns-#{provider}", { off: off }],
+                    title: label, 'aria-label': label do %>
+        <img src="/images/btn_<%= provider.to_s.delete_suffix('_oauth2') %>.png" alt="">
+      <% end %>
     <% end %>
   </div>
 <% end %>

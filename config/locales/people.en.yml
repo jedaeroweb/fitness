@@ -39,3 +39,7 @@ en:
     not_found: No one found
     not_found_hint: Try a different search word.
     empty: No one registered yet
+  activerecord:
+    attributes:
+      user:
+        gender: 'Gender'

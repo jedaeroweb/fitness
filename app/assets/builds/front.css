@@ -12261,6 +12261,55 @@ a.panel:hover {
   color: var(--muted);
 }
 
+.sns-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.sns-form {
+  margin: 0;
+}
+
+.sns-button {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  background: #fff;
+}
+.sns-button:hover {
+  box-shadow: 0 0 0 3px var(--border);
+}
+.sns-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.sns-button.off {
+  opacity: 0.35;
+}
+
+.sns-kakao {
+  border-color: #fee500;
+  background: #fee500;
+}
+
+.sns-naver {
+  border-color: #03c75a;
+  background: #03c75a;
+}
+
+.sns-apple {
+  border-color: #000;
+  background: #000;
+}
+
 .hero {
   padding: 3rem 0 2rem;
   text-align: center;
@@ -12307,6 +12356,37 @@ a.panel:hover {
   margin: 0;
   color: var(--muted);
   word-break: keep-all;
+}
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding: 1.75rem;
+  border-color: var(--accent);
+}
+.demo > div {
+  flex: 1 1 20rem;
+}
+.demo h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  word-break: keep-all;
+}
+.demo p {
+  margin: 0;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.demo .demo-note {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+.demo form {
+  margin: 0;
 }
 
 .plans .panel {

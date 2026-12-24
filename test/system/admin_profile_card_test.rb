@@ -41,7 +41,7 @@ class AdminProfileCardSystemTest < ApplicationSystemTestCase
       execute_script("document.querySelector('#profile_photo').src = 'data:image/jpeg;base64,#{[File.binread(Rails.root.join('db/seeds/pictures/user_23.jpg'))].pack('m0')}'") if ENV['SHOT_DIR']
       shot "profile_#{person.model_name.element}"
       label, form_path = person == member ? ['회원 추가', new_admin_user_path] : ['직원 추가', new_admin_employee_path]
-      within('.people-list-header') { assert_text '2명' }
+      within('.people-list-header') { assert_text(person == member ? '1명' : '2명') }
       click_link label
       assert_current_path form_path
       visit path

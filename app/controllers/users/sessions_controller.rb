@@ -1,7 +1,8 @@
 class Users::SessionsController < ApplicationController
+  skip_before_action :keep_demo_read_only
   before_action :redirect_if_authenticated, only: [:new, :create]
   rate_limit to: 10, within: 3.minutes, only: :create,
-             with: -> { redirect_to new_user_session_path, alert: t('auth.sessions.rate_limited') }
+             with: -> { reject_login t('auth.sessions.rate_limited') }
 
   def new
   end
@@ -11,11 +12,11 @@ class Users::SessionsController < ApplicationController
     user = User.authenticate_by(email: credentials[:email].to_s, password: credentials[:password].to_s)
 
     if user.nil?
-      redirect_to new_user_session_path, alert: t('auth.sessions.invalid')
+      reject_login t('auth.sessions.invalid')
     elsif user.admin.blank?
-      redirect_to new_user_session_path, alert: t('auth.sessions.admin_only')
+      reject_login t('auth.sessions.admin_only')
     elsif !user.admin.working?
-      redirect_to new_user_session_path, alert: login_blocked_message(user.admin)
+      reject_login login_blocked_message(user.admin)
     else
       return_to = session[:user_return_to]
       start_new_session_for user, remember: credentials[:remember_me] == '1'
@@ -27,5 +28,13 @@ class Users::SessionsController < ApplicationController
     terminate_session
     locale = I18n.locale unless I18n.locale == I18n.default_locale
     redirect_to new_user_session_path(locale: locale), notice: t('auth.sessions.signed_out'), status: :see_other
+  end
+
+  private
+
+  # 이메일로 로그인하던 사람에게는 SNS 대신 이메일 입력칸을 다시 보여준다.
+  def reject_login(message)
+    flash[:email_login] = true
+    redirect_to new_user_session_path, alert: message
   end
 end

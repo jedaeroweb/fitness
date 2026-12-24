@@ -39,3 +39,7 @@ ko:
     not_found: '검색된 사람이 없습니다'
     not_found_hint: '검색어를 바꿔서 다시 찾아보세요.'
     empty: '등록된 사람이 없습니다'
+  activerecord:
+    attributes:
+      user:
+        gender: '성별'

@@ -28,7 +28,7 @@ en:
             a: "No. It is a web program, so you use it in the browser on your computer or phone."
           begin:
             q: "How soon can I start after signing up?"
-            a: "Right away. Enter your gym name, your name, email and password, and your gym is created and the admin screen opens."
+            a: "Right away. Sign up with a social account such as Kakao or with your email, enter your gym name, and your gym is created and the admin screen opens."
           plans:
             q: "What is the difference between Special and Premium?"
             a: "Both add branches, groups and search to the basic features. Special is 30,000 won per month for up to 3,000 members. Premium is 50,000 won per month with no member limit."
@@ -52,7 +52,7 @@ en:
             a: "Yes. On the locker rental screen, select the locker in use and choose to move it. A locker marked as broken can't be rented."
           role:
             q: "Can each employee see different screens?"
-            a: "Yes. Each employee gets one of six roles. Only the highest role can change the company information, and only the two highest can change settings such as branches."
+            a: "Yes. Each employee gets one of six roles, and you can add your own. You can also choose what each role or employee can view, add, edit and delete. Only the highest role can change the company information, and only the two highest can change settings such as branches."
           leave:
             q: "What do I do when an employee leaves?"
             a: "Change the employment status to left. The employee can no longer sign in, and the sales and consultation records are kept."
@@ -92,9 +92,9 @@ en:
         lead: "Signing up creates your gym together with its highest admin account."
         items:
           - title: "Sign up"
-            text: "Press 'Start for free' and enter the plan, gym name, your name, email and password. The admin screen opens as soon as you finish."
+            text: "Press 'Start for free' and choose a social account, then enter the plan, gym name, your name and email. Without one, press 'I have no social account' and set a password too. The admin screen opens as soon as you finish."
           - title: "Log in next time"
-            text: "Press 'Log in' at the top right and enter the same email and password."
+            text: "Press 'Log in' at the top right and choose the social account you signed up with. If you signed up by email, press 'I have no social account' and enter your email and password."
       center:
         title: "Fill in your gym's details"
         lead: "Complete the company and branch information under 'Settings' at the bottom left."

@@ -40,6 +40,14 @@ en:
       messages:
         title: "Texts and push messages"
         body: "Send renewal reminders and notices to members, and save the messages you use often."
+    demo:
+      title: "Try the admin screen without signing up"
+      body: "One click opens the admin screen of a sample gym. See for yourself how members, enrollments, lockers, bookings and inquiries look."
+      note: "The demo is view-only, so you cannot add, edit or delete anything."
+      start: "Try the admin demo"
+      welcome: "You are viewing a sample gym. Feel free to look around. The demo is view-only."
+      read_only: "The demo is view-only. Sign up for free to use every feature."
+      unavailable: "The demo is not available right now. Please try again later."
     pricing: "Start free, upgrade as your gym grows"
     hello: "Hello, %{name}"
     enrolls: "Active enrollments"

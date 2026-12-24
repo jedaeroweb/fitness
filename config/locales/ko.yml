@@ -497,8 +497,6 @@ ko:
         title: '지점명'
         phone: '전화번호(문자 발신번호)'
         use_group: '그룹 사용'
-      role:
-        title: '권한'
       roles_admin:
         role_id: '권한'
         admin_id: '관리자'

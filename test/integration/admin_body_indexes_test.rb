@@ -78,8 +78,9 @@ class AdminBodyIndexesTest < ActionDispatch::IntegrationTest
     @member.create_user_height!(height: 170)
     mine = @member.user_weights.create!(weight: 70)
     log_in create_admin(@branch, email: 'rd@example.com', role: 'reader')
-    get body_path # 다른 회원 탭처럼 읽기 권한으로는 열 수 없다.
-    assert_response :forbidden
+    get body_path # 조회만 할 수 있다.
+    assert_response :success
+    assert_select '#main form[method=post], main form[method=post]', 0
     delete admin_user_weight_path(mine)
     assert_response :forbidden
     add_weight 70, Date.current

@@ -8,7 +8,7 @@ class UserAbility
     if user
       can :read, :all
       can :create, [UserWeight]
-      unless user.user_admins_count.zero?
+      unless user.user_admins_count.zero? || user.demo?
         can :manage, :all
       end
     end

@@ -7,19 +7,22 @@ module Admin::MenuHelper
     company.branches.where(enable: true).many? ? "#{company.title}-#{@current_branch.title}" : company.title
   end
 
-  # 왼쪽 메뉴: 이름, 아이콘, 경로, 이 메뉴에 속하는 컨트롤러
+  # 왼쪽 메뉴: 이름, 아이콘, 경로, 이 메뉴에 속하는 컨트롤러. 볼 수 있는 첫 화면으로 가고, 볼 수 있는 화면이 없으면 나오지 않는다.
   def main_menu_items
     model = ->(name) { t(name, scope: 'activerecord.models') }
     [
-      [model[:user], 'people', admin_users_path, %w[home users groups check_ins searches]],
-      [model[:locker_rental], 'lock', admin_locker_rentals_path, %w[locker_rentals]],
-      [model[:order], 'receipt_long', admin_enrolls_path, %w[enrolls orders sports_wear_rentals]],
-      [model[:reservation], 'event', admin_reservations_path, %w[reservations]],
-      [model[:product], 'inventory_2', admin_courses_path, %w[courses lockers sports_wears products]],
-      [model[:message], 'chat', admin_messages_path, %w[messages prepared_messages]],
-      [model[:counsel], 'support_agent', admin_counsels_path, %w[counsels]],
-      [model[:employee], 'badge', admin_employees_path, %w[admins employees contacts faqs]]
-    ]
+      [model[:user], 'people', { User => admin_users_path, Group => admin_groups_path, CheckIn => admin_check_ins_path }, %w[home users groups check_ins searches]],
+      [model[:locker_rental], 'lock', { LockerRental => admin_locker_rentals_path }, %w[locker_rentals]],
+      [model[:order], 'receipt_long', { Enroll => admin_enrolls_path, SportsWearRental => admin_sports_wear_rentals_path }, %w[enrolls orders sports_wear_rentals]],
+      [model[:reservation], 'event', { Reservation => admin_reservations_path }, %w[reservations]],
+      [model[:product], 'inventory_2', { Course => admin_courses_path, Locker => admin_lockers_path, SportsWear => admin_sports_wears_path, Product => admin_products_path }, %w[courses lockers sports_wears products]],
+      [model[:message], 'chat', { Message => admin_messages_path }, %w[messages prepared_messages]],
+      [model[:counsel], 'support_agent', { Counsel => admin_counsels_path }, %w[counsels]],
+      [model[:employee], 'badge', { Admin => admin_employees_path }, %w[admins employees contacts faqs]]
+    ].filter_map do |name, icon, paths, controllers|
+      path = paths.find { |subject, _| can?(:read, subject) }&.last
+      [name, icon, path, controllers] if path
+    end
   end
 
   # 관리자메뉴와 설정에서 지금 화면. 위의 주메뉴에 있는 화면(상품)은 거기에만 표시한다.
@@ -42,7 +45,6 @@ module Admin::MenuHelper
 
   # 왼쪽 "관리자메뉴"에 나오는 항목: [라우터 이름, 아이콘, 볼 수 있는지]
   def admin_menu_items
-    super_admin = current_admin.role?(:super_administrator)
     staff = !current_admin.role?(:reader)
 
     [
@@ -50,10 +52,8 @@ module Admin::MenuHelper
       [:error_reports, 'view_headline', true],
       [:counsel_requests, 'call_split', true],
       [:user_stop_requests, 'call_split', true],
-      [:permissions, 'device_hub', super_admin],
-      [:roles, 'device_hub', super_admin],
-      [:role_permissions, 'device_hub', super_admin],
-      [:admin_permissions, 'device_hub', super_admin],
+      [:roles, 'badge', can?(:manage, Role)],
+      [:permissions, 'admin_panel_settings', can?(:manage, Permission)],
       [:order_block_excels, 'fitness_center', staff],
       [:enroll_pts, 'fitness_center', staff],
       [:no_fcs, 'fitness_center', staff],

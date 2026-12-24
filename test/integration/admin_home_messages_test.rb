@@ -52,7 +52,7 @@ class AdminHomeMessagesTest < ActionDispatch::IntegrationTest
     assert_select '#user_message_list tbody tr:first-child a', text: '메세지11'
     get admin_home_messages_path(@member, message_page: 2)
     assert_select '#user_message_list tbody tr', 2
-    assert_select '#user-list tbody tr', 3
+    assert_select '#user-list tbody tr', 2
   end
 
   test 'other branches and readers are refused' do

@@ -41,7 +41,7 @@ class AdminSettingsTest < ActionDispatch::IntegrationTest
     User.create!(branch: @branch, name: '김회원')
     User.create!(branch: @branch, name: '탈퇴', enable: false)
     get admin_branches_path
-    assert_equal ['02-123-4567', '1명', '2명'], css_select('#branches tbody td').map { |td| td.text.strip }[1, 3]
+    assert_equal ['02-123-4567', '1명', '1명'], css_select('#branches tbody td').map { |td| td.text.strip }[1, 3]
     assert_select '#branches .badge', '내 지점'
     get admin_branch_path(@branch)
     assert_select '#show-branch .info-list', /cash/

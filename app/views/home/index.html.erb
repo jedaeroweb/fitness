@@ -22,6 +22,16 @@
     <% end %>
   </div>
 </section>
+<% if Demo.user %>
+  <section id="demo" class="panel demo">
+    <div>
+      <h2><%= t('front.demo.title') %></h2>
+      <p><%= t('front.demo.body') %></p>
+      <p class="demo-note"><%= t('front.demo.note') %></p>
+    </div>
+    <%= button_to t('front.demo.start'), demo_path, class: 'btn btn-primary btn-lg', data: { turbo: false } %>
+  </section>
+<% end %>
 <section id="pricing">
   <h2><%= t('front.pricing') %></h2>
   <div class="plans" data-controller="plan-select">

@@ -175,8 +175,6 @@ zh-CN:
       branch:
         phone: 电话号码（短信发送号码）
         use_group: '使用小组'
-      role:
-        title: 权限
       roles_admin:
         role_id: 权限
         admin_id: 管理员

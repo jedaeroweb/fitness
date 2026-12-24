@@ -62,7 +62,7 @@ class AdminMemosTest < ActionDispatch::IntegrationTest
     assert_select "a[href*='memo_page=2']"
     get admin_home_memos_path(@member, memo_page: 2)
     assert_select '#memo_list tbody tr', 2
-    assert_select '#user-list tbody tr', 3
+    assert_select '#user-list tbody tr', 2
 
     product = Product.create!(branch: @branch, title: '락커', price: 1)
     order = Order.create!(branch: @branch, user: @member, order_products_attributes: [{ product_id: product.id }])

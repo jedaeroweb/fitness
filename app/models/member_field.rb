@@ -3,7 +3,7 @@ class MemberField
   # 항목 => [입력 방식, 이름표가 있는 모델, 속성]
   FIELDS = {
     'name' => [:text, :user, :name], 'unique_number' => [:text, :user_unique_number, :unique_number],
-    'phone' => [:tel, :user, :phone], 'birthday' => [:date, :user, :birthday],
+    'phone' => [:tel, :user, :phone], 'birthday' => [:date, :user, :birthday], 'gender' => [:select, :user, :gender],
     'fc' => [:select, :user_fc, :admin_id], 'trainer' => [:select, :user_trainer, :admin_id],
     'registration_date' => [:date, :user, :registration_date],
     'visit_route' => [:select, :user_additional, :visit_route], 'job' => [:select, :user_additional, :job],
@@ -34,6 +34,8 @@ class MemberField
 
   # 고르는 항목이면 고른 직원이나 직업, 아니면 적힌 값
   def value
+    return (EmployeeField.gender(user.gender) unless user.gender.nil?) if key == 'gender'
+
     case @model
     when :user then user.public_send(@attribute)
     when :user_fc, :user_trainer then user.public_send(@model)&.admin
@@ -45,6 +47,7 @@ class MemberField
   def options
     case key
     when 'fc', 'trainer' then Admin.in_charge(key, user.branch_id)
+    when 'gender' then [true, false].map { |id| EmployeeField.gender(id) }
     when 'visit_route' then VisitRoute.where(enable: true).order(:id)
     when 'job' then Job.where(enable: true).order(:id)
     end
@@ -53,9 +56,9 @@ class MemberField
   # 비워서 저장하면 없앤다. 틀렸으면 아무것도 바꾸지 않고 error 에 이유를 적는다.
   def update(input)
     input = input.to_s.strip.presence
-    picked = options.find(input) if type == :select && input
+    picked = pick(input) if type == :select && input
     case @model
-    when :user then update_user(input)
+    when :user then update_user(picked ? picked.id : input)
     when :user_fc, :user_trainer then user.change_charge(key, picked)
     when :user_unique_number then update_unique_number(input)
     when :user_additional then update_additional(picked ? picked.id : input)
@@ -64,6 +67,12 @@ class MemberField
   end
 
   private
+
+  def pick(input)
+    return options.find(input) unless key == 'gender'
+
+    options.find { |option| option.id.to_s == input } || raise(ActiveRecord::RecordNotFound)
+  end
 
   def update_user(input)
     date = type == :date && input ? Date.iso8601(input) : input

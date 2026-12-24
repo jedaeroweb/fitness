@@ -21,7 +21,7 @@ module Admin::PeopleList
   end
 
   def set_user_list
-    scope = User.where(branch_id: session[:branch_id], enable: true).search_person(list_params[:search_word])
+    scope = User.members.where(branch_id: session[:branch_id], enable: true).search_person(list_params[:search_word])
     scope = scope.where(id: my_user_ids) if my_users_only?
     scope = scope.where(id: UserGroup.where(group: list_group).select(:user_id)) if list_group
     scope = scope.where.not(id: UserGroup.where(group: list_groups).select(:user_id)) if list_ungrouped?

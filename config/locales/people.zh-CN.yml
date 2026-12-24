@@ -39,3 +39,7 @@ zh-CN:
     not_found: 没有找到
     not_found_hint: 请更换搜索词后重试。
     empty: 还没有登记的人
+  activerecord:
+    attributes:
+      user:
+        gender: '性别'

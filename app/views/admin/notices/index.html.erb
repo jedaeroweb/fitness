@@ -64,7 +64,7 @@
           </tbody>
         </table>
         <div id="sl_bottom_menu">
-          <%= link_to t(:add), new_admin_notice_path, :class => "btn btn-primary" %>
+          <%= link_to t(:add), new_admin_notice_path, :class => "btn btn-primary" if can?(:create, Notice) %>
           <%= paginate @notices %>
         </div>
       </div>

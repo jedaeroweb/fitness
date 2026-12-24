@@ -12,8 +12,6 @@ en:
     branches: Branches
     permissions: Permissions
     roles: Roles
-    role_permissions: Role permissions
-    admin_permissions: User permissions
     jobs: Jobs
     visit_routes: Referral sources
     order_block_excels: Import enrollments (Excel)

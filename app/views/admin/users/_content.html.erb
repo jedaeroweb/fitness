@@ -19,7 +19,7 @@
   </div>
   <div class="card-body">
     <dl class="info-list">
-      <% %w[name unique_number phone birthday fc trainer registration_date].each do |key| %>
+      <% %w[name unique_number phone birthday gender fc trainer registration_date].each do |key| %>
         <% next if key == 'unique_number' && !@current_branch_setting.use_unique_number %>
         <%= render 'admin/users/field', user: @user, key: key %>
       <% end %>

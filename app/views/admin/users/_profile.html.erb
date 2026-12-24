@@ -1,4 +1,4 @@
 <%= render layout: 'admin/people/profile', locals: { person: @user, picture: UserPicture.new, summary: person_summary(@user), badges: [(@user&.group&.title if @current_branch.use_groups?)].compact,
-                                                     shoot_path: (new_admin_user_picture_path(user_id: @user) if @user) } do %>
+                                                     shoot_path: (new_admin_user_picture_path(user_id: @user) if @user && can?(:create, UserPicture)) } do %>
   <%= @user ? render('admin/users/profile_photo', user: @user, deletable: true) : image_tag('/images/no_photo.webp', alt: '') %>
 <% end %>

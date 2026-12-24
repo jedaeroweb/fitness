@@ -1,4 +1,5 @@
-<div id="sns-login" class="panel" data-login-target="snsLogin">
-  <h2 class="text-center"><%= t('auth.oauth.quick') %></h2>
+<div id="sns-login" class="panel text-center" data-login-target="snsLogin">
+  <h2 class="justify-content-center"><%= title %></h2>
   <%= render 'users/shared/oauth_buttons', link: false, exclude: [] %>
+  <p class="muted mb-0"><%= t('auth.oauth.help') %></p>
 </div>

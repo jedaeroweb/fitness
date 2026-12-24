@@ -1,3 +1,3 @@
-<%= section_tab t(:enroll, scope: [:activerecord, :models]), admin_enrolls_path, 'enrolls', 'orders' %>
-<%= section_tab t(:locker_rental, scope: [:activerecord, :models]), admin_locker_rentals_path, 'locker_rentals' %>
-<%= section_tab t(:sports_wear_rental, scope: [:activerecord, :models]), admin_sports_wear_rentals_path, 'sports_wear_rentals' %>
+<%= section_tab t(:enroll, scope: [:activerecord, :models]), admin_enrolls_path, 'enrolls', 'orders' if can?(:read, Enroll) %>
+<%= section_tab t(:locker_rental, scope: [:activerecord, :models]), admin_locker_rentals_path, 'locker_rentals' if can?(:read, LockerRental) %>
+<%= section_tab t(:sports_wear_rental, scope: [:activerecord, :models]), admin_sports_wear_rentals_path, 'sports_wear_rentals' if can?(:read, SportsWearRental) %>

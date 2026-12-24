@@ -14,6 +14,7 @@ export default class extends Controller {
         this.noSnsLoginTarget.classList.remove('d-none')
         this.snsLoginTarget.classList.add('d-none')
         this.noSnsIdParentTarget.classList.add('d-none')
+        this.noSnsLoginTarget.querySelector('input:not([type=hidden]), select')?.focus()
     }
 
 

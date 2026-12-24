@@ -51,6 +51,25 @@ module EmployeeAccount
     transaction { (save(context: :employee) && save_role && save_account) || raise(ActiveRecord::Rollback) } || false
   end
 
+  # 정보 카드에서 항목 하나만 고친다. 다른 항목이 예전 값이라 틀려 있어도 이 항목은 고칠 수 있다.
+  # 틀렸으면 저장하지 않고 이유를 돌려준다.
+  def save_employee_fields(attributes, editor:)
+    self.editor = editor
+    assign_attributes(attributes)
+    valid?(:employee)
+    account_changed = attributes.key?(:email)
+    names = attributes.keys + (account_changed ? %i[password base] : [])
+    error = errors.find { |item| names.include?(item.attribute) }
+    return error.full_message if error
+
+    transaction do
+      save!(validate: false)
+      save_role
+      save_account if account_changed
+    end
+    nil
+  end
+
   private
 
   def role_changed?
@@ -97,6 +116,8 @@ module EmployeeAccount
   def save_role
     return true unless role_changed?
 
+    # 직원에게 따로 정한 권한은 전 역할을 기준으로 한 것이라 역할이 바뀌면 지운다.
+    permissions.delete_all
     (role_admin || build_role_admin).update!(role_id: role_id)
   end
 

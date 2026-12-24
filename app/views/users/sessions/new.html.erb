@@ -1,8 +1,8 @@
 <% content_for :title, t(:login_title) %>
-<% sns = Rails.configuration.x.oauth_providers.any? %>
+<% sns = oauth_providers_shown.any? && !flash[:email_login] %>
 <div class="narrow" data-controller="login" data-login-remember-confirm-value="<%= t(:remember_confirm) %>">
   <h1><%= t(:login_title) %></h1>
-  <%= render 'users/sns' if sns %>
+  <%= render 'users/sns', title: t('auth.oauth.quick') if sns %>
   <% if sns %>
     <div class="text-center mt-4" data-login-target="noSnsIdParent">
       <button type="button" class="btn btn-outline-primary" data-login-target="noSnsId" data-action="click->login#toggle"><%= t('auth.oauth.no_account') %></button>
@@ -12,7 +12,7 @@
     <%= form_with(scope: :user, url: user_session_path, id: 'sl_login_form', data: { turbo: false }) do |f| %>
       <div class="mb-3">
         <%= f.label :email, t(:email), for: 'sl_email', class: 'form-label' %>
-        <%= f.email_field :email, id: 'sl_email', autofocus: true, class: 'form-control form-control-lg', required: true, autocomplete: 'username', placeholder: t(:login_p_email) %>
+        <%= f.email_field :email, id: 'sl_email', autofocus: !sns, class: 'form-control form-control-lg', required: true, autocomplete: 'username', placeholder: t(:login_p_email) %>
       </div>
       <div class="mb-3">
         <%= f.label :password, t(:password), for: 'sl_password', class: 'form-label' %>
@@ -24,6 +24,7 @@
       </div>
       <button type="submit" class="btn btn-primary btn-lg w-100"><%= t(:login) %></button>
     <% end %>
+    <p class="narrow-links"><%= link_to t(:sign), new_user_registration_path(email: 1) %> · <%= link_to t('auth.passwords.forgot'), new_user_password_path %></p>
   </div>
-  <p class="narrow-links"><%= link_to t(:sign), new_user_registration_path %> · <%= link_to t('auth.passwords.forgot'), new_user_password_path %></p>
 </div>
+

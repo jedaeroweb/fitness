@@ -12,8 +12,6 @@ zh-CN:
     branches: 分店管理
     permissions: 权限管理
     roles: 角色管理
-    role_permissions: 角色权限管理
-    admin_permissions: 用户权限管理
     jobs: 职业管理
     visit_routes: 来访途径管理
     order_block_excels: Excel 导入课程

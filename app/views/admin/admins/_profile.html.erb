@@ -1,5 +1,5 @@
 <% badges = @admin ? [@admin.role&.title, (t(:is_fc) if @admin.is_fc?), (t(:is_trainer) if @admin.is_trainer?)].compact : [] %>
 <%= render layout: 'admin/people/profile', locals: { person: @admin, picture: AdminPicture.new, summary: person_summary(@admin), badges: badges,
-                                                     shoot_path: (new_admin_admin_picture_path(employee_id: @admin, type: 'employee') if @admin) } do %>
+                                                     shoot_path: (new_admin_admin_picture_path(employee_id: @admin, type: 'employee') if @admin && can?(:create, AdminPicture)) } do %>
   <%= @admin ? render('admin/admins/profile_photo', admin: @admin, deletable: true) : image_tag('/images/no_photo.webp', alt: '') %>
 <% end %>

@@ -52,6 +52,6 @@ module Admin::SettingsHelper
   # 지점마다 지금 있는 직원, 회원 수
   def branch_people(model)
     @branch_people ||= {}
-    @branch_people[model] ||= model.where(enable: true, branch_id: Branch.where(company_id: @current_branch.company_id)).group(:branch_id).count
+    @branch_people[model] ||= (model == User ? User.members : model).where(enable: true, branch_id: Branch.where(company_id: @current_branch.company_id)).group(:branch_id).count
   end
 end

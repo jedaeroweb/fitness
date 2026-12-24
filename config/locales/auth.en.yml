@@ -29,6 +29,11 @@ en:
       updated: "Your account has been updated successfully."
       destroyed: "Your account has been successfully cancelled."
     oauth:
+      key_missing: "Not available yet. Add %{key} and its related values to the .env file and restart the server."
+      quick_signup: "Quick sign-up with a social account"
+      help: "New here? You will go straight to sign-up."
+      finish_signup: "Your %{provider} account is confirmed. Fill in the details below to finish. Next time you can log in without a password."
+      signup_expired: "Your social sign-in has expired. Please sign in again."
       sign_in: "Sign in with %{provider}"
       link: "Link %{provider} account"
       failure: "Social sign-in failed. Please try again."

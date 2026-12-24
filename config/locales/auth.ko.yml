@@ -29,6 +29,11 @@ ko:
       updated: "당신의 계정을 성공적으로 업데이트 하였습니다."
       destroyed: "계정이 성공적으로 제거 되었습니다."
     oauth:
+      key_missing: "아직 쓸 수 없습니다. .env 파일에 %{key} 등을 넣고 서버를 다시 시작해 주세요."
+      quick_signup: "SNS계정으로 간편가입"
+      help: "처음이면 바로 가입으로 이어집니다."
+      finish_signup: "%{provider} 계정을 확인했습니다. 아래 정보만 적으면 가입이 끝나고, 다음부터는 비밀번호 없이 로그인합니다."
+      signup_expired: "SNS 확인 시간이 지났습니다. 다시 로그인해 주세요."
       sign_in: "%{provider}(으)로 로그인"
       link: "%{provider} 계정 연결"
       failure: "소셜 로그인에 실패했습니다. 다시 시도해 주세요."

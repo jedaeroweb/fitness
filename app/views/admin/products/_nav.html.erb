@@ -1,6 +1,6 @@
-<%= section_tab t(:course, scope: [:activerecord, :models]), admin_courses_path, 'courses' %>
-<%= section_tab t(:locker, scope: [:activerecord, :models]), admin_lockers_path, 'lockers' %>
-<%= section_tab t(:sports_wear, scope: [:activerecord, :models]), admin_sports_wears_path, 'sports_wears' %>
+<%= section_tab t(:course, scope: [:activerecord, :models]), admin_courses_path, 'courses' if can?(:read, Course) %>
+<%= section_tab t(:locker, scope: [:activerecord, :models]), admin_lockers_path, 'lockers' if can?(:read, Locker) %>
+<%= section_tab t(:sports_wear, scope: [:activerecord, :models]), admin_sports_wears_path, 'sports_wears' if can?(:read, SportsWear) %>
 <% if can?(:read, Product) %>
   <%= section_tab t(:product, scope: [:activerecord, :models]), admin_products_path, 'products' %>
 <% end %>

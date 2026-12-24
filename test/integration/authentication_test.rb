@@ -151,7 +151,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     delete destroy_user_session_path
 
     get '/users/auth/github/callback', env: { 'omniauth.auth' => auth }
-    assert_redirected_to root_path
+    assert_redirected_to admin_root_path
     get admin_root_path
     assert_response :success
   end

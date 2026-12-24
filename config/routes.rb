@@ -10,6 +10,9 @@ Rails.application.routes.draw do
   resources :faqs, only: [:index]
   resource :manual, only: [:show]
 
+  # 관리자 체험
+  resource :demo, only: [:create]
+
   resources :product_categories
   resources :products
   resources :trainers
@@ -27,6 +30,8 @@ Rails.application.routes.draw do
     delete 'logout', to: 'sessions#destroy', as: :destroy_user_session
 
     match 'auth/:provider/callback', to: 'omniauth_callbacks#create', via: [:get, :post]
+    # 키가 있는 서비스는 OmniAuth 가 먼저 받으므로, 여기에는 키가 없는 서비스만 온다.
+    post 'auth/:provider', to: 'omniauth_callbacks#unavailable'
 
     resource :password, only: [:new, :create, :edit, :update], as: :user_password
 
@@ -133,7 +138,9 @@ Rails.application.routes.draw do
     resources :prepared_message_contents
     resources :points
     # 화면의 주소(페이지 링크 등)가 employees 로 나오게 admins 보다 먼저 둔다.
-    resources :employees, controller: "admins"
+    resources :employees, controller: "admins" do
+      patch :field, on: :member
+    end
     resources :admins
     resources :admins_users
     resources :notices
@@ -141,15 +148,15 @@ Rails.application.routes.draw do
     resources :jobs
     resources :counsel_edit_logs, only: [:index, :show, :destroy]
 
+    # 관리자메뉴의 역할관리, 권한관리
+    resources :roles, except: [:show]
+    resource :permissions, only: [:show, :update, :destroy]
+
     # 관리자메뉴. 아직 경로만 있고 컨트롤러는 없다.
     resources :error_reports
     resources :counsel_requests
     resources :user_stop_requests
     resources :centers
-    resources :permissions
-    resources :roles
-    resources :role_permissions
-    resources :admin_permissions
     resources :order_block_excels
     resources :enroll_pts
     resources :no_fcs

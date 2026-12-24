@@ -215,8 +215,8 @@ class AdminGroupsTest < ActionDispatch::IntegrationTest
     [admin_root_path, admin_user_path(b), admin_home_memos_path(b)].each do |path|
       get path
       assert_equal ['비소속'], css_select('.group-tabs a.active').map(&:text), path
-      assert_equal %w[admin 김두리 김숨김], names.call.sort, path
-      assert_select '.people-list-header', /비소속.*3명/m
+      assert_equal %w[김두리 김숨김], names.call.sort, path
+      assert_select '.people-list-header', /비소속.*2명/m
     end
     get admin_root_path(search_word: '하나')
     assert_match '그룹이 없는 회원 중에는 검색된 사람이 없습니다', response.body
@@ -227,10 +227,10 @@ class AdminGroupsTest < ActionDispatch::IntegrationTest
     @branch.update!(use_group: false)
     get admin_root_path
     assert_select '.group-tabs', 0
-    assert_equal 4, names.call.size
+    assert_equal 3, names.call.size
     @branch.update!(use_group: true)
     get admin_root_path(group_id: 'all')
-    assert_equal 4, names.call.size
+    assert_equal 3, names.call.size
   end
 
   test 'groups show only when both the level and the branch allow them' do

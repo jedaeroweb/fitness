@@ -25,7 +25,7 @@ class AdminSearchesSystemTest < ApplicationSystemTestCase
     assert_no_current_path new_user_session_path
 
     visit admin_searches_path
-    assert_selector '#search_list tbody tr', count: 5
+    assert_selector '#search_list tbody tr', count: 4
     assert_no_field 's_start_date'
     assert_no_field 's_reference_date'
     shot 'se_default'

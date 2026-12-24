@@ -14128,6 +14128,115 @@ html {
   margin: 0;
 }
 
+/* 권한관리 */
+.permission-kinds {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.permission-kinds a, .permission-kinds a:visited {
+  margin-bottom: -1px;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 3px solid transparent;
+  color: var(--admin-text);
+  text-decoration: none;
+}
+.permission-kinds a:hover {
+  color: var(--admin-strong);
+}
+.permission-kinds a.active, .permission-kinds a.active:visited {
+  border-color: var(--admin-accent);
+  color: var(--admin-accent);
+  font-weight: 700;
+}
+
+.permission-employee {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.permission-employee .form-select {
+  width: auto;
+  min-width: min(100%, 16rem);
+}
+
+.permission-table th, .permission-table td {
+  padding: 0.25rem 0.5rem;
+}
+.permission-table thead th {
+  padding-block: 0.625rem;
+  white-space: nowrap;
+}
+.permission-table tbody th {
+  font-weight: 400;
+}
+.permission-table tbody th small {
+  margin-left: 0.5rem;
+  color: var(--admin-text);
+}
+.permission-table td, .permission-table thead th:not(:first-child) {
+  width: 14%;
+  min-width: 3.5rem;
+}
+.permission-table .permission-group th {
+  padding-block: 0.5rem;
+  background: var(--admin-hover);
+  color: var(--admin-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.permission-cell {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.25rem;
+  cursor: pointer;
+}
+.permission-cell .form-check-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.permission-cell.changed::after, .permission-save small i {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--bs-warning);
+}
+
+.permission-cell.changed::after {
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+}
+
+.permission-save {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  background: var(--bs-body-bg);
+}
+.permission-save small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-right: auto;
+  color: var(--admin-text);
+}
+
 /* 상담 목록의 내용. 길면 끝의 아이콘으로 팝업을 연다. */
 .counsel-content {
   min-width: 10rem;

@@ -22,6 +22,7 @@
           <div class="form-text"><%= t('auth.registrations.password_help') %></div>
         </div>
       </div>
+      <% if @user.password_digest_was.present? %>
       <div class="panel mb-3">
         <div>
           <%= f.label :current_password, t('auth.registrations.current_password'), class: 'form-label' %>
@@ -29,6 +30,7 @@
           <div class="form-text"><%= t('auth.registrations.current_password_help') %></div>
         </div>
       </div>
+      <% end %>
       <div class="d-grid mb-4">
         <%= f.submit t('auth.registrations.save'), class: 'btn btn-lg btn-primary' %>
       </div>

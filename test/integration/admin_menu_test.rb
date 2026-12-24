@@ -5,14 +5,14 @@ class AdminMenuTest < ActionDispatch::IntegrationTest
   include AdminSetup
 
   # 화면이 이미 있는 메뉴
-  READY = %w[notices branches jobs visit_routes counsel_edit_logs].freeze
+  READY = %w[notices roles permissions branches jobs visit_routes counsel_edit_logs].freeze
 
   setup { @branch = create_branch('b1') }
 
   test 'super administrator sees every item and existing screens open' do
     log_in create_admin(@branch)
     get admin_counsels_path
-    assert_select '#main-menu .sub-menu a', 18
+    assert_select '#main-menu .sub-menu a', 16
     assert_select '#main-menu details[open]', 0
     assert_select '#main-menu .translation_missing', 0
 

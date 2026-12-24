@@ -2,6 +2,13 @@ class Admin::HomeController < Admin::AdminController
   include Admin::PeopleList
   include Admin::MemberSummary
 
+  # 탭마다 볼 수 있어야 하는 자료
+  TABS = { enrolls: Enroll, stops: Enroll, locker_rentals: LockerRental, sports_wear_rentals: SportsWearRental, check_ins: CheckIn, accounts: Account,
+           body_indexes: UserHeight, memos: UserContent, reservations: Reservation, counsels: Counsel, messages: Message }.stringify_keys.transform_values(&:name).freeze
+
+  skip_load_and_authorize_resource
+  before_action :authorize_tab
+
   def settings
 
   end
@@ -115,6 +122,16 @@ class Admin::HomeController < Admin::AdminController
   end
 
   private
+
+  # 회원을 볼 수 없는 직원의 첫 화면은 볼 수 있는 첫 메뉴로 한다.
+  def authorize_tab
+    if action_name == 'index' && cannot?(:read, User)
+      path = helpers.main_menu_items.first&.third
+      return redirect_to(path) if path
+    end
+    authorize! :read, User
+    authorize! :read, TABS[action_name].constantize if TABS.key?(action_name)
+  end
 
   # month=2026-12 형식. 없거나 잘못되었거나 미래면 이번 달
   def selected_month

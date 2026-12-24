@@ -27,8 +27,9 @@ module Authentication
     redirect_to new_user_session_path, alert: t(:login_first)
   end
 
+  # 체험하던 사람은 로그아웃하지 않고 바로 가입하거나 로그인할 수 있다.
   def redirect_if_authenticated
-    redirect_to root_path if user_signed_in?
+    redirect_to root_path if user_signed_in? && !current_user.demo?
   end
 
   def resume_session
@@ -60,6 +61,19 @@ module Authentication
     Current.session = nil
     cookies.delete(:session_id)
     clear_browser_session
+  end
+
+  OAUTH_SIGNUP_FOR = 30.minutes
+
+  # 처음 온 SNS 계정. 센터 정보를 받을 때까지 세션에 둔다.
+  def keep_pending_oauth(auth)
+    session[:oauth_signup] = { 'provider' => auth.provider.to_s, 'uid' => auth.uid.to_s, 'name' => auth.info&.name.to_s.first(60),
+                               'email' => auth.info&.email.to_s, 'at' => Time.current.to_i }
+  end
+
+  def pending_oauth
+    pending = session[:oauth_signup]
+    pending if pending && pending['at'] > OAUTH_SIGNUP_FOR.ago.to_i
   end
 
   # session[:branch_id] 같은 값이 다음 로그인 사용자에게 넘어가지 않도록 비운다.

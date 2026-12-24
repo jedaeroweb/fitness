@@ -1,6 +1,6 @@
 <%# 회원, 직원 화면 왼쪽 위의 사진과 기본 정보
-    locals: person, picture(새 사진 모델), badges, summary, shoot_path. 블록은 사진 %>
-<article class="card profile-card mb-3">
+    locals: person, picture(새 사진 모델), badges, summary, shoot_path(사진을 바꿀 수 없으면 nil). 블록은 사진 %>
+<article id="person_profile" class="card profile-card mb-3">
   <div class="profile-main">
     <div class="profile-photo"><%= yield %></div>
     <div class="card-body profile-info">
@@ -12,7 +12,7 @@
           <% end %>
         </div>
       <% end %>
-      <% if person %>
+      <% if shoot_path %>
         <div class="d-flex flex-wrap gap-2 mt-3">
           <div class="flex-fill" data-controller="modal">
             <%= link_to shoot_path, target: '_blank', class: 'btn btn-sm btn-outline-secondary btn-popup w-100 profile-button', data: { action: 'click->modal#open' } do %>

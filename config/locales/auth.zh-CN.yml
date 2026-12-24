@@ -29,6 +29,11 @@ zh-CN:
       updated: "帐号资料更新成功。"
       destroyed: "您的帐户已成功注销。"
     oauth:
+      key_missing: "暂时无法使用。请在 .env 文件中填写 %{key} 等配置并重启服务器。"
+      quick_signup: "使用社交账户快速注册"
+      help: "首次使用会直接进入注册。"
+      finish_signup: "已确认您的%{provider}账号。填写以下信息即可完成注册，以后无需密码即可登录。"
+      signup_expired: "社交账户验证已过期，请重新登录。"
       sign_in: "使用%{provider}登录"
       link: "绑定%{provider}账号"
       failure: "社交登录失败，请重试。"

@@ -19,6 +19,7 @@
     </article>
   </div>
 <% end %>
+<% if can?(:read, CheckIn) %>
 <div class="col-12 col-lg-4">
   <article id="user_check_in_card" class="card info-card summary-card h-100">
     <%= render 'admin/home/summary_header', icon: 'meeting_room', title: t('member_summary.check_in'), all_path: admin_home_check_ins_path(@user), count: nil,
@@ -35,6 +36,7 @@
     </div>
   </article>
 </div>
+<% end %>
 <% if can?(:read, SportsWearRental) %>
   <div class="col-12 col-lg-4">
     <article id="user_wear_card" class="card info-card summary-card h-100">

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_030000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_000000) do
   create_table "account_categories", force: :cascade do |t|
     t.string "title", null: false
     t.integer "accounts_count", default: 0, null: false
@@ -524,6 +524,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_030000) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "permissions", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "subject_type", limit: 20, null: false
+    t.bigint "subject_id", null: false
+    t.string "feature", limit: 40, null: false
+    t.string "action", limit: 10, null: false
+    t.boolean "allowed", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id", "subject_type", "subject_id", "feature", "action"], name: "index_permissions_on_subject_and_action", unique: true
+    t.index ["subject_type", "subject_id"], name: "index_permissions_on_subject_type_and_subject_id"
+  end
+
   create_table "point_logs", force: :cascade do |t|
     t.integer "branch_id", null: false
     t.integer "charge", default: 0, null: false
@@ -628,6 +641,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_030000) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "company_id"
+    t.index ["company_id"], name: "index_roles_on_company_id"
   end
 
   create_table "service_levels", force: :cascade do |t|

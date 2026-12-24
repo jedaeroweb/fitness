@@ -681,6 +681,32 @@ html {scroll-padding-top:4.75rem}
 .sorting-now, .sorting-now * {cursor:grabbing!important;user-select:none!important}
 
 .counsel-text {color:var(--admin-strong);line-height:1.8;overflow-wrap:anywhere;p:last-child {margin:0}}
+/* 권한관리 */
+.permission-kinds {
+  display:flex;gap:1.25rem;margin-bottom:1rem;border-bottom:1px solid var(--bs-border-color);
+  a, a:visited {margin-bottom:-1px;padding:.5rem .25rem;border-bottom:3px solid transparent;color:var(--admin-text);text-decoration:none}
+  a:hover {color:var(--admin-strong)}
+  a.active, a.active:visited {border-color:var(--admin-accent);color:var(--admin-accent);font-weight:700}
+}
+.permission-employee {display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;.form-select {width:auto;min-width:min(100%, 16rem)}}
+.permission-table {
+  th, td {padding:.25rem .5rem}
+  thead th {padding-block:.625rem;white-space:nowrap}
+  tbody th {font-weight:400;small {margin-left:.5rem;color:var(--admin-text)}}
+  td, thead th:not(:first-child) {width:14%;min-width:3.5rem}
+  .permission-group th {padding-block:.5rem;background:var(--admin-hover);color:var(--admin-strong);font-size:.85rem;font-weight:700}
+}
+.permission-cell {
+  position:relative;display:inline-grid;place-items:center;width:2.5rem;height:2.25rem;cursor:pointer;
+  .form-check-input {width:1.25rem;height:1.25rem;margin:0;cursor:pointer}
+}
+.permission-cell.changed::after, .permission-save small i {content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--bs-warning)}
+.permission-cell.changed::after {position:absolute;top:.125rem;right:.125rem}
+.permission-save {
+  position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem;padding:.75rem 0;background:var(--bs-body-bg);
+  small {display:inline-flex;align-items:center;gap:.375rem;margin-right:auto;color:var(--admin-text)}
+}
+
 /* 상담 목록의 내용. 길면 끝의 아이콘으로 팝업을 연다. */
 .counsel-content {
   min-width:10rem;

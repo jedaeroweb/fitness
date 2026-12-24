@@ -71,7 +71,7 @@ class AdminHomeCheckInsTest < ActionDispatch::IntegrationTest
     12.times { |i| check_in(@member, "2026-12-#{i + 1} 08:00:00") }
     get admin_home_check_ins_path(@member, check_in_page: 2)
     assert_select '#check_in_list tbody tr', 2
-    assert_select '#user-list tbody tr', 3
+    assert_select '#user-list tbody tr', 2
   end
 
   test 'other branches are refused' do

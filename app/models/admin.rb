@@ -14,6 +14,7 @@ class Admin < ApplicationRecord
   has_one :admin_picture, -> { order id: :desc }, dependent: :destroy
   has_one :role_admin
   has_one :role, through: :role_admin
+  has_many :permissions, as: :subject, dependent: :delete_all
   has_many :admin_login_log, dependent: :destroy
   has_many :admin_contents, dependent: :destroy
 
@@ -52,11 +53,7 @@ class Admin < ApplicationRecord
   end
 
   def role?(role)
-    if self.role.role==role.to_s
-      return true
-    else
-      return false
-    end
+    self.role&.role == role.to_s
   end
 
   private

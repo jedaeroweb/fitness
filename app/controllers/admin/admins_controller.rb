@@ -1,8 +1,8 @@
 class Admin::AdminsController < Admin::AdminController
   include Admin::PeopleList
 
-  before_action :set_admin, only: [:show, :edit, :update, :destroy]
-  before_action :check_editable, only: [:edit, :update, :destroy]
+  before_action :set_admin, only: [:show, :edit, :update, :destroy, :field]
+  before_action :check_editable, only: [:edit, :update, :destroy, :field]
   before_action :set_admin_list, only: [:index, :show, :edit]
 
   # GET /employees
@@ -16,7 +16,7 @@ class Admin::AdminsController < Admin::AdminController
 
   # GET /employees/new
   def new
-    @admin = Admin.new(branch_id: session[:branch_id], role_id: Role.find_by(role: 'sub_operator')&.id)
+    @admin = Admin.new(branch_id: session[:branch_id], role_id: Role.default('sub_operator')&.id)
   end
 
   # GET /employees/1/edit
@@ -53,6 +53,21 @@ class Admin::AdminsController < Admin::AdminController
     redirect_to admin_employees_path, status: :see_other, notice: t('employees.deleted', name: @admin.name)
   end
 
+  # PATCH /employees/1/field
+  # 정보 카드에서 항목 하나(field)를 그 자리에서 고친다. value 가 비어 있으면 없앤다.
+  def field
+    return head :bad_request unless EmployeeField::FIELDS.key?(params[:field])
+
+    @field = EmployeeField.new(@admin, params[:field], editor: current_admin)
+    saved = @field.update(params[:value])
+    # 저장하지 못한 값이나 바뀌기 전의 권한이 화면에 남지 않게 다시 읽는다.
+    @admin = branch_admins.find(@admin.id)
+    respond_to do |format|
+      format.turbo_stream { render status: saved ? :ok : :unprocessable_entity }
+      format.html { redirect_to admin_employee_path(@admin), status: :see_other, **(saved ? { notice: t(:message_success_update) } : { alert: @field.error }) }
+    end
+  end
+
   private
 
   def branch_admins
@@ -63,9 +78,8 @@ class Admin::AdminsController < Admin::AdminController
     @admin = branch_admins.find(params[:id])
   end
 
-  # update 는 직원 등급도 허용되어 있으므로 edit 권한까지 있어야 하고, 자기보다 높은 권한의 직원은 고칠 수 없다.
+  # 자기보다 높은 등급의 직원은 고칠 수 없다.
   def check_editable
-    authorize! :edit, Admin
     raise CanCan::AccessDenied unless @admin.editable_by?(current_admin)
   end
 

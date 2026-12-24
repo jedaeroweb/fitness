@@ -53,7 +53,7 @@
                   <small class="d-block text-body-secondary" title="<%= others.map { |other| MemberSales.title(other) }.join(', ') %>"><%= t('searches.others', count: others.size) %></small>
                 <% end %>
               </td>
-              <td><%= sale.start_date %><small class="d-block text-body-secondary">~ <%= sale.end_date %></small></td>
+              <td><small class="d-block text-body-secondary"><%= sale.start_date %> ~</small><strong><%= sale.end_date %></strong></td>
               <td class="text-end"><%= sale_quantity(sale) %></td>
             <% else %>
               <td><span class="text-body-secondary"><%= t('searches.no_sale') %></span></td>
