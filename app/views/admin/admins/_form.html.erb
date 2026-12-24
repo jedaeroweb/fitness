@@ -20,6 +20,12 @@
           <%= form.label :phone %>
           <%= form.telephone_field :phone, class: 'form-control' %>
         </div>
+        <% if @current_branch_setting.use_unique_number %>
+          <div class="col-12 col-md-6 col-xl-4 form-group">
+            <%= form.label :unique_number %>
+            <%= form.text_field :unique_number, class: 'form-control', maxlength: 60 %>
+          </div>
+        <% end %>
         <div class="col-12 col-md-6 col-xl-4 form-group">
           <%= form.label :birthday %>
           <%= form.date_field :birthday, class: 'form-control' %>

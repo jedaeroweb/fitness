@@ -57,6 +57,7 @@ en:
   activerecord:
     attributes:
       admin:
+        unique_number: Unique number
         status: 'Employment status'
         role_id: Role
         is_fc: FC
@@ -65,6 +66,8 @@ en:
       models:
         admin:
           attributes:
+            unique_number:
+              no_account: 'needs a login account. Enter an email and a password too'
             role_id:
               own: cannot be changed for yourself
               too_high: cannot be higher than your own

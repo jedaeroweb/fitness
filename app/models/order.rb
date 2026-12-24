@@ -18,6 +18,10 @@ class Order < ApplicationRecord
   accepts_nested_attributes_for :accounts, allow_destroy: true
   accepts_nested_attributes_for :order_content, allow_destroy: true, :reject_if => lambda { |c| c[:content].blank? }
 
+  # 주문을 취소하거나 다른 회원에게 넘기면 두 회원의 출입 권한을 맞춘다.
+  after_update -> { User.where(id: [user_id, user_id_before_last_save].compact).find_each { |member| AccessController.sync_later(member) } },
+               if: -> { saved_change_to_enable? || saved_change_to_user_id? }
+
   # 할인을 뺀 실제 판매가격
   def sell_price
     total_price - total_discount

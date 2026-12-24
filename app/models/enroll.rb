@@ -22,6 +22,10 @@ class Enroll < ApplicationRecord
     validate :quantity_covers_reservations, if: -> { persisted? && counted? }
   end
 
+  # 바뀐 수강 기간을 출입통제 서버에 맞춘다.
+  after_save -> { AccessController.sync_later(order.user) }, if: -> { %w[start_date end_date enable order_id].any? { |name| saved_change_to_attribute?(name) } }
+  after_destroy -> { AccessController.sync_later(order.user) }
+
   def self.for_branch(branch_id)
     joins(:order).where(enable: true, orders: { enable: true, branch_id: branch_id })
   end

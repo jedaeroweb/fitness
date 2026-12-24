@@ -1,4 +1,8 @@
 <%= turbo_stream.replace "field_#{@field.key}" do %><%= render 'admin/users/field', user: @user, key: @field.key, field: @field, saved: @field.error.nil?, input: params[:value] %><% end %>
+<%# 전화번호를 처음 넣으면 고유번호가 만들어진다. %>
+<% if @field.error.nil? && @field.key == 'phone' && @current_branch_setting.use_unique_number %>
+  <%= turbo_stream.replace 'field_unique_number' do %><%= render 'admin/users/field', user: @user, key: 'unique_number' %><% end %>
+<% end %>
 <% if @field.error.nil? && %w[name phone birthday gender].include?(@field.key) %>
   <%# 왼쪽의 사진 카드와 목록, 삭제 확인에 나오는 이름과 전화번호도 맞춘다. %>
   <%= turbo_stream.replace 'user_profile_info' do %><%= render 'admin/people/profile_info', person: @user, summary: person_summary(@user) %><% end %>

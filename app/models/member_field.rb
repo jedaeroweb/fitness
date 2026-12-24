@@ -60,7 +60,7 @@ class MemberField
     case @model
     when :user then update_user(picked ? picked.id : input)
     when :user_fc, :user_trainer then user.change_charge(key, picked)
-    when :user_unique_number then update_unique_number(input)
+    when :user_unique_number then @error = user.change_unique_number(input)
     when :user_additional then update_additional(picked ? picked.id : input)
     end
     error.nil?
@@ -87,18 +87,6 @@ class MemberField
   rescue ActiveRecord::RecordNotUnique
     @error = message(user, @attribute, :taken)
     user.restore_attributes
-  end
-
-  def update_unique_number(input)
-    if input
-      record = user.user_unique_number || user.build_user_unique_number
-      record.unique_number = input
-      record.valid?
-      check(record, :unique_number) { record.save! }
-    else
-      user.user_unique_number&.destroy!
-    end
-    user.association(:user_unique_number).reset
   end
 
   # 방문경로, 직업, 회사가 모두 비면 추가정보를 없앤다.

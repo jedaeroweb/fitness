@@ -2,6 +2,7 @@
 <%
   keys = EmployeeField::FIELDS.keys
   keys -= ['commission_rate'] unless @admin.is_trainer?
+  keys -= ['unique_number'] unless @current_branch_setting.use_unique_number
   memo = @admin.admin_contents.first&.content
   editable = can?(:edit, Admin) && @admin.editable_by?(current_admin)
 %>

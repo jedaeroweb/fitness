@@ -17,7 +17,7 @@ class AdminEmployeeFieldTest < ActionDispatch::IntegrationTest
   test 'every item of the card is changed in place' do
     get admin_employee_path(@staff)
     assert_response :success
-    assert_equal %w[name phone birthday gender registration_date status role_id duties email].map { |key| "field_#{key}" }, css_select('#employee_info_card .info-list > div[id]').map { |item| item['id'] }
+    assert_equal %w[name phone unique_number birthday gender registration_date status role_id duties email].map { |key| "field_#{key}" }, css_select('#employee_info_card .info-list > div[id]').map { |item| item['id'] }
     assert_equal Role::RANKS.drop(1).size, css_select('#field_role_id .dropdown-item').size
     assert_select '#field_status .dropdown-item.danger, #field_role_id .dropdown-item.danger', 0
     assert_select '.translation_missing', 0

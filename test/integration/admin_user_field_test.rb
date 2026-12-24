@@ -104,6 +104,7 @@ class AdminUserFieldTest < ActionDispatch::IntegrationTest
   test 'wrong values are refused with the reason and nothing is changed' do
     User.create!(branch: @branch, name: '남', phone: '01099998888')
     @member.update!(phone: '01011112222')
+    number = @member.user_unique_number.unique_number # 전화번호로 만든 번호
     [['name', ''], ['name', '가' * 61], ['phone', '01099998888'], ['phone', '1' * 21], ['birthday', '2026-02-31'], ['registration_date', ''], ['company', 'x' * 61], ['unique_number', 'x' * 61]].each do |key, value|
       charge key, value
       assert_response :unprocessable_entity, key
@@ -111,7 +112,7 @@ class AdminUserFieldTest < ActionDispatch::IntegrationTest
       assert_no_match 'user_profile_info', response.body
     end
     @member.reload
-    assert_equal ['김회원', '01011112222', nil, nil, nil], [@member.name, @member.phone, @member.birthday, @member.user_additional, @member.user_unique_number]
+    assert_equal ['김회원', '01011112222', nil, nil, number], [@member.name, @member.phone, @member.birthday, @member.user_additional, @member.user_unique_number.unique_number]
     charge 'job', 0
     assert_response :not_found
   end

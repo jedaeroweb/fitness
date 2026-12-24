@@ -84,7 +84,7 @@ class Admin::AdminsController < Admin::AdminController
   end
 
   def admin_params
-    params.require(:admin).permit(:email, :password, :role_id, :name, :phone, :gender, :birthday, :is_fc, :is_trainer, :commission_rate, :registration_date, :status,
+    params.require(:admin).permit(:email, :password, :role_id, :name, :phone, :unique_number, :gender, :birthday, :is_fc, :is_trainer, :commission_rate, :registration_date, :status,
                                   admin_contents_attributes: [:id, :content])
   end
 end

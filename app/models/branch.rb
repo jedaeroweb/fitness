@@ -10,6 +10,7 @@ class Branch < ApplicationRecord
   has_many :products, dependent: :destroy
   has_many :orders, dependent: :destroy
   has_many :accounts, dependent: :destroy
+  has_many :access_controllers, dependent: :destroy
 
   accepts_nested_attributes_for :branch_picture, allow_destroy: true
   accepts_nested_attributes_for :branch_setting, allow_destroy: true

@@ -57,6 +57,7 @@ ko:
   activerecord:
     attributes:
       admin:
+        unique_number: 고유번호
         status: '재직상태'
         role_id: '권한'
         is_fc: 'FC'
@@ -65,6 +66,8 @@ ko:
       models:
         admin:
           attributes:
+            unique_number:
+              no_account: '는 로그인 계정이 있어야 넣을 수 있습니다. 이메일과 비밀번호도 적어 주세요'
             role_id:
               own: '은 자기 것을 바꿀 수 없습니다'
               too_high: '은 자기 권한보다 높게 줄 수 없습니다'

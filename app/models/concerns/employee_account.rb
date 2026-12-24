@@ -6,9 +6,11 @@ module EmployeeAccount
     has_one :user_admin, dependent: :destroy
     has_one :user, through: :user_admin
 
-    attr_writer :email, :role_id
+    attr_writer :email, :role_id, :unique_number
     attr_accessor :password, :editor
 
+    # 직원의 고유번호도 로그인 계정(users)에 있고, 직원의 전화번호로 만든다.
+    after_update -> { fill_card_no(user) }, if: -> { saved_change_to_phone? && user }
     # 퇴사, 휴직으로 바뀌거나 삭제되면 이미 되어 있는 로그인도 끊는다.
     after_update :end_logins, if: -> { (saved_change_to_status? || saved_change_to_enable?) && !working? }
 
@@ -23,6 +25,10 @@ module EmployeeAccount
 
   def email
     @email.nil? ? user&.email : @email
+  end
+
+  def unique_number
+    @unique_number.nil? ? user&.user_unique_number&.unique_number : @unique_number
   end
 
   def role_id
@@ -99,18 +105,28 @@ module EmployeeAccount
 
     @account ||= user || User.new(branch_id: branch_id, name: name)
     @account.assign_attributes({ email: email, password: password.presence }.compact)
+    # 비워 두면 회원 폼처럼 그대로 둔다.
+    (@account.user_unique_number || @account.build_user_unique_number).unique_number = @unique_number if @unique_number.present?
     @account
   end
 
   def account_valid
     if email.blank?
+      errors.add(:unique_number, :no_account) if user.nil? && @unique_number.present?
       errors.add(:email, :blank) if user || password.present?
       return
     end
     errors.add(:password, :blank) if account.password_digest.blank? && password.blank?
     return if account.valid?
 
-    account.errors.each { |error| errors.add(%i[email password].include?(error.attribute) ? error.attribute : :base, error.type, **error.options.except(:value)) }
+    account.errors.each do |error|
+      name = { email: :email, password: :password, 'user_unique_number.unique_number': :unique_number }.fetch(error.attribute, :base)
+      errors.add(name, error.type, **error.options.except(:value))
+    end
+  end
+
+  def fill_card_no(user)
+    user.build_card_no(phone)&.save!
   end
 
   def save_role
@@ -127,6 +143,7 @@ module EmployeeAccount
     created = account.new_record?
     account.save!
     create_user_admin!(user: account) if created
+    fill_card_no(account) if created
     # 비밀번호가 바뀌면 다른 곳의 로그인을 끊는다.
     account.sessions.where.not(id: Current.session&.id).destroy_all if password.present?
     true

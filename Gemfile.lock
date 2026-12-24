@@ -559,6 +559,16 @@ GEM
     thor (1.5.0)
     timeliness (0.5.3)
     timeout (0.6.1)
+    tiny_tds (3.4.1)
+      bigdecimal (>= 2.0.0)
+    tiny_tds (3.4.1-aarch64-linux-gnu)
+      bigdecimal (>= 2.0.0)
+    tiny_tds (3.4.1-aarch64-linux-musl)
+      bigdecimal (>= 2.0.0)
+    tiny_tds (3.4.1-x86_64-linux-gnu)
+      bigdecimal (>= 2.0.0)
+    tiny_tds (3.4.1-x86_64-linux-musl)
+      bigdecimal (>= 2.0.0)
     tsort (0.2.0)
     turbo-rails (2.0.23)
       actionpack (>= 7.1.0)
@@ -644,6 +654,7 @@ DEPENDENCIES
   sitemap_generator
   sqlite3 (>= 2.1)
   stimulus-rails
+  tiny_tds (~> 3.4)
   turbo-rails
   tzinfo-data
   web-console

@@ -42,6 +42,7 @@ gem "bootsnap", require: false
 gem 'cancancan'
 gem 'dotenv-rails'
 gem 'caxlsx' # 엑셀 출력
+gem 'tiny_tds', '~> 3.4' # 지점마다 있는 출입통제(IST) MSSQL 접속
 gem 'kaminari'
 gem 'carrierwave', '~> 2.0'
 gem 'rmagick'

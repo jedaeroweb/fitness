@@ -57,6 +57,7 @@ zh-CN:
   activerecord:
     attributes:
       admin:
+        unique_number: 会员编号
         status: '在职状态'
         role_id: 权限
         is_fc: FC
@@ -65,6 +66,8 @@ zh-CN:
       models:
         admin:
           attributes:
+            unique_number:
+              no_account: '需要登录账户，请同时填写邮箱和密码'
             role_id:
               own: 不能更改自己的
               too_high: 不能高于自己的权限

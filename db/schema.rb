@@ -10,7 +10,34 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_25_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_000000) do
+  create_table "access_controller_devices", force: :cascade do |t|
+    t.integer "access_controller_id", null: false
+    t.string "send_ip", limit: 15, null: false
+    t.string "dest_ip", limit: 15, null: false
+    t.string "device_id", limit: 3, default: "001", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["access_controller_id"], name: "index_access_controller_devices_on_access_controller_id"
+  end
+
+  create_table "access_controllers", force: :cascade do |t|
+    t.integer "branch_id", null: false
+    t.string "host", null: false
+    t.integer "port", default: 1433, null: false
+    t.string "database", limit: 60, default: "ISTDB", null: false
+    t.string "username", limit: 60, null: false
+    t.string "password", limit: 510, null: false
+    t.string "access_right", limit: 3, default: "000", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "last_synced_at"
+    t.string "last_error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["branch_id"], name: "index_access_controllers_on_branch_id"
+  end
+
   create_table "account_categories", force: :cascade do |t|
     t.string "title", null: false
     t.integer "accounts_count", default: 0, null: false
