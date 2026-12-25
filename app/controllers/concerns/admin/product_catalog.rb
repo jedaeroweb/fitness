@@ -3,23 +3,25 @@
 module Admin::ProductCatalog
   extend ActiveSupport::Concern
 
-  PER_PAGE = 100 # 한 화면에서 끌어서 정렬할 수 있게 넉넉히 보여준다.
-  LIST_PARAMS = %i[category search_word page].freeze
+  LIST_PARAMS = %i[category page].freeze
+
+  include Admin::ListType
 
   included do
     guard_params :product_category_id
     before_action :set_item, only: %i[show edit update destroy move toggle_enable]
-    helper_method :model_class, :catalog_params, :cards?
+    helper_method :model_class, :catalog_params
   end
 
   def index
-    remember_list_type
-    scope = branch_items.search_title(catalog_params[:search_word])
+    set_list_type('list')
+    set_per_page
+    scope = branch_items
     @total = scope.count
     @category_counts = scope.reorder(nil).group('products.product_category_id').count
     @categories = branch_categories.where(id: @category_counts.keys.compact)
     scope = scope.where(products: { product_category_id: catalog_params[:category] }) if catalog_params[:category]
-    @items = scope.preload(preloads).page(params[:page]).per(PER_PAGE)
+    @items = scope.preload(preloads).page(params[:page]).per(@per_page)
 
     respond_to do |format|
       format.html { render 'admin/catalog/index' }
@@ -113,22 +115,9 @@ module Admin::ProductCatalog
     render "admin/catalog/#{action}", **options
   end
 
-  # 목록에서 고른 분류, 검색어, 페이지
+  # 목록에서 고른 분류, 페이지
   def catalog_params
     @catalog_params ||= params.permit(*LIST_PARAMS).to_h.symbolize_keys.compact_blank
-  end
-
-  # 표로 볼지 카드로 볼지는 화면마다 기억한다.
-  def remember_list_type
-    session[list_type_key] = params[:list_type] if params[:list_type].in?(%w[list module])
-  end
-
-  def cards?
-    session[list_type_key] == 'module'
-  end
-
-  def list_type_key
-    "#{model_class.model_name.singular}_list_type"
   end
 
   def product_attributes

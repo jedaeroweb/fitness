@@ -1,20 +1,24 @@
-<%= form_with(model: [:admin, item]) do |form| %>
-  <%= render 'admin/sales/errors', sale: item %>
-  <article class="card info-card">
-    <div class="card-header"><h2><i class="material-icons" aria-hidden="true">edit</i><%= heading %></h2></div>
-    <div class="card-body">
-      <div class="mb-3">
-        <%= form.label :title, class: 'form-label' %>
-        <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
-      </div>
-      <%= form.fields_for :notice_content do |c| %>
-        <%= c.label :content, class: 'form-label' %>
-        <%= c.text_area :content, class: 'form-control', rows: 12, required: true %>
-      <% end %>
+<%= form_with(model: [:admin, notice]) do |form| %>
+  <%= render 'admin/sales/errors', sale: notice %>
+  <article class="mb-3">
+    <h3><%= heading %></h3>
+    <div class="card">
+      <div class="card-body"><div class="row">
+        <div class="col-12 form-group">
+          <%= form.label :title %>
+          <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
+        </div>
+        <%= form.fields_for :notice_content do |c| %>
+          <div class="col-12 form-group">
+            <%= c.label :content %>
+            <%= c.text_area :content, class: 'form-control', rows: 12, required: true %>
+          </div>
+        <% end %>
+      </div></div>
     </div>
   </article>
-  <div class="form-submit d-flex gap-2">
-    <%= form.submit item.new_record? ? t('catalog.save_new') : t('catalog.save'), class: 'btn btn-primary btn-lg flex-grow-1' %>
-    <%= link_to t(:cancel), item.new_record? ? admin_notices_path : admin_notice_path(item), class: 'btn btn-secondary btn-lg' %>
+  <div class="form-submit mt-3">
+    <%= form.submit notice.new_record? ? heading : t(:edit), class: 'btn btn-primary btn-block btn-lg' %>
+    <%= link_to t(:link_list), admin_notices_path, class: 'btn btn-secondary btn-lg' %>
   </div>
 <% end %>

@@ -16,7 +16,7 @@ class AdminBranchesTest < ActionDispatch::IntegrationTest
     %w[administrator super_administrator].each do |role|
       @me.admin.role_admin.update!(role: Role.find_or_create_by!(role: role) { |r| r.title = role })
       get admin_branches_path
-      assert_equal %w[2호점 본점], css_select('#branches .catalog-title').map(&:text)
+      assert_equal %w[2호점 본점], css_select('#branches .setting-title').map(&:text)
       [admin_branch_path(@other), edit_admin_branch_path(@other)].each do |path|
         get path
         assert_response :not_found
@@ -55,7 +55,7 @@ class AdminBranchesTest < ActionDispatch::IntegrationTest
     assert_redirected_to admin_branches_path
     follow_redirect!
     assert_select '.alert', /2호점 지점이 삭제되었습니다/
-    assert_equal %w[본점], css_select('#branches .catalog-title').map(&:text)
+    assert_equal %w[본점], css_select('#branches .setting-title').map(&:text)
     assert_not Session.exists?(login.id)
     delete admin_branch_path(@second)
     assert_response :not_found
@@ -69,8 +69,8 @@ class AdminBranchesTest < ActionDispatch::IntegrationTest
 
   test 'the own branch cannot be deleted' do
     get admin_branches_path
-    assert_select "#branches a.danger[href='#{admin_branch_path(@branch)}']", 0
-    assert_select "#branches a.danger[href='#{admin_branch_path(@second)}']", 1
+    assert_select "#branches a.btn-danger[href='#{admin_branch_path(@branch)}']", 0
+    assert_select "#branches a.btn-danger[href='#{admin_branch_path(@second)}']", 1
     delete admin_branch_path(@branch)
     follow_redirect!
     assert_select '.alert', /자기가 속한 지점은 삭제할 수 없습니다/

@@ -1,3 +1,4 @@
+<% group_titles = list_groups.to_h { |group| [group.id, group.title] } if list_all_groups? %>
 <div id="user-list" class="row">
   <input type="hidden" id="user_list_count" value="<%=@user_counts %>">
   <div class="col-12 table-responsive">
@@ -6,6 +7,7 @@
         <col class="d-none d-lg-table-cell" />
         <col />
         <col />
+        <% if group_titles %><col /><% end %>
       </colgroup>
       <thead class="thead-default">
       <tr>
@@ -14,6 +16,7 @@
         <th>
           <%= t(:phone) %>
         </th>
+        <% if group_titles %><th class="text-end text-nowrap"><%= UserGroup.human_attribute_name(:group_id) %></th><% end %>
       </tr>
       </thead>
       <tbody>
@@ -39,6 +42,10 @@
             <td class="text-nowrap" id="<%= dom_id(user, :list_phone) %>">
               <%= add_hyphen(user.phone.presence) || t(:not_inserted) %>
             </td>
+            <% if group_titles %>
+              <% title = group_titles[user.user_group&.group_id] %>
+              <td class="text-end"><% if title %><span class="badge text-bg-secondary text-truncate align-middle" style="max-width:100px" title="<%= title %>"><%= title %></span><% end %></td>
+            <% end %>
           </tr>
         <% end %>
       <% else %>

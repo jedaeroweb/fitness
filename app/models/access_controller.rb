@@ -69,13 +69,13 @@ class AccessController < ApplicationRecord
     UserUniqueNumber.joins(:user).where(unique_number: card_no, users: { branch_id: branch_id, enable: false }).pluck(:user_id)
   end
 
-  # 오늘 쓸 수 있는 기간제 수강 중 가장 늦게 끝나는 것. PT 같은 횟수제는 출입과 상관없다.
+  # 오늘 쓸 수 있는 기간제 수강 중 가장 늦게 끝나는 것. PT 같은 횟수제는 출입과 상관없고, 휴회 중인 수강으로는 들어올 수 없다.
   def current_enroll(user)
     return unless user.enable? && user.branch_id == branch_id
 
     today = Date.current
     Enroll.for_branch(branch_id).where(orders: { user_id: user.id }).where.not(period_type_id: Course::COUNT)
-          .where(start_date: ..today).open_on(today).order(end_date: :desc).first
+          .where(start_datetime: ..Time.current).open_on(today).not_stopped_on(today).order(end_datetime: :desc).first
   end
 
   def record_result

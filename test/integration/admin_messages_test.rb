@@ -29,9 +29,14 @@ class AdminMessagesTest < ActionDispatch::IntegrationTest
     assert_select '#send_list tbody tr', 1
     assert_select '#send_list td a', text: 'push title'
     assert_select '#send_list td', text: I18n.t(:message_send_all)
-    assert_select '.catalog-categories a.active', text: I18n.t(:message_type_push)
+    assert_select '.nav-pills a.active', text: I18n.t(:message_type_push)
 
-    get admin_messages_path(type: 'unknown')
+    assert_select '#messages > a.btn-primary:last-child', '메세지 보내기'
+
+    get admin_messages_path(type: 'push', list_type: 'module')
+    assert_select '#message_tiles .tile-card', 1
+    assert_select '.view-toggle a[href*="type=push"]', 2
+    get admin_messages_path(type: 'unknown', list_type: 'list')
     assert_select '#send_list tbody tr', 2
   end
 
@@ -193,14 +198,43 @@ class AdminMessagesTest < ActionDispatch::IntegrationTest
     post admin_prepared_messages_path, params: { prepared_message: { title: '만료 안내', prepared_message_content_attributes: { content: "<b>곧</b>\n만료" } } }
     prepared = PreparedMessage.last
     get admin_prepared_messages_path
-    assert_select '.prepared-content', /<b>곧<\/b>\s+만료/
+    assert_select '#prepared_message_list td', /<b>곧<\/b>\s+만료/
+    get admin_prepared_messages_path(list_type: 'module')
+    assert_select '#prepared_message_tiles .tile-desc', /<b>곧<\/b>\s+만료/
+    get admin_prepared_messages_path
+    assert_select '#prepared_message_tiles', 1, '고른 모양을 기억한다'
     patch admin_prepared_message_path(prepared), params: { prepared_message: { title: '' } }
     assert_response :unprocessable_entity
     get admin_prepared_message_path(prepared)
-    assert_select '.card-tools a[data-turbo-method=delete]', 1
+    assert_select '.form-submit a[data-turbo-method=delete]', 1
     delete admin_prepared_message_path(prepared)
     assert_response :see_other
     assert_not PreparedMessage.exists?(prepared.id)
+  end
+
+  test 'prepared messages are switched on and off in the list and on the page' do
+    prepared = PreparedMessage.create!(branch: @branch, title: '만료 안내', prepared_message_content_attributes: { content: '곧 만료' })
+    switch = "##{ActionView::RecordIdentifier.dom_id(prepared, :enable)}"
+    pages = [admin_prepared_messages_path(list_type: 'list'), admin_prepared_messages_path(list_type: 'module'), admin_prepared_message_path(prepared)]
+    { '0' => '미사용', '1' => '사용' }.each do |value, label|
+      patch toggle_enable_admin_prepared_message_path(prepared), params: { enable: value }, as: :turbo_stream
+      assert_response :success
+      assert_equal value == '1', prepared.reload.enable
+      pages.each do |path|
+        get path
+        assert_select "#{switch} label", { text: label, count: 1 }, path
+      end
+      get admin_prepared_message_select_path(popup: true)
+      assert_select 'tr[data-title="만료 안내"]', value.to_i
+    end
+    get admin_prepared_messages_path
+    assert_select '#admin-header .section-tab', '준비된 메시지'
+
+    other = Branch.create!(title: 'b9', company: Company.create!(title: 'c9'), phone: '0299999999')
+    outside = PreparedMessage.create!(branch: other, title: 'x')
+    patch toggle_enable_admin_prepared_message_path(outside), params: { enable: '0' }
+    assert_response :not_found
+    assert outside.reload.enable
   end
 
   test 'prepared message popup carries title and content' do

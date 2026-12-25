@@ -12,7 +12,10 @@ class Order < ApplicationRecord
   has_many :locker_rentals, dependent: :destroy
   has_many :sports_wear_rentals, dependent: :destroy
   has_one :order_content, dependent: :destroy
-  has_one :order_end, dependent: :destroy
+  has_many :order_ends, dependent: :destroy
+  has_many :user_stop_orders, dependent: :destroy
+  has_many :user_stops, through: :user_stop_orders
+  has_one :user_stop_custom, dependent: :destroy
 
   validates :order_products, presence: true
   accepts_nested_attributes_for :order_products, allow_destroy: true
@@ -26,6 +29,11 @@ class Order < ApplicationRecord
   # 할인을 뺀 실제 판매가격
   def sell_price
     total_price - total_discount
+  end
+
+  # 휴회하면 기간을 미루는 것. 횟수로 쓰는 PT 는 미루지 않는다.
+  def stoppable_sales
+    [*enrolls.reject(&:counted?), *locker_rentals].select(&:enable?)
   end
 
   private

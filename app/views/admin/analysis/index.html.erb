@@ -1,0 +1,47 @@
+<% money = ->(value) { number_to_currency(value) } %>
+<% people = ->(value) { t('people.count', count: number_with_delimiter(value)) } %>
+<% month_name = ->(month) { l(month, format: t('sales_report.month_format')) } %>
+<% named = ->(parts, scope) { parts.map { |key, value| [t(key, scope: [:sales_report, scope]), value] } } %>
+<% this_month = Date.current.beginning_of_month %>
+<section id="analyses">
+  <h2 class="list-title mb-3"><%= t('sales_report.analysis') %></h2>
+  <nav class="sub-nav mt-0 mb-3" aria-label="<%= t('sales_report.search_period') %>">
+    <ul class="nav nav-pills">
+      <% %w[period month].each do |type| %>
+        <li class="nav-item"><%= link_to t("sales_report.by_#{type}"), admin_analysis_path(type: type), class: ['nav-link', { active: type == @type }], 'aria-current': ('page' if type == @type) %></li>
+      <% end %>
+    </ul>
+  </nav>
+  <% if @type == 'period' %>
+    <%= render layout: 'admin/accounts/search_form', locals: { url: admin_analysis_path, keep: { type: 'period' } } do %><% end %>
+  <% else %>
+    <div class="month-picker mb-4">
+      <%= link_to admin_analysis_path(type: 'month', month: @month.prev_month), class: 'btn btn-secondary', 'aria-label': t('check_ins.prev_month') do %><i class="material-icons" aria-hidden="true">chevron_left</i><% end %>
+      <strong><%= l(@month, format: t('sales_report.year_month_format')) %></strong>
+      <% if @month < this_month %>
+        <%= link_to admin_analysis_path(type: 'month', month: @month.next_month), class: 'btn btn-secondary', 'aria-label': t('check_ins.next_month') do %><i class="material-icons" aria-hidden="true">chevron_right</i><% end %>
+      <% end %>
+    </div>
+  <% end %>
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-xl-4">
+      <article class="card h-100">
+        <h3 class="card-header">GYM</h3>
+        <div class="card-body">
+          <dl class="analysis-totals">
+            <div><dt><%= t('sales_report.sales') %></dt><dd><%= signed_currency(@analysis.total_sales) %></dd></div>
+            <div><dt><%= t('sales_report.paid_memberships') %></dt><dd><%= people[@analysis.memberships] %></dd></div>
+            <div><dt><%= t('sales_report.paid_pts') %></dt><dd><%= people[@analysis.pts] %></dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4"><%= render 'columns', title: t('sales_report.charts.monthly_sales'), bars: @analysis.monthly_sales.map { |month, value| [month_name[month], value] }, format: money %></div>
+    <div class="col-12 col-md-6 col-xl-4"><%= render 'donut', title: t('sales_report.charts.registrations'), parts: named[@analysis.registrations, :registrations] %></div>
+    <div class="col-12 col-md-6 col-xl-4"><%= render 'donut', title: t('sales_report.charts.kinds'), parts: named[@analysis.kinds, :kinds] %></div>
+    <div class="col-12 col-md-6 col-xl-4"><%= render 'columns', title: t('sales_report.charts.payments'), bars: @analysis.payments, format: money %></div>
+    <div class="col-12 col-md-6 col-xl-4"><%= render 'columns', title: t('sales_report.charts.check_ins'), bars: @analysis.monthly_check_ins.map { |month, value| [month_name[month], value] }, format: people %></div>
+    <div class="col-12 col-md-6 col-xl-4"><%= render 'donut', title: t('sales_report.charts.ages'), parts: named[@analysis.ages, :ages] %></div>
+    <div class="col-12 col-md-6 col-xl-4"><%= render 'donut', title: t('sales_report.charts.genders'), parts: named[@analysis.genders, :genders] %></div>
+  </div>
+</section>

@@ -9,7 +9,7 @@
       <th><%= t('enrolls.status') %></th>
       <th class="text-end"><%= Enroll.human_attribute_name(:price) %></th>
       <% unless show_user %><th class="text-center"><%= t(:memo) %></th><% end %>
-      <% if can?(:update, Enroll) || can?(:destroy, Enroll) %><th class="text-center"><%= t(:manage) %></th><% end %>
+      <% if can?(:update, Enroll) || can?(:destroy, Enroll) %><th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th><% end %>
     </tr>
     </thead>
     <tbody>
@@ -23,7 +23,7 @@
         <% end %>
         <td><%= enroll.order.order_products.map { |line| line.product.title }.join(', ') %></td>
         <td><%= enroll.enroll_trainer&.admin&.name || t('locker_rentals.not_inserted') %></td>
-        <td class="text-nowrap"><%= enroll.quantity %><%= t("enrolls.units.#{enroll.period_unit}") %><% if enroll.counted? %> <small class="text-body-secondary">(<%= t('reservations.remaining', count: enroll.remaining) %>)</small><% end %><br><small class="text-body-secondary"><%= enroll.start_date %> ~ <%= enroll.end_date %></small></td>
+        <td class="text-nowrap"><%= enroll.quantity %><%= t("enrolls.units.#{enroll.period_unit}") %><% if enroll.counted? %> <small class="text-body-secondary">(<%= t('reservations.remaining', count: enroll.remaining) %>)</small><% end %><br><small class="text-body-secondary"><%= sale_period(enroll) %></small></td>
         <td><%= enroll_status_badge(enroll.status) %></td>
         <td class="text-end text-nowrap"><%= number_to_currency(enroll.order.sell_price) %></td>
         <% unless show_user %><td class="text-center text-nowrap"><%= render 'admin/order_contents/button', order: enroll.order %></td><% end %>

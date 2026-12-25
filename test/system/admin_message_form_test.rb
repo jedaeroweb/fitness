@@ -77,7 +77,40 @@ class AdminMessageFormTest < ApplicationSystemTestCase
     assert_no_field 'message[message_picture_attributes][picture]'
   end
 
+  test 'lists switch between list and tiles and fit a phone' do
+    users = %w[김회원 이회원].map.with_index { |name, i| User.create!(branch: @branch, name: name, phone: "0101234123#{i}") }
+    { 1 => '만료 안내', 2 => '휴관 안내' }.each do |type, title|
+      message = Message.create!(branch: @branch, title: title, message_send_type_id: type, message_content_attributes: { content: '이번 주 일요일은 쉽니다.' })
+      users.each { |user| message.message_receivers.create!(user: user) }
+      message.message_results.create!(result_code: 1, result_message: 'ok', msg_id: 1, msg_type: 'SMS', success_cnt: 2)
+    end
+    shot 'msg_new'
+    { admin_messages_path => 2, admin_prepared_messages_path => 12 }.each_with_index do |(path, count), i|
+      visit path
+      assert_selector '.table tbody tr', count: count
+      shot "msg_list#{i}"
+      click_link '타일형'
+      assert_selector '.tile-card', count: count
+      shot "msg_tiles#{i}"
+      first('.tile-title a').click
+      assert_selector '.form-submit', text: '목록으로'
+      shot "msg_show#{i}"
+    end
+    visit new_admin_prepared_message_path
+    shot 'msg_prepared_new'
+    current_window.resize_to(420, 900)
+    [admin_messages_path(list_type: 'list'), admin_messages_path(list_type: 'module'), new_admin_message_path, admin_prepared_messages_path(list_type: 'list')].each_with_index do |path, i|
+      visit path
+      assert_equal true, evaluate_script('document.documentElement.scrollWidth <= window.innerWidth'), path
+      shot "msg_mobile#{i}"
+    end
+  end
+
   private
+
+  def shot(name)
+    page.save_screenshot("#{ENV['SHOT_DIR']}/#{name}.png") if ENV['SHOT_DIR']
+  end
 
   # Bootstrap은 열리는 애니메이션 중에는 닫기를 무시하므로 끝날 때까지 기다린다.
   def open_popup(link = :insert_from_prepared_message)

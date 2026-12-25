@@ -8,6 +8,8 @@ class Enroll < ApplicationRecord
   has_many :reservations, dependent: :nullify
 
   scope :counted, -> { where(period_type_id: Course::COUNT) }
+  # 그날 휴회 중인 수강을 뺀다.
+  scope :not_stopped_on, ->(date) { where.not(order_id: UserStopOrder.where(user_stop_id: UserStop.on(date).select(:id)).select(:order_id)) }
 
   attribute :course_id, :integer
   attribute :trainer_id, :integer
@@ -23,7 +25,7 @@ class Enroll < ApplicationRecord
   end
 
   # 바뀐 수강 기간을 출입통제 서버에 맞춘다.
-  after_save -> { AccessController.sync_later(order.user) }, if: -> { %w[start_date end_date enable order_id].any? { |name| saved_change_to_attribute?(name) } }
+  after_save -> { AccessController.sync_later(order.user) }, if: -> { %w[start_datetime end_datetime enable order_id].any? { |name| saved_change_to_attribute?(name) } }
   after_destroy -> { AccessController.sync_later(order.user) }
 
   def self.for_branch(branch_id)

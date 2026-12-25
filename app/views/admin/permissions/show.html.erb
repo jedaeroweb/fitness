@@ -1,6 +1,6 @@
-<section id="permissions" class="catalog">
-  <div class="catalog-bar">
-    <h2><%= t('admin_menu.permissions') %></h2>
+<section id="permissions">
+  <div class="list-toolbar">
+    <h2 class="list-title"><%= t('admin_menu.permissions') %></h2>
     <%= link_to t('admin_menu.roles'), admin_roles_path, class: 'btn btn-secondary' %>
   </div>
   <nav class="permission-kinds" aria-label="<%= t('admin_menu.permissions') %>">
@@ -9,7 +9,7 @@
   </nav>
   <% if @by_employee %>
     <% if @subject.nil? %>
-      <div class="card card-body text-center text-body-secondary py-5"><%= t('permissions.no_employees') %></div>
+      <p class="board-empty"><%= t('permissions.no_employees') %></p>
     <% else %>
       <%= form_with url: admin_permissions_path, method: :get, class: 'permission-employee', data: { controller: 'auto-submit' } do %>
         <%= label_tag :employee_id, t('people.employees'), class: 'form-label mb-0' %>
@@ -17,31 +17,33 @@
       <% end %>
     <% end %>
   <% else %>
-    <nav class="catalog-categories" aria-label="<%= t('permissions.by_role') %>">
-      <% @roles.each do |role| %>
-        <%= link_to role.title, admin_permissions_path(role_id: role), class: ('active' if role == @subject), 'aria-current': ('page' if role == @subject) %>
-      <% end %>
+    <nav class="sub-nav mt-0 mb-3" aria-label="<%= t('permissions.by_role') %>">
+      <ul class="nav nav-pills">
+        <% @roles.each do |role| %>
+          <li class="nav-item"><%= link_to role.title, admin_permissions_path(role_id: role), class: ['nav-link', { active: role == @subject }], 'aria-current': ('page' if role == @subject) %></li>
+        <% end %>
+      </ul>
     </nav>
   <% end %>
   <% if @subject %>
-    <p class="sort-hint"><%= t(@by_employee ? 'permissions.employee_hint' : 'permissions.role_hint') %></p>
+    <p class="small text-body-secondary"><%= t(@by_employee ? 'permissions.employee_hint' : 'permissions.role_hint') %></p>
     <%= form_with url: admin_permissions_path(subject_params), method: :patch, id: 'permission-form', data: { controller: 'permission-matrix' } do %>
-      <article class="card overflow-hidden">
+      <article>
         <div class="table-responsive">
           <table class="table table-hover align-middle mb-0 permission-table">
             <thead class="thead-default">
             <tr>
-              <th scope="col" class="ps-3"><%= t('permissions.feature') %></th>
+              <th scope="col"><%= t('permissions.feature') %></th>
               <% Permission::ACTIONS.each do |action| %><th scope="col" class="text-center"><%= t("permissions.actions.#{action}") %></th><% end %>
             </tr>
             </thead>
             <% Permission::GROUPS.each do |group, features| %>
               <tbody>
-              <tr class="permission-group"><th colspan="5" scope="rowgroup" class="ps-3"><%= t("permissions.groups.#{group}") %></th></tr>
+              <tr class="permission-group"><th colspan="5" scope="rowgroup"><%= t("permissions.groups.#{group}") %></th></tr>
               <% features.each do |feature, actions| %>
                 <% name = t("permissions.features.#{feature}") %>
                 <tr>
-                  <th scope="row" class="ps-3"><%= name %><% if feature == :group && !@current_branch.use_groups? %><small><%= t('permissions.group_unused') %></small><% end %></th>
+                  <th scope="row"><%= name %><% if feature == :group && !@current_branch.use_groups? %><small><%= t('permissions.group_unused') %></small><% end %></th>
                   <% Permission::ACTIONS.each do |action| %>
                     <% next concat(tag.td('–', class: 'text-center text-body-tertiary', 'aria-hidden': true)) unless actions.include?(action) %>
                     <% allowed = @allowed[feature.to_s][action]; base = @base[feature.to_s][action] %>

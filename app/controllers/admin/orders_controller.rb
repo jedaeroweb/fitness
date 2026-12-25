@@ -1,15 +1,17 @@
 class Admin::OrdersController < Admin::AdminController
+  include Admin::ListType
+
   before_action :set_order, only: [:show, :edit, :update, :destroy]
 
   # GET /facilities
   # GET /facilities.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_per_page
 
     condition = { :products => { branch_id: session[:branch_id], enable: true } }
 
     @order_count = Order.joins(:products).where(condition).count
-    @orders = Order.joins(:products).where(condition).preload(:user, :products).page(params[:page]).per(params[:per_page]).order('id desc')
+    @orders = Order.joins(:products).where(condition).preload(:user, :products).page(params[:page]).per(@per_page).order('id desc')
   end
 
   # GET /facilities/1

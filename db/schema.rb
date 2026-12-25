@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_040500) do
   create_table "access_controller_devices", force: :cascade do |t|
     t.integer "access_controller_id", null: false
     t.string "send_ip", limit: 15, null: false
@@ -295,8 +295,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
     t.integer "order_id", null: false
     t.integer "period_type_id", default: 1, null: false
     t.integer "quantity", default: 1, null: false
-    t.date "start_date", null: false
-    t.date "end_date", null: false
+    t.datetime "start_datetime", null: false
+    t.datetime "end_datetime", null: false
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -398,8 +398,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
     t.integer "period_type_id", default: 1, null: false
     t.integer "no"
     t.integer "quantity", default: 1, null: false
-    t.date "start_date", null: false
-    t.date "end_date", null: false
+    t.datetime "start_datetime", null: false
+    t.datetime "end_datetime", null: false
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -525,11 +525,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
 
   create_table "order_ends", force: :cascade do |t|
     t.integer "order_id", null: false
-    t.date "origin_end_date", null: false
-    t.date "change_end_date", null: false
+    t.datetime "origin_end_datetime", null: false
+    t.datetime "change_end_datetime", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["order_id"], name: "index_order_ends_on_order_id", unique: true
+    t.index ["order_id"], name: "index_order_ends_on_order_id"
   end
 
   create_table "order_products", force: :cascade do |t|
@@ -694,6 +694,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
   create_table "service_levels", force: :cascade do |t|
     t.string "title", limit: 60, null: false
     t.integer "price", default: 0, null: false
+    t.integer "limit_count", default: 1000, null: false
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -712,8 +713,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
     t.integer "order_id", null: false
     t.integer "period_type_id", default: 1, null: false
     t.integer "quantity", default: 1, null: false
-    t.date "start_date", null: false
-    t.date "end_date", null: false
+    t.datetime "start_datetime", null: false
+    t.datetime "end_datetime", null: false
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -830,6 +831,67 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
     t.index ["user_id"], name: "index_user_pictures_on_user_id"
   end
 
+  create_table "user_stop_contents", force: :cascade do |t|
+    t.integer "user_stop_id", null: false
+    t.text "content", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_stop_id"], name: "index_user_stop_contents_on_user_stop_id", unique: true
+  end
+
+  create_table "user_stop_customs", force: :cascade do |t|
+    t.integer "order_id", null: false
+    t.integer "custom_days", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_user_stop_customs_on_order_id", unique: true
+  end
+
+  create_table "user_stop_orders", force: :cascade do |t|
+    t.integer "user_stop_id", null: false
+    t.integer "order_id", null: false
+    t.integer "stop_day_count", default: 0, null: false
+    t.datetime "origin_start_datetime"
+    t.datetime "origin_end_datetime"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_user_stop_orders_on_order_id"
+    t.index ["user_stop_id", "order_id"], name: "index_user_stop_orders_on_user_stop_id_and_order_id", unique: true
+  end
+
+  create_table "user_stop_requests", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.date "stop_start_date", null: false
+    t.date "stop_end_date", null: false
+    t.string "description", limit: 200
+    t.boolean "complete", default: false, null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_stop_requests_on_user_id"
+  end
+
+  create_table "user_stop_schedules", force: :cascade do |t|
+    t.integer "user_stop_id", null: false
+    t.date "schedule_date", null: false
+    t.boolean "enable", default: true, null: false
+    t.index ["user_stop_id"], name: "index_user_stop_schedules_on_user_stop_id", unique: true
+  end
+
+  create_table "user_stops", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.date "stop_start_date", null: false
+    t.date "stop_end_date"
+    t.integer "stop_day_count", default: 1, null: false
+    t.date "request_date", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_stops_on_user_id"
+  end
+
   create_table "user_trainers", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "admin_id", null: false
@@ -848,6 +910,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_020000) do
     t.float "weight", null: false
     t.datetime "created_at", null: false
     t.index ["user_id", "created_at"], name: "index_user_weights_on_user_id_and_created_at"
+    t.index ["user_id"], name: "index_user_weights_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|

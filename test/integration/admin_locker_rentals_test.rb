@@ -41,6 +41,45 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     assert_no_match '여자락커', css_select('#locker_rental_list').text
   end
 
+  test 'the board shows tiles first and can be only a list' do
+    LockerBreakdown.create!(locker: @locker, no: 3, description: '문 고장')
+    rent = lambda do |no, from, to|
+      rental = LockerRental.new(user_id: @member.id, locker: @locker, no: no, quantity: 1, start_date: Date.current + from, end_date: Date.current + to, price: 10_000, payment_method: 'card', transaction_date: Date.current)
+      assert rental.save_sale(@branch.id), rental.errors.full_messages.join
+      rental
+    end
+    using = rent.(2, 0, 29)
+    reserved = rent.(2, 30, 59)
+    unassigned = rent.(4, 0, 9).tap { |rental| rental.update_columns(no: nil) }
+    get admin_locker_rentals_path(locker_id: @locker.id, no: 2)
+    assert_select '.locker-board article', 5
+    assert_select '#locker_status, #selected_locker, #unassigned_rentals', 3
+    assert_select '.view-toggle a.active[title=타일형]'
+
+    get css_select('.view-toggle a[title=목록형]').first['href']
+    assert_select '.locker-board, #locker_status, #selected_locker, #unassigned_rentals, #locker_buttons, aside .card', 0
+    assert_select '.nav-pills a.active', '여자락커'
+    rows = css_select('#locker_list tbody tr').to_a
+    assert_equal %w[await using reserved breakdown await await using], rows.map { |row| row['data-status'] }
+    assert_match(/2.*사용.*김회원.*#{Date.current} ~ #{Date.current + 29}.*10,000/m, rows[1].text)
+    assert_match(/미정/, rows[6].text)
+    buttons = rows.map { |row| row.css('td:last-child a, td:last-child button').map { |button| button.text.strip } }
+    assert_equal [%w[대여 고장등록], ['대여 예약', *%w[재대여 수정 이동 종료]], ['대여 예약', *%w[재대여 수정 이동 종료]], %w[고장해제], %w[대여 고장등록]], buttons.first(5)
+    assert_equal %w[수정 이동 종료], buttons.last
+    [using, reserved, unassigned].zip(rows.values_at(1, 2, 6)) { |rental, row| assert_equal 1, row.css("a[href='#{edit_admin_locker_rental_path(rental)}']").size }
+    assert_select '.translation_missing', 0
+
+    get admin_enrolls_path
+    assert_select '.view-toggle a.active[title=목록형]'
+    get admin_locker_rentals_path(list_type: 'module')
+    assert_select '.locker-board article', 5
+
+    log_in create_admin(@branch, email: 'rd@example.com', role: 'reader')
+    get admin_locker_rentals_path(list_type: 'list')
+    assert_select '#locker_list tbody tr', 7
+    assert_select '#locker_list .btn', 0
+  end
+
   test 'without lockers it asks to register one, and the locker form sets the numbers' do
     @locker.hide
     get admin_locker_rentals_path
@@ -149,7 +188,7 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
       assert_response :success, path
     end
     get admin_accounts_path
-    assert_select 'td', text: '카드결제'
+    assert_select '#sales_total td', text: /여자락커/
   end
 
   test 'mixed payments are saved separately and must match the price' do
@@ -205,7 +244,7 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     assert_select "#locker_buttons a[href='#{edit_admin_locker_rental_path(reservation)}']"
 
     patch finish_admin_locker_rental_path(reservation)
-    assert_equal [first.end_date + 1, first.end_date + 30], reservation.reload.values_at(:start_date, :end_date)
+    assert_equal [first.end_date + 1, Date.current, first.end_date + 30], reservation.reload.then { |r| [r.start_date, r.end_date, r.order.order_ends.sole.origin_end_datetime.to_date] }
     assert_equal :ended, reservation.status
   end
 
@@ -264,14 +303,14 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     end
 
     patch finish_admin_locker_rental_path(rental), params: { end_date: Date.current, insert_refund: 1, price: 7_000, payment_method: 'cash' }
-    assert_equal [Date.current, Date.current + 20], rental.reload.then { |r| [r.end_date, r.order.order_end.origin_end_date] }
+    assert_equal [Date.current, Date.current + 20], rental.reload.then { |r| [r.end_date, r.order.order_ends.sole.origin_end_datetime.to_date] }
     refund = rental.order.accounts.find_by!(account_category_id: Account::REFUND)
     assert_equal [7_000, 0, [Payment::CASH]], [refund.account, refund.income, refund.payment_ids]
     follow_redirect!
     assert_select '#locker-1[data-status=await]'
     get edit_admin_locker_rental_path(rental)
     assert_response :not_found
-    get admin_accounts_path
+    get admin_order_days_path
     assert_select 'td', text: /-7,000/
     rent(no: 1)
     assert_response :redirect
@@ -281,8 +320,13 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     rent(no: 1)
     rental = LockerRental.last
     LockerBreakdown.create!(locker: @locker, no: 1)
-    assert_no_difference('OrderEnd.count') { patch finish_admin_locker_rental_path(rental), params: { end_date: Date.current + 3 } }
-    assert_equal [Date.current + 3, :using], rental.reload.then { |r| [r.end_date, r.status] }
+    assert_difference('OrderEnd.count', 1) { patch finish_admin_locker_rental_path(rental), params: { end_date: Date.current + 3 } }
+    assert_equal [Date.current + 3, :using, [rental]], rental.reload.then { |r| [r.end_date, r.status, LockerRental.active.to_a] }
+    # 직원이 이미 종료했으므로 그날이 지나면 번호가 빈다.
+    travel(4.days) { assert_equal [:ended, []], [rental.reload.status, LockerRental.active.to_a] }
+    # 그 뒤 기간을 다시 늘렸으면 다시 종료해야 빈다.
+    rental.update_columns(end_datetime: LockerRental.end_of(Date.current + 9))
+    travel(10.days) { assert_equal [:expired, [rental]], [rental.reload.status, LockerRental.active.to_a] }
   end
 
   test 'expired rentals stay until they are finished' do
@@ -313,6 +357,8 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
     assert_redirected_to back
     patch finish_admin_locker_rental_path(record), params: { end_date: Date.current }
     assert_equal '이미 종료한 대여입니다', flash[:alert]
+    get back
+    assert_select '#locker_rental_list del', { text: (Date.current.months_since(1) - 1).to_s, count: 1 }
 
     # 기간만 지난 대여는 종료하지 않아도 지울 수 있고, 지우면 번호가 빈다.
     rent(no: 2, start_date: Date.current - 40, end_date: Date.current - 10)
@@ -324,7 +370,7 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
 
     assert_difference({ 'LockerRental.count' => -1, 'Order.count' => -1, 'OrderEnd.count' => -1, 'OrderContent.count' => -1, 'Account.count' => 0 }) { delete admin_locker_rental_path(record) }
     assert_redirected_to back
-    get admin_accounts_path
+    get admin_order_days_path
     assert_select 'td', text: /-20,000/
   end
 
@@ -366,6 +412,42 @@ class AdminLockerRentalsTest < ActionDispatch::IntegrationTest
       assert_response :not_found, path
     end
     assert_not rental.reload.ended?
+  end
+
+  test 'tiles show every locker and the list opens the page of the picked one' do
+    @locker.update!(quantity: 30)
+    numbers = -> { css_select('.locker-board article, #locker_list tbody tr').map { |item| item['id'][/\d+/].to_i } }
+    get admin_locker_rentals_path(per_page: 6, page: 3)
+    assert_equal (1..30).to_a, numbers.call
+    assert_select '.list-toolbar select, .pagination', 0
+    get admin_locker_rentals_path(list_type: 'list')
+    assert_equal (1..12).to_a, numbers.call
+    get admin_locker_rentals_path(locker_id: @locker.id, page: 3)
+    assert_equal (25..30).to_a, numbers.call
+    get admin_locker_rentals_path(locker_id: @locker.id, no: 20, per_page: 6)
+    assert_equal (19..24).to_a, numbers.call
+    assert_select '.pagination a[href*="no="], .pagination a[href*="per_page"]', 0
+    assert_select ".pagination a[href*='locker_id=#{@locker.id}']"
+    get admin_locker_rentals_path(per_page: 1000)
+    assert_equal (1..6).to_a, numbers.call, '고른 개수를 기억하고, 없는 개수는 무시한다'
+  end
+
+  test 'every board lets you choose how many to see' do
+    paths = [admin_enrolls_path, admin_orders_path, admin_order_days_path, admin_search_ys_path, admin_sports_wear_rentals_path, admin_course_categories_path, admin_counsels_path, admin_searches_path, admin_courses_path, admin_lockers_path,
+             admin_sports_wears_path, admin_products_path, admin_messages_path, admin_prepared_messages_path, admin_notices_path, admin_error_reports_path, admin_counsel_edit_logs_path, admin_branches_path, admin_jobs_path,
+             admin_visit_routes_path, admin_roles_path, admin_no_fcs_path]
+    paths.each do |path|
+      get path
+      assert_response :success, path
+      assert_equal ['6개씩 보기', '12개씩 보기', '18개씩 보기', '24개씩 보기'], css_select('select#per_page option').map(&:text), path
+      assert_select 'select#per_page option[selected]', '12개씩 보기', path
+      get path, params: { per_page: 18 }
+      get path
+      assert_select 'select#per_page option[selected]', '18개씩 보기', path
+    end
+    get admin_counsels_path(search_word: '김', page: 2)
+    assert_select '.per-page input[type=hidden][name=search_word][value=김]', 1
+    assert_select '.per-page input[name=page]', 0
   end
 
   private

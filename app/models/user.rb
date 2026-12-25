@@ -52,6 +52,8 @@ class User < ApplicationRecord
   has_many :user_contents, dependent: :destroy
   has_many :reservations, dependent: :destroy
   has_many :user_authentications, dependent: :destroy
+  has_many :user_stops, dependent: :destroy
+  has_many :user_stop_requests, dependent: :destroy
 
   accepts_nested_attributes_for :user_fc, allow_destroy: true, update_only: true
   accepts_nested_attributes_for :user_trainer, allow_destroy: true, update_only: true

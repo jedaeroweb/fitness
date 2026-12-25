@@ -16,7 +16,6 @@ zh-CN:
       count: 次
     statuses:
       using: 进行中
-      expired: 已到期
       reserved: 预约
       ended: 已结束
     messages:

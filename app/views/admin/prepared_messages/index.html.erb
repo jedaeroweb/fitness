@@ -1,29 +1,8 @@
-<section id="prepared-messages" class="catalog">
-  <div class="catalog-bar">
-    <h2><%= t(:prepared_message_list) %> <span id="list_count" class="badge"><%= t('catalog.count', count: number_with_delimiter(@prepared_message_count)) %></span></h2>
-    <% if can? :create, PreparedMessage %>
-      <%= link_to new_admin_prepared_message_path, class: 'btn btn-primary catalog-add' do %><i class="material-icons" aria-hidden="true">add</i><%= t(:new_prepared_message) %><% end %>
-    <% end %>
-  </div>
-  <% if @prepared_messages.empty? %>
-    <div class="card card-body text-center text-body-secondary py-5">
-      <i class="material-icons d-block fs-1 mb-2" aria-hidden="true">drafts</i><%= t('admin_messages.no_prepared') %>
-    </div>
-  <% else %>
-    <div class="catalog-cards prepared-cards">
-      <% @prepared_messages.each do |prepared_message| %>
-        <article class="card">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start gap-2">
-              <h3><%= link_to prepared_message.title, admin_prepared_message_path(prepared_message), class: 'catalog-title' %></h3>
-              <%= render 'tools', prepared_message: prepared_message %>
-            </div>
-            <p class="prepared-content"><%= prepared_message.prepared_message_content.content %></p>
-            <small class="text-body-secondary mt-auto"><%= get_dt_format(prepared_message.created_at) %></small>
-          </div>
-        </article>
-      <% end %>
-    </div>
-    <div class="mt-3"><%= paginate @prepared_messages %></div>
+<section id="prepared-messages">
+  <%= render 'admin/shared/list_toolbar', title: t(:prepared_message_list), summary: raw(t(:there_are_n_prepared_messages, count: number_with_delimiter(@prepared_message_count))) %>
+  <%= render list_mode? ? 'list' : 'tiles', prepared_messages: @prepared_messages %>
+  <div class="mt-3"><%= paginate @prepared_messages, params: { list_type: nil, per_page: nil } %></div>
+  <% if can? :create, PreparedMessage %>
+    <%= link_to t(:new_prepared_message), new_admin_prepared_message_path, class: 'btn btn-primary' %>
   <% end %>
 </section>

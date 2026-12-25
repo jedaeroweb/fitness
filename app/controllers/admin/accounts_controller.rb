@@ -1,80 +1,49 @@
+# 매출정보의 영업일보
 class Admin::AccountsController < Admin::AdminController
-  before_action :set_account, only: [:show, :edit, :update, :destroy]
+  include Admin::ListType
+  include Admin::SalesScreen
 
-  # GET /courses
-  # GET /courses.json
+  # GET /accounts
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    @report = SalesReport.new(session[:branch_id], period)
 
-    condition = { branch_id: session[:branch_id], enable: true }
-
-    @account_count = Account.where(condition).count
-    @accounts = Account.where(condition).includes(:user, :account_category, :products, :payments).page(params[:page]).per(params[:per_page]).order('id desc')
+    respond_to do |format|
+      format.html
+      format.xlsx { send_excel(t('sales_report.daily_report'), *index_sheets) }
+    end
   end
 
-  # GET /Users/1
-  # GET /Users/1.json
+  # GET /accounts/1
+  # 상품 하나의 거래 내역. id 는 상품 번호
   def show
-  end
-
-  # GET /Users/new
-  def new
-    @account = Account.new
-  end
-
-  # GET /Users/1/edit
-  def edit
-  end
-
-  # POST /Users
-  # POST /Users.json
-  def create
-    @account = Account.new(account_params)
+    set_per_page
+    @product = Product.where(branch_id: session[:branch_id]).find(params[:id])
+    list = SalesReport.new(session[:branch_id], period).details(@product, search_params[:in_out])
 
     respond_to do |format|
-      if @account.save
-        format.html { redirect_to @account, notice: t(:message_success_create) }
-        format.json { render :show, status: :created, location: @account }
-      else
-        format.html { render :new }
-        format.json { render json: @account.errors, status: :unprocessable_entity }
-      end
-    end
-  end
-
-  # PATCH/PUT /Users/1
-  # PATCH/PUT /Users/1.json
-  def update
-    respond_to do |format|
-      if @account.update(account_params)
-        format.html { redirect_to @account, notice: t(:message_success_update) }
-        format.json { render :show, status: :ok, location: @account }
-      else
-        format.html { render :edit }
-        format.json { render json: @account.errors, status: :unprocessable_entity }
-      end
-    end
-  end
-
-  # DELETE /Users/1
-  # DELETE /Users/1.json
-  def destroy
-    @account.destroy
-    respond_to do |format|
-      format.html { redirect_to admin_accounts_url, notice: t(:message_success_delete) }
-      format.json { head :no_content }
+      format.html { @accounts = list.page(params[:page]).per(@per_page) }
+      format.xlsx { send_excel(@product.title, show_sheet(list)) }
     end
   end
 
   private
 
-  # Use callbacks to share common setup or constraints between actions.
-  def set_account
-    @account = Account.find(params[:id])
+  def extra_params = %i[in_out]
+
+  def index_sheets
+    text = ->(*names) { names.map { |name| t(name, scope: :sales_report) } }
+    title = helpers.method(:sales_product_title)
+    [
+      [*text[:total], text[:product, :requests, :count, :cash, :card, :total], @report.rows.map { |row| [title[row.product], row.requests, row.count, row.cash, row.card, row.total] }],
+      [*text[:income], text[:product, :count, :cash, :card, :total], @report.rows.map { |row| [title[row.product], *row.income.to_a] }],
+      [*text[:refund], text[:product, :count, :cash, :card, :total], @report.refunds.map { |row| [title[row.product], *row.refund.to_a] }]
+    ]
   end
 
-  # Only allow a list of trusted parameters through.
-  def account_params
-    params.fetch(:account, {}).merge(admin_id: session[:admin_id],branch_id: session[:branch_id])
+  def show_sheet(list)
+    header = %i[category user in_out date cash card].map { |name| t(name, scope: :sales_report) }
+    [t('sales_report.details'), header, list.map do |account|
+      [account.account_category.title, account.user&.name || t('counsels.deleted_user'), t(account.income == 1 ? :income : :outcome, scope: :sales_report), account.transaction_date.to_s, account.cash, account.card]
+    end]
   end
 end

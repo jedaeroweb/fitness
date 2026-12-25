@@ -1,5 +1,4 @@
 class Product < ApplicationRecord
-  include CatalogListing
 
   validates_presence_of :title, :price
   validates :order_no, numericality: { only_integer: true }

@@ -5,12 +5,12 @@ class Admin::SportsWearRentalsController < Admin::OrdersController
   # GET /Users
   # GET /Users.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_per_page
 
     condition = { :orders => { branch_id: session[:branch_id], enable: true } }
 
     @sports_wear_rental_count = SportsWearRental.joins(:order).where(condition).count
-    @sports_wear_rentals = SportsWearRental.joins(:order).where(condition).page(params[:page]).per(params[:per_page])
+    @sports_wear_rentals = SportsWearRental.joins(:order).where(condition).page(params[:page]).per(@per_page)
   end
 
   # GET /Users/1

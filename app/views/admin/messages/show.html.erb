@@ -1,41 +1,40 @@
-<section id="show-message" class="catalog">
-  <%= link_to admin_messages_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:message_list) %><% end %>
+<section id="show-message">
+  <h2 class="di-title"><%= t(:show_message) %></h2>
   <div class="row g-3">
     <div class="col-12 col-lg-7 col-xxl-8">
-      <article class="card info-card">
-        <div class="card-header">
-          <h2><i class="material-icons" aria-hidden="true">chat</i><%= t(:show_message) %></h2>
-          <% if can?(:destroy, @message) %>
-            <span class="card-tools"><%= card_tool 'delete', t(:delete), admin_message_path(@message), class: 'danger', data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } %></span>
-          <% end %>
-        </div>
-        <div class="card-body">
-          <dl class="info-list">
-            <%= info_item t(:send_type, scope: [:activerecord, :attributes, :message]), message_type_badge(@message) %>
-            <%= info_item t(:user_id, scope: [:activerecord, :attributes, :message_receiver]), message_receiver_names(@message, 30) %>
-            <%= info_item t('admin_messages.sender'), @message.message_sender&.admin&.name %>
-            <%= info_item t('home_messages.sent_at'), l(@message.created_at, format: :short) %>
-            <%= info_item t(:message_sms_fee), message_fee(@message) %>
-          </dl>
+      <article class="mb-3">
+        <h3><%= t(:show_message) %></h3>
+        <div class="card info-card">
+          <div class="card-body">
+            <dl class="info-list">
+              <%= info_item t(:send_type, scope: [:activerecord, :attributes, :message]), message_type_badge(@message) %>
+              <%= info_item t(:user_id, scope: [:activerecord, :attributes, :message_receiver]), message_receiver_names(@message, 30) %>
+              <%= info_item t('admin_messages.sender'), @message.message_sender&.admin&.name %>
+              <%= info_item t('home_messages.sent_at'), l(@message.created_at, format: :short) %>
+              <%= info_item t(:message_sms_fee), message_fee(@message) %>
+            </dl>
+          </div>
         </div>
       </article>
-      <article class="card info-card">
-        <div class="card-header"><h2><i class="material-icons" aria-hidden="true">fact_check</i><%= t(:message_result) %></h2></div>
-        <% if @message.message_results.empty? %>
-          <div class="card-body text-body-secondary"><%= t('admin_messages.waiting') %></div>
-        <% else %>
-          <ul id="message_results" class="list-group list-group-flush">
-            <% @message.message_results.each do |result| %>
-              <li class="list-group-item bg-transparent d-flex flex-wrap align-items-center gap-2">
-                <i class="material-icons <%= result.success? ? 'text-success' : 'text-danger' %>" aria-hidden="true"><%= result.success? ? 'check_circle' : 'error_outline' %></i>
-                <strong><%= result.msg_type %></strong>
-                <span><%= t(:message_result_count, success: result.success_cnt, error: result.error_cnt) %></span>
-                <small class="text-body-secondary text-break"><%= result.result_message %></small>
-                <% if result.test_mode? %><span class="badge text-bg-warning ms-auto"><%= t(:message_test_mode) %></span><% end %>
-              </li>
-            <% end %>
-          </ul>
-        <% end %>
+      <article class="mb-3">
+        <h3><%= t(:message_result) %></h3>
+        <div class="card info-card">
+          <% if @message.message_results.empty? %>
+            <div class="card-body text-body-secondary"><%= t('admin_messages.waiting') %></div>
+          <% else %>
+            <ul id="message_results" class="list-group list-group-flush">
+              <% @message.message_results.each do |result| %>
+                <li class="list-group-item bg-transparent d-flex flex-wrap align-items-center gap-2">
+                  <i class="material-icons <%= result.success? ? 'text-success' : 'text-danger' %>" aria-hidden="true"><%= result.success? ? 'check_circle' : 'error_outline' %></i>
+                  <strong><%= result.msg_type %></strong>
+                  <span><%= t(:message_result_count, success: result.success_cnt, error: result.error_cnt) %></span>
+                  <small class="text-body-secondary text-break"><%= result.result_message %></small>
+                  <% if result.test_mode? %><span class="badge text-bg-warning ms-auto"><%= t(:message_test_mode) %></span><% end %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+        </div>
       </article>
     </div>
     <div class="col-12 col-lg-5 col-xxl-4">
@@ -47,5 +46,9 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="form-submit mt-3">
+    <%= render 'buttons', message: @message, size: 'btn-lg' %>
+    <%= link_to t(:link_list), admin_messages_path, class: 'btn btn-secondary btn-lg' %>
   </div>
 </section>

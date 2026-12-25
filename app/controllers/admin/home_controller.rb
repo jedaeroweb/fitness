@@ -3,7 +3,7 @@ class Admin::HomeController < Admin::AdminController
   include Admin::MemberSummary
 
   # 탭마다 볼 수 있어야 하는 자료
-  TABS = { enrolls: Enroll, stops: Enroll, locker_rentals: LockerRental, sports_wear_rentals: SportsWearRental, check_ins: CheckIn, accounts: Account,
+  TABS = { enrolls: Enroll, stops: UserStop, locker_rentals: LockerRental, sports_wear_rentals: SportsWearRental, check_ins: CheckIn, accounts: Account,
            body_indexes: UserHeight, memos: UserContent, reservations: Reservation, counsels: Counsel, messages: Message }.stringify_keys.transform_values(&:name).freeze
 
   skip_load_and_authorize_resource
@@ -35,8 +35,8 @@ class Admin::HomeController < Admin::AdminController
     common_index
 
     # page 는 왼쪽 회원 목록이 쓴다.
-    @enrolls = Enroll.for_branch(session[:branch_id]).where(orders: { user_id: @user }).preload(enroll_trainer: :admin, order: [:order_content, :order_end, { order_products: :product }])
-                     .order(end_date: :desc, id: :desc).page(params[:enroll_page]).per(10)
+    @enrolls = Enroll.for_branch(session[:branch_id]).where(orders: { user_id: @user }).preload(enroll_trainer: :admin, order: [:order_content, :order_ends, { order_products: :product }])
+                     .order(end_datetime: :desc, id: :desc).page(params[:enroll_page]).per(10)
   end
 
   def locker_rentals
@@ -44,11 +44,15 @@ class Admin::HomeController < Admin::AdminController
 
     # 종료한 대여도 내역에 남긴다. page 는 왼쪽 회원 목록이 쓴다.
     @locker_rentals = LockerRental.joins(:order).where(enable: true, orders: { user_id: @user, branch_id: session[:branch_id], enable: true })
-                                  .preload(locker: :product, order: [:order_content, :order_end]).order(start_date: :desc, id: :desc).page(params[:locker_rental_page]).per(10)
+                                  .preload(locker: :product, order: [:order_content, :order_ends]).order(start_datetime: :desc, id: :desc).page(params[:locker_rental_page]).per(10)
   end
 
   def stops
     common_index
+
+    # page 는 왼쪽 회원 목록이 쓴다.
+    @stops = UserStop.kept.where(user_id: @user).preload(:user_stop_content, orders: [:enrolls, { locker_rentals: { locker: :product }, order_products: :product }])
+                     .order(stop_start_date: :desc, id: :desc).page(params[:stop_page]).per(10)
   end
 
   def sports_wear_rentals

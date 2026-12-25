@@ -14,23 +14,26 @@ class AdminSettingsTest < ActionDispatch::IntegrationTest
     { Job => 'jobs', VisitRoute => 'visit_routes' }.each do |model, name|
       key = name.singularize
       get "/admin/#{name}"
-      assert_select '.catalog .card-body', /없습니다/
+      assert_select 'tbody td', /없습니다/
       post "/admin/#{name}", params: { key => { title: '', description: 'x' } }
       assert_response :unprocessable_entity
       assert_select '.alert-danger', 1
       assert_difference("#{model}.count", 1) { post "/admin/#{name}", params: { key => { title: '첫째', description: '설명글' } } }
       item = model.last
       follow_redirect!
-      assert_select '.info-card h2', /첫째/
+      assert_select 'article h3', /첫째/
       assert_select '.info-list', /설명글/
       patch "/admin/#{name}/#{item.id}", params: { key => { title: '' } }
       assert_response :unprocessable_entity
       patch "/admin/#{name}/#{item.id}", params: { key => { title: '둘째' } }
       User.create!(branch: @branch, name: '김회원', user_additional_attributes: { "#{key}_id": item.id })
       get "/admin/#{name}"
-      assert_equal ['둘째'], css_select('.catalog-title').map(&:text)
-      assert_match '회원이 1명', css_select('.card-tools .danger').first['data-turbo-confirm']
+      assert_equal ['둘째'], css_select('.setting-title').map(&:text)
+      assert_match '회원이 1명', css_select('td .btn-danger').first['data-turbo-confirm']
       assert_select '.translation_missing', 0
+      get css_select('.view-toggle a[title=타일형]').first['href']
+      assert_select '.tile-card', { count: 1, text: /둘째.*설명글.*1명.*수정.*삭제/m }
+      get "/admin/#{name}?list_type=list"
       delete "/admin/#{name}/#{item.id}"
       assert_response :see_other
       assert_not model.exists?(item.id)
@@ -45,6 +48,9 @@ class AdminSettingsTest < ActionDispatch::IntegrationTest
     assert_select '#branches .badge', '내 지점'
     get admin_branch_path(@branch)
     assert_select '#show-branch .info-list', /cash/
-    assert_select '#show-branch .danger', 0
+    assert_select '#show-branch .btn-danger', 0
+    get admin_branches_path(list_type: 'module')
+    assert_select '.tile-card', { count: 1, text: /내 지점.*본점.*02-123-4567.*cash/m }
+    assert_select '.tile-card .btn-danger', 0
   end
 end

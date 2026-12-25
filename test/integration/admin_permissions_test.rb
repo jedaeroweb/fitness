@@ -99,6 +99,9 @@ class AdminPermissionsTest < ActionDispatch::IntegrationTest
     patch admin_role_path(role), params: { role: { title: '안내' } }
     get admin_roles_path
     assert_select '#roles tbody tr', /안내.*추가한 역할.*알바생.*0명/m
+    get admin_roles_path(list_type: 'module')
+    assert_select '#roles .tile-card', /추가한 역할.*안내.*알바생.*0명.*권한관리.*수정.*삭제/m
+    get admin_roles_path(list_type: 'list')
     get new_admin_employee_path
     assert_select '#admin_role_id option', '안내'
 

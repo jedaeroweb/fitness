@@ -1,4 +1,4 @@
-<section id="edit-notice" class="catalog catalog-form">
-  <%= link_to admin_notices_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:notice_list) %><% end %>
-  <%= render 'form', item: @notice, heading: t(:edit_notice) %>
+<section id="edit-notice">
+  <h2 class="di-title"><%= t(:edit_notice) %></h2>
+  <%= render 'form', notice: @notice, heading: t(:edit_notice) %>
 </section>

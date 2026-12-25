@@ -1,15 +1,18 @@
 class Admin::JobsController < Admin::AdminController
+  include Admin::ListType
+
   before_action :set_job, only: [:show, :edit, :update, :destroy]
 
   # GET /groups
   # GET /groups.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_list_type('list')
+    set_per_page
 
     condition = { enable: true }
 
     @job_count = Job.where(condition).count
-    @jobs = Job.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @jobs = Job.where(condition).page(params[:page]).per(@per_page).order('id desc')
   end
 
   def show

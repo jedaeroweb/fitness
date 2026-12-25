@@ -3,7 +3,7 @@ ko:
     new: '메세지 보내기'
     message: '메세지'
     empty: '보낸 메세지가 없습니다.'
-    no_prepared: '준비된 메세지가 없습니다. 자주 보내는 내용을 등록해 두면 메세지를 보낼 때 불러올 수 있습니다.'
+    no_prepared: '준비된 메시지가 없습니다. 자주 보내는 내용을 등록해 두면 메시지를 보낼 때 불러올 수 있습니다.'
     waiting: '발송중'
     success: '성공 %{count}'
     failure: '실패 %{count}'

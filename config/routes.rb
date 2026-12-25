@@ -103,7 +103,7 @@ Rails.application.routes.draw do
     resources :user_weights, only: [:create, :destroy]
     resources :temp_users
     resources :check_ins, except: [:edit, :update]
-    resources :analysis
+    get 'analysis', to: 'analysis#index', as: 'analysis'
     resource :company, controller: 'company', only: [:show, :edit, :update]
     resources :branches do
       patch :use_group, on: :member
@@ -112,7 +112,11 @@ Rails.application.routes.draw do
       get :enrolls, on: :collection
       patch :finish, on: :member
     end
-    resources :accounts
+    # 매출정보. accounts 의 id 는 상품, account_employees 의 id 는 직원
+    resources :accounts, only: [:index, :show]
+    resources :account_employees, only: [:index, :show]
+    resources :order_days, only: [:index]
+    resources :search_ys, only: [:index]
     resources :product_categories
     resources :products, concerns: :movable
     resources :product_contents
@@ -138,12 +142,15 @@ Rails.application.routes.draw do
         patch :finish, action: :update_finish
       end
     end
+    resources :user_stops, except: [:index, :show] do
+      get :orders, on: :collection
+    end
     resources :locker_breakdowns, only: [:new, :create, :destroy]
     resources :sports_wear_rentals
     resources :messages, except: [:edit, :update]
     resources :message_contents, only: [:show]
     resources :message_receivers, only: [:destroy]
-    resources :prepared_messages
+    resources :prepared_messages, concerns: :switchable
     resources :prepared_message_contents
     resources :points
     # 화면의 주소(페이지 링크 등)가 employees 로 나오게 admins 보다 먼저 둔다.

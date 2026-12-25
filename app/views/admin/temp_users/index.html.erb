@@ -30,7 +30,7 @@
           <th class="text-center"><%= t(:content, scope: [:activerecord, :attributes, :message_content]) %></th>
           <th class="text-center"><%= t(:price, scope: [:activerecord, :attributes, :message]) %></th>
           <th class="text-center"><%= t(:created_at, scope: [:activerecord, :attributes, :message]) %></th>
-          <th class="text-center"><%= t(:manage) %></th>
+          <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
         </tr>
         </thead>
         <tbody>
@@ -44,7 +44,7 @@
               <td></td>
               <td class="text-center"><%= get_dt_format(message.created_at) %></td>
               <% if can?(:update, message) or can?(:delete, facility) %>
-                <td class="text-center">
+                <td class="text-end text-nowrap">
                   <% if can? :update, message %>
                     <%= link_to edit_admin_message_path(message), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>

@@ -1,15 +1,18 @@
 class Admin::NoticesController < Admin::AdminController
+  include Admin::ListType
+
   before_action :set_notice, only: [:show, :edit, :update, :destroy]
 
   # GET /notices
   # GET /notices.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_list_type('list')
+    set_per_page
 
     condition = { branch_id: session[:branch_id], enable: true }
 
     @notice_count = Notice.where(condition).count
-    @notices = Notice.where(condition).preload(:admin, :notice_content).page(params[:page]).per(params[:per_page]).order('id desc')
+    @notices = Notice.where(condition).preload(:admin, :notice_content).page(params[:page]).per(@per_page).order('id desc')
 
     respond_to do |format|
       format.html # index.html.erb

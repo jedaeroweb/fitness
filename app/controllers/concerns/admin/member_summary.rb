@@ -14,15 +14,15 @@ module Admin::MemberSummary
 
     # 끝나지 않은 수강만. PT 는 횟수로 신청한 수강이다.
     enrolls = Enroll.for_branch(session[:branch_id]).where(orders: { user_id: @user }).open_on(Date.current)
-                    .preload(enroll_trainer: :admin, order: [:order_end, { order_products: { product: :product_category } }]).order(start_date: :desc, id: :desc)
+                    .preload(enroll_trainer: :admin, order: { order_products: { product: :product_category } }).order(start_datetime: :desc, id: :desc)
     @summary_enrolls = enrolls.where.not(period_type_id: Course::COUNT).limit(SUMMARY_ROWS)
     @summary_pts = enrolls.counted.limit(SUMMARY_ROWS)
     @summary_accounts = member_accounts.limit(SUMMARY_ROWS)
 
     @summary_rentals = LockerRental.for_branch(session[:branch_id]).where(orders: { user_id: @user }).open_on(Date.current)
-                                   .preload(:order, locker: :product).order(:start_date, :id).to_a
-    @summary_wears = SportsWearRental.joins(:order).where(enable: true, end_date: Date.current.., orders: { user_id: @user, branch_id: session[:branch_id], enable: true })
-                                     .preload(:order).order(:start_date, :id).to_a
+                                   .preload(:order, locker: :product).order(:start_datetime, :id).to_a
+    @summary_wears = SportsWearRental.joins(:order).where(enable: true, end_datetime: Time.current.., orders: { user_id: @user, branch_id: session[:branch_id], enable: true })
+                                     .preload(:order).order(:start_datetime, :id).to_a
     check_ins = CheckIn.where(branch_id: session[:branch_id], user_id: @user, enable: true)
     @check_in_count = check_ins.count
     @last_check_in = check_ins.maximum(:in_time)

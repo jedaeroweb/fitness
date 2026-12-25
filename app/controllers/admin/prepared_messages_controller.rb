@@ -1,15 +1,18 @@
 class Admin::PreparedMessagesController < Admin::AdminController
-  before_action :set_prepared_message, only: [:show, :edit, :update, :destroy]
+  include Admin::ListType
+
+  before_action :set_prepared_message, only: [:show, :edit, :update, :destroy, :toggle_enable]
 
   # GET /facilities
   # GET /facilities.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_list_type('list')
+    set_per_page
 
-    condition = { branch_id: session[:branch_id], enable: true }
+    condition = { branch_id: session[:branch_id] }
 
     @prepared_message_count = PreparedMessage.where(condition).count
-    @prepared_messages = PreparedMessage.where(condition).preload(:prepared_message_content).page(params[:page]).per(params[:per_page]).order('id desc')
+    @prepared_messages = PreparedMessage.where(condition).preload(:prepared_message_content).page(params[:page]).per(@per_page).order('id desc')
   end
 
   # GET /facilities/1
@@ -57,6 +60,18 @@ class Admin::PreparedMessagesController < Admin::AdminController
     end
   end
 
+  # PATCH /prepared_messages/1/toggle_enable
+  # 목록과 상세의 사용/미사용 스위치
+  def toggle_enable
+    authorize! :update, @prepared_message
+    @prepared_message.update_columns(enable: params[:enable] == '1', updated_at: Time.current)
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: turbo_stream.replace(helpers.dom_id(@prepared_message, :enable), partial: 'admin/catalog/enable_switch', locals: { item: @prepared_message }) }
+      format.html { redirect_to admin_prepared_messages_path, status: :see_other, notice: t(:message_success_update) }
+    end
+  end
+
+  # 메세지를 보낼 때 불러오는 팝업. 사용하는 것만 나온다.
   def select
     params[:per_page] = 10 unless params[:per_page].present?
 
@@ -80,7 +95,7 @@ class Admin::PreparedMessagesController < Admin::AdminController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_prepared_message
-    @prepared_message = PreparedMessage.where(branch_id: session[:branch_id], enable: true).find(params[:id])
+    @prepared_message = PreparedMessage.where(branch_id: session[:branch_id]).find(params[:id])
   end
 
   # Only allow a list of trusted parameters through.

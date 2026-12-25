@@ -1,5 +1,5 @@
-<section class="catalog catalog-form">
-  <%= link_to back, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t('catalog.back') %><% end %>
+<section id="<%= @item.new_record? ? 'new' : 'edit' %>-<%= model_class.model_name.singular.dasherize %>">
+  <h2 class="di-title"><%= heading %></h2>
   <%= form_with model: [:admin, @item] do |form| %>
     <% errors = catalog_errors(@item) %>
     <% if errors.any? %>
@@ -15,9 +15,9 @@
         <%= render 'admin/catalog/form_cards', form: form, product: product, heading: heading %>
       <% end %>
     <% end %>
-    <div class="form-submit d-flex gap-2">
-      <%= form.submit @item.new_record? ? t('catalog.save_new') : t('catalog.save'), class: 'btn btn-primary btn-lg flex-grow-1' %>
-      <%= link_to t(:cancel), back, class: 'btn btn-secondary btn-lg' %>
+    <div class="form-submit mt-3">
+      <%= form.submit @item.new_record? ? heading : t(:edit), class: 'btn btn-primary btn-block btn-lg' %>
+      <%= link_to t(:link_list), catalog_url, class: 'btn btn-secondary btn-lg' %>
     </div>
   <% end %>
 </section>

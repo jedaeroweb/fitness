@@ -1,5 +1,6 @@
 en:
   roles:
+    there_are_n: 'Roles: <strong class="mark">%{count}</strong>'
     new: "Add role"
     edit: "Edit role"
     save_new: "Add and set permissions"

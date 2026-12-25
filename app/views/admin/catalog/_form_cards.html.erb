@@ -1,25 +1,27 @@
-<article class="card info-card">
-  <div class="card-header"><h2><i class="material-icons" aria-hidden="true"><%= catalog_icon %></i><%= heading %></h2></div>
-  <div class="card-body">
-    <div class="row g-3">
-      <% if @categories.any? %>
-        <div class="col-12">
-          <%= product.label :product_category_id, t('catalog.category'), class: 'form-label' %>
-          <%= product.collection_select :product_category_id, @categories, :id, :title, { include_blank: t('catalog.no_category') }, class: 'form-select' %>
+<article class="mb-3">
+  <h3><%= heading %></h3>
+  <div class="card">
+    <div class="card-body">
+      <div class="row g-3">
+        <% if @categories.any? %>
+          <div class="col-12">
+            <%= product.label :product_category_id, t('catalog.category'), class: 'form-label' %>
+            <%= product.collection_select :product_category_id, @categories, :id, :title, { include_blank: t('catalog.no_category') }, class: 'form-select' %>
+          </div>
+        <% end %>
+        <div class="col-12 col-md-6">
+          <%= product.label :title, catalog_t(:title), class: 'form-label' %>
+          <%= product.text_field :title, required: true, maxlength: 60, class: 'form-control' %>
         </div>
-      <% end %>
-      <div class="col-12 col-md-6">
-        <%= product.label :title, catalog_t(:title), class: 'form-label' %>
-        <%= product.text_field :title, required: true, maxlength: 60, class: 'form-control' %>
-      </div>
-      <div class="col-12 col-md-6">
-        <%= product.label :price, t('catalog.price'), class: 'form-label' %>
-        <div class="input-group">
-          <%= product.number_field :price, required: true, min: 0, class: 'form-control text-end' %>
-          <span class="input-group-text"><%= t(:currency) %></span>
+        <div class="col-12 col-md-6">
+          <%= product.label :price, t('catalog.price'), class: 'form-label' %>
+          <div class="input-group">
+            <%= product.number_field :price, required: true, min: 0, class: 'form-control text-end' %>
+            <span class="input-group-text"><%= t(:currency) %></span>
+          </div>
         </div>
+        <%= render 'fields', form: form, product: product %>
       </div>
-      <%= render 'fields', form: form, product: product %>
     </div>
   </div>
 </article>

@@ -1,15 +1,17 @@
 class Admin::CourseCategoriesController < Admin::AdminController
+  include Admin::ListType
+
   before_action :set_course_category, only: [:show, :edit, :update, :destroy]
 
   # GET /courses
   # GET /courses.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_per_page
 
     condition = { branch_id: session[:branch_id], enable: true }
 
     @course_category_count = CourseCategory.where(condition).count
-    @course_categories = CourseCategory.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @course_categories = CourseCategory.where(condition).page(params[:page]).per(@per_page).order('id desc')
   end
 
   # GET /Users/1

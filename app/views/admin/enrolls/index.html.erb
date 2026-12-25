@@ -13,12 +13,13 @@
       </ul>
     </nav>
   <% end %>
-  <div class="d-flex align-items-center justify-content-between mb-2">
-    <h2 class="list-title"><%= t(:enroll_list) %></h2>
-    <p class="summary mb-0"><%= raw t(:there_are_n_enrolls, count: @enroll_count) %></p>
-  </div>
-  <%= render 'list', enrolls: @enrolls, show_user: true %>
-  <div class="mt-3"><%= paginate @enrolls %></div>
+  <%= render 'admin/shared/list_toolbar', title: t(:enroll_list), summary: raw(t(:there_are_n_enrolls, count: @enroll_count)) %>
+  <% if list_mode? %>
+    <%= render 'list', enrolls: @enrolls, show_user: true %>
+  <% else %>
+    <%= render 'tiles', enrolls: @enrolls %>
+  <% end %>
+  <div class="mt-3"><%= paginate @enrolls, params: { list_type: nil, per_page: nil } %></div>
   <% if can? :create, Enroll %>
     <%= link_to t(:new_enroll), new_admin_enroll_path, class: 'btn btn-primary' %>
   <% end %>

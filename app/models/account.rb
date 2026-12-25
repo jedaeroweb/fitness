@@ -3,6 +3,9 @@ class Account < ApplicationRecord
   PURCHASE = 1
   REFUND = 3
 
+  # 환불은 빼는 금액
+  NET = 'CASE WHEN accounts.income = 1 THEN accounts.account ELSE -accounts.account END'.freeze
+
   before_save :default_values
   belongs_to :account_category, counter_cache: true
   belongs_to :branch, counter_cache: true
@@ -13,6 +16,8 @@ class Account < ApplicationRecord
   has_many :orders, through: :account_orders
   has_many :products, through: :account_products
   has_many :payments, through: :account_payments
+
+  scope :sales, ->(branch_id, period) { where(branch_id: branch_id, enable: true, transaction_date: period) }
 
   # 주문의 입금/환불을 결제방법별로 한 건씩 남긴다. amounts: { Payment::CASH => 1000 }
   def self.record!(order:, product:, category:, amounts:, date:)
@@ -25,6 +30,10 @@ class Account < ApplicationRecord
       account.account_products.create!(product: product)
       account.account_payments.create!(payment_id: payment_id)
     end
+  end
+
+  def net
+    income == 1 ? account : -account
   end
 
   def cash

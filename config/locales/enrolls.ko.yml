@@ -16,7 +16,6 @@ ko:
       count: '회'
     statuses:
       using: '수강중'
-      expired: '만료'
       reserved: '예약'
       ended: '종료'
     messages:

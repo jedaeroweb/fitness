@@ -1,46 +1,9 @@
 <%# 지점, 직업, 방문경로의 목록. locals: model, items, total %>
-<section id="<%= model.model_name.plural.dasherize %>" class="catalog">
-  <div class="catalog-bar">
-    <h2><%= setting_t(:list, model) %> <span id="list_count" class="badge"><%= t('catalog.count', count: number_with_delimiter(total)) %></span></h2>
-    <% if can?(:create, model) %>
-      <%= link_to polymorphic_path([:new, :admin, model.model_name.singular.to_sym]), class: 'btn btn-primary catalog-add' do %><i class="material-icons" aria-hidden="true">add</i><%= setting_t(:new, model) %><% end %>
-    <% end %>
-  </div>
-  <% if items.empty? %>
-    <div class="card card-body text-center text-body-secondary py-5">
-      <i class="material-icons d-block fs-1 mb-2" aria-hidden="true"><%= setting_icon(model) %></i><%= t('catalog.empty', name: model.model_name.human) %>
-    </div>
-  <% else %>
-    <% group_switch = model == Branch && @current_branch.company.use_groups? %>
-    <article class="card overflow-hidden">
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0 catalog-table">
-          <thead class="thead-default">
-          <tr>
-            <th class="ps-3"><%= setting_title_label(model) %></th>
-            <% setting_facts(items.first).each do |label, _| %><th><%= label %></th><% end %>
-            <% if group_switch %><th><%= Branch.human_attribute_name(:use_group) %></th><% end %>
-            <th class="d-none d-md-table-cell"><%= t('settings.created_on') %></th>
-            <th class="text-end pe-3"><%= t(:manage) %></th>
-          </tr>
-          </thead>
-          <tbody>
-          <% items.each do |item| %>
-            <tr>
-              <td class="ps-3">
-                <%= link_to item.title, [:admin, item], class: 'catalog-title' %>
-                <% if item.is_a?(Branch) && own_branch?(item) %><span class="badge text-bg-secondary ms-1"><%= t('branches.mine') %></span><% end %>
-              </td>
-              <% setting_facts(item).each do |_, value| %><td class="text-break"><%= value.presence || tag.span('-', class: 'text-body-secondary') %></td><% end %>
-              <% if group_switch %><td><%= render 'admin/branches/group_switch', branch: item %></td><% end %>
-              <td class="text-nowrap d-none d-md-table-cell"><%= get_dt_format(item.created_at) %></td>
-              <td class="pe-3"><%= render 'admin/settings/tools', item: item %></td>
-            </tr>
-          <% end %>
-          </tbody>
-        </table>
-      </div>
-    </article>
-    <div class="mt-3"><%= paginate items %></div>
+<section id="<%= model.model_name.plural.dasherize %>">
+  <%= render 'admin/shared/list_toolbar', title: setting_t(:list, model), summary: raw(t("there_are_n_#{model.model_name.plural}", count: number_with_delimiter(total))) %>
+  <%= render list_mode? ? 'admin/settings/list' : 'admin/settings/tiles', model: model, items: items, group_switch: model == Branch && @current_branch.company.use_groups? %>
+  <div class="mt-3"><%= paginate items, params: { list_type: nil, per_page: nil } %></div>
+  <% if can?(:create, model) %>
+    <%= link_to setting_t(:new, model), polymorphic_path([:new, :admin, model.model_name.singular.to_sym]), class: 'btn btn-primary' %>
   <% end %>
 </section>

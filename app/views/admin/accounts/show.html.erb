@@ -1,24 +1,33 @@
-<section id="show-account" class="container">
-  <div class="row">
-    <h2 class="col-12"><%= t(:show_account) %></h2>
+<section id="show-account">
+  <%= render layout: 'admin/accounts/search_form', locals: { url: admin_account_path(@product), keep: search_params.slice(:in_out) } do %><% end %>
+  <%= render 'admin/shared/list_toolbar', title: "#{sales_product_title(@product)} #{t('sales_report.details')}", summary: raw(t('sales_report.there_are_n_details', count: number_with_delimiter(@accounts.total_count))) %>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <span><%= t('sales_report.basic_price') %> : <%= number_to_currency(@product.price) %></span>
+    <%= link_to t('counsels.export_excel'), admin_account_path(@product, search_params.merge(format: :xlsx)), class: 'btn btn-secondary', data: { turbo: false } %>
   </div>
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @account.errors, :notice => notice, :alert => alert } %>
+  <div class="table-responsive">
+    <table id="sales_details" class="table table-hover align-middle mb-0">
+      <thead class="thead-default">
+      <tr>
+        <% %w[category user in_out date].each do |column| %><th><%= t(column, scope: :sales_report) %></th><% end %>
+        <% %w[cash card].each do |column| %><th class="text-end"><%= t(column, scope: :sales_report) %></th><% end %>
+      </tr>
+      </thead>
+      <tbody>
+      <% if @accounts.empty? %><tr><td colspan="6" class="text-center text-body-secondary py-4"><%= t(:no_data) %></td></tr><% end %>
+      <% @accounts.each do |account| %>
+        <% income = account.income == 1 %>
+        <tr>
+          <td><%= account.account_category.title %></td>
+          <td><%= sales_user_link(account.user) %></td>
+          <td><span class="<%= income ? 'text-success' : 'text-danger' %>"><%= t(income ? 'sales_report.income' : 'sales_report.outcome') %></span></td>
+          <td class="text-nowrap"><%= get_dt_format(account.transaction_date) %></td>
+          <% [account.cash, account.card].each do |amount| %><td class="text-end text-nowrap"><%= number_to_currency(amount) %></td><% end %>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
   </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <h3 class="card-header"></h3>
-      </div>
-    </div>
-  </div>
-  <div class="row mt-3">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_accounts_path, class: 'btn btn-secondary' %>
-    </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%= link_to t(:edit), edit_admin_account_path(@account), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_account_path(@account), {method: :delete, turbo_confirm: t(:delete_confirm) }, class: 'btn btn-danger' %>
-    </div>
-  </div>
+  <div class="mt-3"><%= paginate @accounts, params: { per_page: nil } %></div>
+  <%= link_to t(:link_list), admin_accounts_path(period_params), class: 'btn btn-secondary' %>
 </section>

@@ -1,13 +1,19 @@
-<section id="show-prepared-message" class="catalog catalog-form">
-  <%= link_to admin_prepared_messages_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:prepared_message_list) %><% end %>
-  <article class="card info-card">
-    <div class="card-header">
-      <h2><i class="material-icons" aria-hidden="true">drafts</i><%= @prepared_message.title %></h2>
-      <%= render 'tools', prepared_message: @prepared_message %>
-    </div>
-    <div class="card-body">
-      <p class="message-text"><%= @prepared_message.prepared_message_content.content %></p>
-      <small class="text-body-secondary"><%= get_dt_format(@prepared_message.created_at) %></small>
+<section id="show-prepared-message">
+  <h2 class="di-title"><%= PreparedMessage.model_name.human %></h2>
+  <article class="mb-3">
+    <h3 class="text-break"><%= @prepared_message.title %></h3>
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <span class="text-body-secondary"><%= get_dt_format(@prepared_message.created_at) %></span>
+          <%= render 'admin/catalog/enable_switch', item: @prepared_message %>
+        </div>
+        <p class="message-text mb-0"><%= @prepared_message.prepared_message_content.content %></p>
+      </div>
     </div>
   </article>
+  <div class="form-submit mt-3">
+    <%= render 'buttons', prepared_message: @prepared_message, size: 'btn-lg' %>
+    <%= link_to t(:link_list), admin_prepared_messages_path, class: 'btn btn-secondary btn-lg' %>
+  </div>
 </section>

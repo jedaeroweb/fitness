@@ -1,4 +1,4 @@
-<%# 사용/미사용 스위치. 누르면 바로 저장한다. locals: item(과목이나 락커) %>
+<%# 사용/미사용 스위치. 누르면 바로 저장한다. locals: item(과목, 락커, 준비된 메시지) %>
 <% id = dom_id(item, :enable_input) %>
 <%= form_with url: polymorphic_path([:toggle_enable, :admin, item]), method: :patch, id: dom_id(item, :enable), class: 'form-check form-switch mb-0 text-nowrap enable-switch',
               data: { controller: 'auto-submit', action: 'turbo:submit-end->auto-submit#revert' } do %>

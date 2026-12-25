@@ -14,4 +14,12 @@ module Admin::CounselEditLogsHelper
     else value
     end
   end
+
+  # 상담한 회원이나 방문자의 이름. 지웠으면 "삭제된 회원"
+  def counsel_edit_log_person(log)
+    counsel = log.counsel
+    return link_to(counsel.user.name, admin_user_path(counsel.user)) if counsel.user
+
+    counsel.temp_user ? link_to(counsel.temp_user.name, admin_temp_user_path(counsel.temp_user)) : t('counsels.deleted_user')
+  end
 end

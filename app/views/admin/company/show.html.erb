@@ -1,20 +1,21 @@
-<section id="show-company" class="catalog catalog-form">
-  <article class="card info-card">
-    <div class="card-header">
-      <h2><i class="material-icons" aria-hidden="true">business</i><%= t('admin_menu.company') %></h2>
-      <span class="card-tools"><%= card_tool 'edit', t(:edit), edit_admin_company_path %></span>
-    </div>
-    <div class="card-body">
-      <%= render 'plan', level: @company.service_level if @company.service_level %>
-      <% if @company.requested_service_level %>
-        <p class="alert alert-info"><%= t('settings.plan_requested', plan: t("plans.names.#{@company.requested_service_level.plan}")) %></p>
-      <% end %>
-      <dl class="info-list">
-        <%= info_item Company.human_attribute_name(:title), @company.title %>
-        <%= info_item Company.human_attribute_name(:picture), (image_tag(@company.company_picture.picture.small_thumb.url, alt: '', class: 'company-picture') if @company.company_picture) %>
-        <%= info_item t('settings.branch_count'), t('catalog.count', count: @company.branches.where(enable: true).count) %>
-        <%= info_item t('settings.created_on'), get_dt_format(@company.created_at) %>
-      </dl>
+<section id="show-company">
+  <h2 class="di-title"><%= t('admin_menu.company') %></h2>
+  <article class="mb-3">
+    <h3><%= t('admin_menu.company') %></h3>
+    <div class="card info-card">
+      <div class="card-body">
+        <%= render 'plan', level: @company.service_level if @company.service_level %>
+        <% if @company.requested_service_level %>
+          <p class="alert alert-info"><%= t('settings.plan_requested', plan: t("plans.names.#{@company.requested_service_level.plan}")) %></p>
+        <% end %>
+        <dl class="info-list">
+          <%= info_item Company.human_attribute_name(:title), @company.title %>
+          <%= info_item Company.human_attribute_name(:picture), (image_tag(@company.company_picture.picture.small_thumb.url, alt: '', class: 'company-picture') if @company.company_picture) %>
+          <%= info_item t('settings.branch_count'), t('catalog.count', count: @company.branches.where(enable: true).count) %>
+          <%= info_item t('settings.created_on'), get_dt_format(@company.created_at) %>
+        </dl>
+      </div>
     </div>
   </article>
+  <div class="form-submit mt-3"><%= link_to t(:edit), edit_admin_company_path, class: 'btn btn-primary btn-lg' %></div>
 </section>

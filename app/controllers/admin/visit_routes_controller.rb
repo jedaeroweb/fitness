@@ -1,15 +1,18 @@
 class Admin::VisitRoutesController < Admin::AdminController
+  include Admin::ListType
+
   before_action :set_visit_route, only: [:show, :edit, :update, :destroy]
 
   # GET /groups
   # GET /groups.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_list_type('list')
+    set_per_page
 
     condition = { enable: true }
 
     @visit_route_count = VisitRoute.where(condition).count
-    @visit_routes = VisitRoute.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @visit_routes = VisitRoute.where(condition).page(params[:page]).per(@per_page).order('id desc')
   end
 
   def show

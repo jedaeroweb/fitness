@@ -156,7 +156,7 @@ ko:
   there_are_n_locker_rentals: "락커대여가 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_sports_wear_rentals: "운동복대여가 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_messages: "메세지가 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_prepared_messages: "준비된 메세지가 <strong class=\"mark\">%{count}개</strong> 있습니다"
+  there_are_n_prepared_messages: "준비된 메시지가 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_course_categories: "과목분류가 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_courses: "과목이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_branches: "지점이 <strong class=\"mark\">%{count}개</strong> 있습니다"
@@ -203,13 +203,13 @@ ko:
   message_branch_phone_empty: '지점 전화번호(발신번호)가 없습니다.'
   message_too_long: '내용은 %{count}바이트까지 보낼 수 있습니다.'
   message_point_short: '문자 포인트가 부족합니다. (필요 %{needed} / 보유 %{point})'
-  prepared_message_list: '준비된 메세지 목록'
+  prepared_message_list: '준비된 메시지 목록'
   notice_list: '공지사항 목록'
   branch_list: '지점 목록'
   entrance_list: '입출입 목록'
   visit_route_list: '방문경로 목록'
   job_list: '직업 목록'
-  insert_from_prepared_message: '준비된 메세지로 입력'
+  insert_from_prepared_message: '준비된 메시지로 입력'
 
   new_admin: '직원 등록'
   new_account: '정산 등록'
@@ -221,7 +221,7 @@ ko:
   new_enroll: '수강신청'
   new_rent: '락커대여'
   new_message: '메세지 등록'
-  new_prepared_message: '준비된 메세지 등록'
+  new_prepared_message: '준비된 메시지 등록'
   new_notice: '공지사항 등록'
   new_user_content: '메모 등록'
   new_branch: '지점등록'
@@ -235,7 +235,7 @@ ko:
   edit_facility: '락커 수정'
   edit_course: '과목 수정'
   edit_message: '메세지 수정'
-  edit_prepared_message: '준비된 메세지 수정'
+  edit_prepared_message: '준비된 메시지 수정'
   edit_notice: '공지사항 수정'
   edit_user_content: '메모수정'
 
@@ -245,7 +245,7 @@ ko:
 
   user_content: '메모'
   message_content: '메세지 내용'
-  prepared_message_content: '준비된 메세지 내용'
+  prepared_message_content: '준비된 메시지 내용'
 
   success_title: '처리되었습니다'
   error_title: '죄송합니다'
@@ -488,8 +488,8 @@ ko:
       check_in: '입출입'
       reservation: '예약'
       message: '메세지'
-      prepared_message: '준비된메세지'
-      prepared_message_content: '준비된메세지 내용'
+      prepared_message: '준비된 메시지'
+      prepared_message_content: '준비된 메시지 내용'
     attributes:
       company:
         title: '회사명'

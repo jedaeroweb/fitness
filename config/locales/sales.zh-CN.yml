@@ -1,7 +1,14 @@
 zh-CN:
   sales:
+    list_types:
+      label: '显示方式'
+      list: '列表'
+      module: '卡片'
+    per_page: '每页 %{count} 条'
+    per_page_label: '每页数量'
     pick_again: 重新选择
     end_date_changed: '结束日期已改为 %{date}'
+    origin_end_date: '原结束日期'
     date: 交易日期
     category: 分类
     user: 会员

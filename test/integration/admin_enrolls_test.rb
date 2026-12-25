@@ -101,6 +101,35 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     assert_redirected_to admin_enrolls_path(category: 'none')
   end
 
+  test 'the board switches between list and tiles and remembers the choice' do
+    pt = ProductCategory.create!(branch: @branch, title: 'PT')
+    @course.product.update!(product_category: pt)
+    13.times { enroll(trainer_id: @trainer.id) }
+    get admin_enrolls_path(category: pt.id, page: 2)
+    assert_select '.view-toggle a.active[aria-current=true]', 1
+    assert_select '.view-toggle a.active[title=목록형]'
+    assert_select '#enroll_list tbody tr', 1
+    tiles = css_select('.view-toggle a[title=타일형]').first['href']
+    assert_equal "#{admin_enrolls_path}?#{{ category: pt.id, list_type: 'module' }.to_query}", tiles
+    get tiles
+    assert_select '#enroll_list', 0
+    assert_select '.tile-card', { count: 12, text: /헬스.*김회원.*박강사.*수정.*종료/m }
+    get admin_enrolls_path
+    assert_select '.view-toggle a.active[title=타일형]'
+    assert_select '.tile-card', 12
+    get admin_enrolls_path(list_type: 'x')
+    assert_select '.tile-card', 12
+    # 락커대여 게시판의 형식과 회원 화면은 따로다.
+    get admin_home_enrolls_path(@member)
+    assert_select '#enroll_list tbody tr', 10
+    get admin_enrolls_path(list_type: 'list')
+    assert_select '#enroll_list tbody tr', 12
+    get admin_enrolls_path(per_page: 6)
+    get admin_enrolls_path
+    assert_select '#enroll_list tbody tr', 6, '고른 개수를 기억한다'
+    assert_select '.list-toolbar option[selected]', '6개씩 보기'
+  end
+
   test 'price covers the period of the course' do
     course = create_course(@branch, '3달권', 40_000, lesson_period: 3)
     get new_admin_enroll_path(user_id: @member.id, course_id: course.id)
@@ -126,7 +155,7 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     courses = { health => '정기권', pt => 'PT10', empty => '필라', nil => '분류없는과목' }.to_h do |category, title|
       [category, Course.create!(product: Product.create!(branch: @branch, title: title, price: 10_000, product_category: category))]
     end
-    11.times { enroll(course_id: courses[health].id, price: 10_000) }
+    13.times { enroll(course_id: courses[health].id, price: 10_000) }
     enroll(course_id: courses[pt].id, price: 10_000)
     enroll(course_id: courses[nil].id, price: 10_000)
     tabs = -> { css_select('.sub-nav a').map { |a| a.text.squish } }
@@ -134,9 +163,9 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     titles = -> { css_select('#enroll_list tbody tr td:nth-child(2)').map(&:text).uniq }
 
     get admin_enrolls_path
-    assert_equal ['전체', '헬스 11', 'PT 1', '필라테스 0', '분류 없음 1'], tabs.call
+    assert_equal ['전체', '헬스 13', 'PT 1', '필라테스 0', '분류 없음 1'], tabs.call
     assert_equal ['전체'], active.call
-    assert_select '.summary', /13/
+    assert_select '.summary', /15/
 
     get admin_enrolls_path(category: pt.id)
     assert_equal [['PT 1'], ['PT10']], [active.call, titles.call]
@@ -148,13 +177,13 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     get admin_enrolls_path(category: health.id)
     get admin_courses_path
     get admin_enrolls_path
-    assert_equal [['헬스 11'], ['정기권']], [active.call, titles.call], '다른 화면에 갔다 와도 유지된다'
+    assert_equal [['헬스 13'], ['정기권']], [active.call, titles.call], '다른 화면에 갔다 와도 유지된다'
     get css_select('.pagination a[href*="page=2"]').first['href']
-    assert_equal [['헬스 11'], ['정기권']], [active.call, titles.call]
+    assert_equal [['헬스 13'], ['정기권']], [active.call, titles.call]
     assert_select '#enroll_list tbody tr', 1
 
     get admin_enrolls_path(category: foreign.id)
-    assert_equal ['헬스 11'], active.call, '없는 분류는 무시한다'
+    assert_equal ['헬스 13'], active.call, '없는 분류는 무시한다'
     get admin_enrolls_path(category: 'all')
     get admin_enrolls_path
     assert_equal ['전체'], active.call
@@ -236,6 +265,8 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     back = admin_home_enrolls_path(@member)
     get back
     assert_equal %w[수정 종료], buttons
+    assert_select '#enroll_list td', /#{Date.current - 10} ~ #{Date.current + 20}/
+    assert_select '#enroll_list del', 0
     # 끝나기 전에는 주소로도 지울 수 없다.
     assert_no_difference('Enroll.count') { delete admin_enroll_path(record) }
     assert_equal '아직 끝나지 않은 수강은 삭제할 수 없습니다. 먼저 종료해 주세요', flash[:alert]
@@ -258,7 +289,7 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     end
     assert_redirected_to back
     assert_equal '수강을 종료했습니다', flash[:notice]
-    assert_equal [:ended, Date.current, Date.current + 20, Date.current], record.reload.then { |r| [r.status, r.end_date, *r.order.order_end.values_at(:origin_end_date, :change_end_date)] }
+    assert_equal [:ended, Date.current, Date.current + 20, Date.current], record.reload.then { |r| [r.status, r.end_date, *r.order.order_ends.sole.then { |e| [e.origin_end_datetime.to_date, e.change_end_datetime.to_date] }] }
     assert_equal [20_000, [0]], record.order.accounts.where(account_category_id: Account::REFUND).then { |list| [list.sum(:account), list.pluck(:income).uniq] }
 
     assert_no_difference(['Account.count', 'OrderEnd.count']) { patch finish_admin_enroll_path(record), params: { end_date: Date.current, insert_refund: 1, price: 1_000, payment_method: 'cash' } }
@@ -272,6 +303,8 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
       get path
       assert_equal %w[삭제], buttons
       assert_select '#enroll_list .badge', '종료'
+      assert_select '#enroll_list td', /#{Date.current - 10} ~ #{Date.current} #{Date.current + 20}/
+      assert_select '#enroll_list del', { text: (Date.current + 20).to_s, count: 1 }
     end
     assert_difference({ 'Enroll.count' => -1, 'Order.count' => -1, 'OrderEnd.count' => -1, 'OrderProduct.count' => -1, 'OrderContent.count' => -1, 'EnrollTrainer.count' => -1, 'Account.count' => 0 }) do
       delete css_select('#enroll_list a[data-turbo-method=delete]').first['href'], headers: { referer: back }
@@ -288,7 +321,7 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     enroll(start_date: Date.current - 1, end_date: Date.current)
     record = Enroll.last
     assert_equal :using, record.status
-    travel(1.day) { assert_equal [:expired, []], [record.status, Enroll.open_on(Date.current).to_a] }
+    travel(1.day) { assert_equal [:ended, []], [record.status, Enroll.open_on(Date.current).to_a] }
 
     assert_equal [record], Enroll.open_on(Date.current).to_a
     assert record.finish(end_on: Date.current)
@@ -307,8 +340,8 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
   test 'an end date in the future can be chosen up to the original one' do
     enroll
     record = Enroll.last
-    # 아직 끝난 것이 아니므로 종료 기록은 남기지 않고 종료일만 바꾼다.
-    assert_no_difference('OrderEnd.count') do
+    # 아직 끝난 것이 아니지만 종료 기록은 남긴다.
+    assert_difference('OrderEnd.count', 1) do
       patch finish_admin_enroll_path(record), params: { end_date: Date.current + 7, insert_refund: 1, price: 15_000, payment_method: 'cash' }
     end
     assert_match(/종료일을 .*로 바꿨습니다/, flash[:notice])
@@ -320,7 +353,24 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     assert_no_difference('Account.count') { patch finish_admin_enroll_path(record), params: { end_date: Date.current, insert_refund: 1, price: 5_001, payment_method: 'cash' } }
     assert_not record.reload.ended?
     patch finish_admin_enroll_path(record), params: { end_date: Date.current, insert_refund: 1, price: 5_000, payment_method: 'cash' }
-    assert_equal [:ended, Date.current + 7], record.reload.then { |r| [r.status, r.order.order_end.origin_end_date] }
+    assert_equal [:ended, Date.current + 7], record.reload.then { |r| [r.status, r.order.order_ends.last.origin_end_datetime.to_date] }
+    assert_equal [Date.current + 29, Date.current + 7], record.order.order_ends.first.then { |e| [e.origin_end_datetime.to_date, e.change_end_datetime.to_date] }
+    assert_equal 2, record.order.order_ends.count
+  end
+
+  test 'only the end time decides whether an enrollment is over, not the record' do
+    enroll
+    record = Enroll.last
+    assert_equal [Time.current.beginning_of_day, (Date.current + 29).end_of_day.change(usec: 0)], [record.start_datetime, record.end_datetime]
+    freeze_time do
+      assert record.finish(end_on: Date.current)
+      assert_equal [Time.current.floor(6)] * 2, [record.reload.end_datetime, record.order.order_ends.sole.change_end_datetime]
+    end
+    OrderEnd.delete_all
+    assert_predicate record.reload, :ended?
+    record.order.order_ends.create!(origin_end_datetime: 1.day.from_now, change_end_datetime: 1.day.ago)
+    record.update!(end_date: Date.current + 5)
+    assert_equal [:using, [record]], [record.reload.status, Enroll.not_ended.to_a]
   end
 
   test 'a refund of sessions is counted by the sessions left' do
@@ -336,18 +386,19 @@ class AdminEnrollsTest < ActionDispatch::IntegrationTest
     assert more.errors.include?(:enroll_id)
   end
 
-  test 'a reserved enrollment is cancelled with its period kept, and one past its period is deleted' do
+  test 'a reserved enrollment is cancelled right away with its period kept in the record, and one past its period is deleted' do
     enroll(start_date: Date.current + 3)
     reserved = Enroll.last
     get finish_admin_enroll_path(reserved, popup: true)
     assert_select '#finish_end_date', 0
     patch finish_admin_enroll_path(reserved)
-    assert_equal [Date.current + 3, Date.current + 29, :ended], reserved.reload.then { |r| [r.start_date, r.end_date, r.status] }
+    assert_equal [Date.current + 3, Date.current, :ended], reserved.reload.then { |r| [r.start_date, r.end_date, r.status] }
+    assert_equal Date.current + 29, reserved.order.order_ends.sole.origin_end_datetime.to_date
     travel(5.days) { assert_empty Enroll.open_on(Date.current) }
 
     enroll(start_date: Date.current - 30, end_date: Date.current - 1)
     get admin_enrolls_path
-    assert_equal %w[수정 삭제 삭제], buttons
+    assert_equal %w[삭제 삭제], buttons
     delete admin_enroll_path(Enroll.last)
     assert_equal [reserved], Enroll.all.to_a
   end

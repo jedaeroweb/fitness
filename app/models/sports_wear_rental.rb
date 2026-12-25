@@ -1,4 +1,6 @@
 class SportsWearRental < ApplicationRecord
+  include DatePeriod
+
   validates_presence_of :order_id
   belongs_to :order
 

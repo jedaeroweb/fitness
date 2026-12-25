@@ -1,6 +1,7 @@
 class Admin::LockerRentalsController < Admin::AdminController
   include Admin::MemberPicker
   include Admin::SaleEnding
+  include Admin::ListType
 
   before_action :set_locker_rental, only: [:edit, :update, :move, :update_move]
   before_action :set_lockers
@@ -9,6 +10,8 @@ class Admin::LockerRentalsController < Admin::AdminController
   # GET /locker_rentals?locker_id=1&no=3
   # rental_id 를 주면 예약이나 번호 미정 대여도 고를 수 있다.
   def index
+    set_list_type('module')
+    set_per_page if list_mode? # 타일형은 현황판이라 모든 번호를 보여준다.
     @rental = branch_rentals.find(params[:rental_id]) if params[:rental_id].present?
     @locker = @rental&.locker || find_locker(params[:locker_id]) || @lockers.first
     return render :no_locker if @locker.nil?
@@ -16,6 +19,7 @@ class Admin::LockerRentalsController < Admin::AdminController
     @board = LockerBoard.new(@locker)
     @cell = @board.cell(@rental ? @rental.no : params[:no].to_i)
     @rental ||= @cell&.rental
+    @rows = page_of(@board.rows) if list_mode?
   end
 
   # GET /locker_rentals/available
@@ -90,6 +94,13 @@ class Admin::LockerRentalsController < Admin::AdminController
 
   private
 
+  # 페이지를 고르지 않았으면 고른 번호나 대여가 있는 페이지를 연다.
+  def page_of(rows)
+    index = rows.index { |row| row.rental == @rental } if @rental
+    index ||= rows.index { |row| row.cell == @cell } if @cell
+    Kaminari.paginate_array(rows).page(params[:page].presence || index.to_i / @per_page + 1).per(@per_page)
+  end
+
   # 종료한 대여까지
   def branch_sales
     LockerRental.joins(:order).where(enable: true, orders: { enable: true, branch_id: session[:branch_id] })
@@ -132,7 +143,7 @@ class Admin::LockerRentalsController < Admin::AdminController
 
   # 재대여는 앞 대여에 이어서, 새 대여는 그 번호가 비는 날부터 시작한다.
   def next_start_date(locker, no, from)
-    last = no ? locker.locker_rentals.active.where(no: no).maximum(:end_date) : from&.end_date
+    last = no ? locker.locker_rentals.active.where(no: no).maximum(:end_datetime)&.to_date : from&.end_date
     return last + 1 if last && (from || last >= Date.current)
 
     Date.current
@@ -144,7 +155,7 @@ class Admin::LockerRentalsController < Admin::AdminController
   end
 
   def board_path(rental)
-    return admin_locker_rentals_path(locker_id: rental.locker_id) if rental.ended? && rental.no.nil?
+    return admin_locker_rentals_path(locker_id: rental.locker_id) if rental.closed? && rental.no.nil?
     return admin_locker_rentals_path(rental_id: rental.id) if rental.no.nil?
 
     admin_locker_rentals_path(locker_id: rental.locker_id, no: rental.no, anchor: "locker-#{rental.no}")

@@ -1,7 +1,14 @@
 ko:
   sales:
+    list_types:
+      label: '보기 방식'
+      list: '목록형'
+      module: '타일형'
+    per_page: '%{count}개씩 보기'
+    per_page_label: '한 번에 볼 개수'
     pick_again: '다시 선택'
     end_date_changed: '종료일을 %{date}로 바꿨습니다'
+    origin_end_date: '원래 종료일'
     date: '거래일'
     category: '분류'
     user: '회원'

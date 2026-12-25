@@ -1,13 +1,7 @@
 <section id="orders">
   <div class="row">
     <div class="col-12">
-      <h2 class="list-title float-start"><%= t(:sports_wear_rental_list) %></h2>
-      <div class="float-end">
-        <p class="summary">
-          <span id="list_count" style="display:none"><%= @sports_wear_rental_count %></span>
-          <%= raw t(:there_are_n_sports_wear_rentals, count: @sports_wear_rental_count) %>
-        </p>
-      </div>
+      <%= render 'admin/shared/list_toolbar', title: t(:sports_wear_rental_list), summary: raw(t(:there_are_n_sports_wear_rentals, count: @sports_wear_rental_count)) %>
     </div>
     <div class="col-12">
       <table class="table table-bordered table-hover">
@@ -34,7 +28,7 @@
           <th class="text-center"><%= t(:use_not_set, scope: [:activerecord, :attributes, :facility]) %></th>
           <th class="text-center"><%= t(:price, scope: [:activerecord, :attributes, :facility]) %></th>
           <th class="text-center"><%= t(:content, scope: [:activerecord, :attributes, :product_content]) %></th>
-          <th class="text-center"><%= t(:manage) %></th>
+          <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
         </tr>
         </thead>
         <tbody>
@@ -57,7 +51,7 @@
                 <% end %>
               </td>
               <% if can?(:update, order) or can?(:delete, order) %>
-                <td class="text-center">
+                <td class="text-end text-nowrap">
                   <% if can? :update, order %>
                     <%= link_to edit_admin_order_path(order), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>
@@ -79,7 +73,7 @@
         <% end %>
         </tbody>
       </table>
-      <%= paginate @sports_wear_rentals %>
+      <%= paginate @sports_wear_rentals, params: { list_type: nil, per_page: nil } %>
     </div>
     <% if can? :create, SportsWearRental %>
       <div class="col-12">

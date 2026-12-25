@@ -11,7 +11,7 @@
         <th class="w-100 ps-3"><%= t('memos.content') %></th>
         <th class="text-nowrap"><%= t('memos.created_at') %></th>
         <% if can?(:update, UserContent) %>
-          <th class="text-center"><%= t(:manage) %></th>
+          <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
         <% end %>
       </tr>
       </thead>
@@ -28,7 +28,7 @@
             <% end %>
           </td>
           <% if can?(:update, memo) %>
-            <td class="text-center text-nowrap pe-3">
+            <td class="text-end text-nowrap pe-3">
               <%= link_to t(:edit), edit_admin_user_content_path(memo), class: 'btn btn-sm btn-secondary', data: { action: 'click->modal#open' } %>
               <%= link_to t(:delete), admin_user_content_path(memo), class: 'btn btn-sm btn-danger', data: { turbo_method: :delete, turbo_confirm: t('memos.delete_confirm') } %>
             </td>

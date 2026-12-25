@@ -5,10 +5,6 @@ en:
     title: "%{name} name"
     list: "%{name} list"
     count: "%{count}"
-    search: Search by name
-    clear: Clear search
-    table_view: Table view
-    card_view: Card view
     category: Category
     no_category: No category
     price: Price
@@ -31,11 +27,9 @@ en:
     broken: Broken %{count}
     gender: Gender
     empty: Nothing registered under %{name} yet.
-    not_found: No match found under %{name}.
     board: Locker status
     enroll: Enroll
     delete_confirm: Delete %{title}? It disappears from the list, but past sales records are kept.
-    back: Back
     save_new: Add
     save: Save
     errors: Please check your input.

@@ -25,6 +25,9 @@ class AdminCounselEditLogsTest < ActionDispatch::IntegrationTest
     assert_select '#counsel_edit_log_list td', text: '<b>정정</b>'
     assert_select '#counsel_edit_log_list td', text: '상담사'
     assert_select "a[href='#{admin_counsel_edit_log_path(log)}']", text: '8'
+    get admin_counsel_edit_logs_path(list_type: 'module')
+    assert_select '#counsel_edit_log_tiles .tile-card', { count: 1, text: /<b>정정<\/b>.*상담사.*삭제/m }
+    get admin_counsel_edit_logs_path(list_type: 'list')
     assert_select '.translation_missing', 0
 
     get admin_counsel_edit_log_path(log)

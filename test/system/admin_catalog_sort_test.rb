@@ -67,7 +67,7 @@ class AdminCatalogSortSystemTest < ApplicationSystemTestCase
 
   private
 
-  def titles = all('a.catalog-title').map(&:text)
+  def titles = all('a.item-title').map(&:text)
 
   # 화면이 바뀌고, 저장이 끝나고, 다시 열어도 그대로인지 본다.
   def assert_order(expected)

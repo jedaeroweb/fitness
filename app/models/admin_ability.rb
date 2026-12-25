@@ -4,7 +4,7 @@ class AdminAbility
   # 권한 하나로 할 수 있는 일. 컨트롤러에 새 동작을 만들면 여기에도 넣는다.
   ACTIONS = {
     'read' => %i[read pick select available],
-    'create' => %i[create create_b64 enrolls],
+    'create' => %i[create create_b64 enrolls orders],
     'update' => %i[update field members move update_move finish update_finish change_manager assign_manager toggle_enable],
     'destroy' => %i[destroy delete]
   }.freeze
@@ -12,7 +12,7 @@ class AdminAbility
   # 기능마다 권한을 확인하는 모델
   MODELS = {
     'user' => %w[User TempUser Search], 'group' => %w[Group], 'check_in' => %w[CheckIn], 'body' => %w[UserHeight UserWeight], 'memo' => %w[UserContent OrderContent],
-    'enroll' => %w[Enroll], 'locker_rental' => %w[LockerRental], 'sports_wear_rental' => %w[SportsWearRental], 'order' => %w[Order], 'account' => %w[Account],
+    'enroll' => %w[Enroll UserStop], 'locker_rental' => %w[LockerRental], 'sports_wear_rental' => %w[SportsWearRental], 'order' => %w[Order], 'account' => %w[Account],
     'course' => %w[Course], 'locker' => %w[Locker], 'sports_wear' => %w[SportsWear ProductContent], 'product' => %w[Product],
     'reservation' => %w[Reservation], 'counsel' => %w[Counsel], 'counsel_edit_log' => %w[CounselEditLog],
     'message' => %w[Message MessageContent MessageReceiver PreparedMessage PreparedMessageContent], 'notice' => %w[Notice], 'employee' => %w[Admin]
@@ -44,6 +44,9 @@ class AdminAbility
 
     # 직업, 방문경로는 모든 회사가 같이 쓰므로 누구나 가입할 수 있는 무료 회사는 바꿀 수 없다.
     cannot :manage, [Job, VisitRoute] if admin.branch.company.service_level_id == ServiceLevel::FREE_ID
+
+    # 회원 검색은 무료 등급에서 쓸 수 없다.
+    cannot :manage, Search if admin.branch.company.service_level_id == ServiceLevel::FREE_ID
 
     # 분류는 지점관리자까지 다룬다.
     cannot :manage, [ProductCategory, LockerCategory, CourseCategory] if admin.role.rank > Role::RANKS.index('sub_administrator')

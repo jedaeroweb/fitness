@@ -6,41 +6,46 @@
       <% end %>
     </ul>
   </nav>
-  <div class="card mb-3">
-    <div class="card-body d-flex flex-wrap justify-content-between gap-2">
-      <div id="locker_status">
-        <% LockerBoard::STATUSES.each do |status| %>
-          <span class="me-3 text-nowrap">
-            <%= link_to t("locker_rentals.statuses.#{status}"), admin_locker_rentals_path(locker_id: @locker.id, order: status), class: "btn btn-sm btn-#{locker_status_color(status)}" %>
-            <span class="<%= status %>-count"><%= number_with_delimiter(@board.counts[status]) %></span>
-          </span>
-        <% end %>
-      </div>
-      <%= render 'buttons' %>
-    </div>
-  </div>
-  <div class="row">
-    <aside class="col-12 col-lg-4 col-xxl-3">
-      <%= render 'selected' %>
-      <% if @board.unassigned.any? %>
-        <div class="card mb-3" id="unassigned_rentals">
-          <h3 class="card-header"><%= t('locker_rentals.unassigned') %></h3>
-          <ul class="list-group list-group-flush">
-            <% @board.unassigned.each do |rental| %>
-              <li class="list-group-item">
-                <%= link_to "#{rental.user&.name || t('counsels.deleted_user')} (#{get_dt_format(rental.start_date)} ~ #{get_dt_format(rental.end_date)})", admin_locker_rentals_path(rental_id: rental.id) %>
-              </li>
-            <% end %>
-          </ul>
+  <%= render 'admin/shared/list_toolbar', title: @locker.title, summary: raw(t(:there_are_n_lockers, count: number_with_delimiter(@board.cells.size))) %>
+  <% if list_mode? %>
+    <%= render 'list', rows: @rows %>
+    <%# 고른 번호를 남겨 두면 1페이지로 갈 수 없어서 락커만 남긴다. %>
+    <div class="mt-3"><%= paginate @rows, params: { locker_id: @locker.id, no: nil, rental_id: nil, list_type: nil, per_page: nil } %></div>
+  <% else %>
+    <div class="card mb-3">
+      <div class="card-body d-flex flex-wrap justify-content-between gap-2">
+        <div id="locker_status">
+          <% LockerBoard::STATUSES.each do |status| %>
+            <span class="me-3 text-nowrap">
+              <%= link_to t("locker_rentals.statuses.#{status}"), admin_locker_rentals_path(locker_id: @locker.id, order: status), class: "btn btn-sm btn-#{locker_status_color(status)}" %>
+              <span class="<%= status %>-count"><%= number_with_delimiter(@board.counts[status]) %></span>
+            </span>
+          <% end %>
         </div>
-      <% end %>
-    </aside>
-    <div class="col-12 col-lg-8 col-xxl-9">
-      <div class="row locker-board">
-        <% (LockerBoard::STATUSES.map(&:to_s).include?(params[:order]) ? @board.sorted(params[:order]) : @board.cells).each do |cell| %>
-          <%= render 'cell', cell: cell %>
+        <% if can?(:update, LockerRental) %>
+          <div id="locker_buttons" data-controller="modal"><%= render 'buttons', rental: @rental, cell: @cell %></div>
         <% end %>
       </div>
     </div>
-  </div>
+    <div class="row">
+      <aside class="col-12 col-lg-4 col-xxl-3">
+        <%= render 'selected' %>
+        <% if @board.unassigned.any? %>
+          <div class="card mb-3" id="unassigned_rentals">
+            <h3 class="card-header"><%= t('locker_rentals.unassigned') %></h3>
+            <ul class="list-group list-group-flush">
+              <% @board.unassigned.each do |rental| %>
+                <li class="list-group-item">
+                  <%= link_to "#{rental.user&.name || t('counsels.deleted_user')} (#{get_dt_format(rental.start_date)} ~ #{get_dt_format(rental.end_date)})", admin_locker_rentals_path(rental_id: rental.id) %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+      </aside>
+      <div class="col-12 col-lg-8 col-xxl-9">
+        <%= render 'tiles', cells: @board.sorted(params[:order]) %>
+      </div>
+    </div>
+  <% end %>
 </section>

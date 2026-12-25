@@ -13,14 +13,14 @@
           <thead class="thead-default">
           <tr>
             <th class="w-100 ps-3"><%= CheckIn.human_attribute_name(:in_time) %></th>
-            <th class="text-center"><%= t(:manage) %></th>
+            <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
           </tr>
           </thead>
           <tbody>
           <% @check_ins.each do |check_in| %>
             <tr>
               <td class="ps-3"><%= l(check_in.in_time, format: :check_in) %></td>
-              <td class="text-center text-nowrap pe-3">
+              <td class="text-end text-nowrap pe-3">
                 <% if can?(:destroy, check_in) %>
                   <%= link_to t(:delete), admin_check_in_path(check_in), class: 'btn btn-sm btn-danger', data: { turbo_frame: '_top', turbo_method: :delete, turbo_confirm: t('check_ins.delete_confirm') } %>
                 <% end %>

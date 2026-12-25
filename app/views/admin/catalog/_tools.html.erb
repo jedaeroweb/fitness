@@ -1,6 +1,0 @@
-<span class="card-tools">
-  <%= card_tool 'edit', t(:edit), catalog_url(item, :edit) %>
-  <% if can?(:destroy, item) %>
-    <%= card_tool 'delete', t(:delete), polymorphic_path([:admin, item]), class: 'danger', data: { turbo_method: :delete, turbo_confirm: t('catalog.delete_confirm', title: item.title) } %>
-  <% end %>
-</span>

@@ -1,23 +1,28 @@
 <%# 역할의 등록과 수정. locals: role %>
-<section id="role-form" class="catalog catalog-form">
-  <%= link_to admin_roles_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t('admin_menu.roles') %><% end %>
+<% heading = t(role.new_record? ? 'roles.new' : 'roles.edit') %>
+<section id="role-form">
+  <h2 class="di-title"><%= heading %></h2>
   <%= form_with(model: [:admin, role]) do |form| %>
     <%= render 'admin/sales/errors', sale: role %>
-    <article class="card info-card">
-      <div class="card-header"><h2><i class="material-icons" aria-hidden="true">badge</i><%= t(role.new_record? ? 'roles.new' : 'roles.edit') %></h2></div>
-      <div class="card-body">
-        <div class="mb-3">
-          <%= form.label :title, t('roles.title'), class: 'form-label' %>
-          <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60, placeholder: t('roles.title_example') %>
-        </div>
-        <%= form.label :role, t('roles.rank'), class: 'form-label' %>
-        <%= form.select :role, Role::RANKS.drop(1).map { |name| [role_rank_name(name), name] }, {}, class: 'form-select', 'aria-describedby': 'rank_hint' %>
-        <p id="rank_hint" class="form-text mb-0"><%= t('roles.rank_hint') %></p>
+    <article class="mb-3">
+      <h3><%= heading %></h3>
+      <div class="card">
+        <div class="card-body"><div class="row">
+          <div class="col-12 form-group">
+            <%= form.label :title, t('roles.title') %>
+            <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60, placeholder: t('roles.title_example') %>
+          </div>
+          <div class="col-12 form-group">
+            <%= form.label :role, t('roles.rank') %>
+            <%= form.select :role, Role::RANKS.drop(1).map { |name| [role_rank_name(name), name] }, {}, class: 'form-select', 'aria-describedby': 'rank_hint' %>
+            <p id="rank_hint" class="form-text mb-0"><%= t('roles.rank_hint') %></p>
+          </div>
+        </div></div>
       </div>
     </article>
-    <div class="form-submit d-flex gap-2">
-      <%= form.submit t(role.new_record? ? 'roles.save_new' : 'catalog.save'), class: 'btn btn-primary btn-lg flex-grow-1' %>
-      <%= link_to t(:cancel), admin_roles_path, class: 'btn btn-secondary btn-lg' %>
+    <div class="form-submit mt-3">
+      <%= form.submit t(role.new_record? ? 'roles.save_new' : :edit), class: 'btn btn-primary btn-block btn-lg' %>
+      <%= link_to t(:link_list), admin_roles_path, class: 'btn btn-secondary btn-lg' %>
     </div>
   <% end %>
 </section>

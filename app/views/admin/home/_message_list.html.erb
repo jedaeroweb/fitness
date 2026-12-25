@@ -12,7 +12,7 @@
         <th class="w-100"><%= t('home_messages.message') %></th>
         <th class="text-nowrap"><%= t('home_messages.sent_at') %></th>
         <% if can?(:destroy, MessageReceiver) %>
-          <th class="text-center"><%= t(:manage) %></th>
+          <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
         <% end %>
       </tr>
       </thead>
@@ -27,7 +27,7 @@
           </td>
           <td class="text-nowrap"><%= l(message.created_at, format: :short) %></td>
           <% if can?(:destroy, receiver) %>
-            <td class="text-center text-nowrap pe-3">
+            <td class="text-end text-nowrap pe-3">
               <%= link_to t(:delete), admin_message_receiver_path(receiver), class: 'btn btn-sm btn-danger', data: { turbo_method: :delete, turbo_confirm: t('home_messages.delete_confirm') } %>
             </td>
           <% end %>

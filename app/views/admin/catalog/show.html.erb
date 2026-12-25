@@ -1,10 +1,8 @@
-<section class="catalog" id="show-<%= model_class.model_name.singular %>">
-  <%= link_to catalog_url, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= catalog_t :list %><% end %>
-  <article class="card info-card">
-    <div class="card-header">
-      <h2><i class="material-icons" aria-hidden="true"><%= catalog_icon %></i><%= @item.title %></h2>
-      <%= render 'admin/catalog/tools', item: @item if can?(:update, model_class) %>
-    </div>
+<section id="show-<%= model_class.model_name.singular %>">
+  <h2 class="di-title"><%= model_class.model_name.human %></h2>
+  <article class="mb-3">
+    <h3 class="text-break"><%= @item.title %></h3>
+    <div class="card info-card">
     <div class="card-body">
       <dl class="info-list">
         <%= info_item t('catalog.category'), @item.product.product_category&.title %>
@@ -21,5 +19,10 @@
     <% elsif @item.is_a?(Course) && @item.enable && can?(:create, Enroll) %>
       <%= link_to new_admin_enroll_path(course_id: @item.id), class: 'card-footer memo-more' do %><%= t('catalog.enroll') %><i class="material-icons" aria-hidden="true">chevron_right</i><% end %>
     <% end %>
+    </div>
   </article>
+  <div class="form-submit mt-3">
+    <%= render 'admin/catalog/buttons', item: @item, size: 'btn-lg' if can?(:update, model_class) %>
+    <%= link_to t(:link_list), catalog_url, class: 'btn btn-secondary btn-lg' %>
+  </div>
 </section>

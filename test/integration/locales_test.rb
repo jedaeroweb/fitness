@@ -97,7 +97,9 @@ class LocalesTest < ActionDispatch::IntegrationTest
     assert Enroll.new(**sale, course_id: course.id).save_sale(@branch.id)
     assert LockerRental.new(**sale, locker_id: locker.id, no: 1).save_sale(@branch.id)
     CheckIn.create!(branch: @branch, user: member, in_time: Time.current)
+    UserStop.create!(user: member, orders: Order.all, stop_start_date: Date.current, content: 'trip')
     UserContent.create!(user: member, content: 'memo')
+    Notice.create!(branch: @branch, admin: user.admin, title: 'Closed', notice_content_attributes: { content: 'tomorrow' })
     ErrorReport.create!(branch: @branch, admin: user.admin, title: 'Phone', content: 'Wrong number')
     Enroll.last.order.create_order_content!(content: 'memo')
     post user_session_path, params: { user: { email: user.email, password: PASSWORD } }
@@ -112,7 +114,8 @@ class LocalesTest < ActionDispatch::IntegrationTest
 
       path = path.gsub(/:(\w+)/) { record_id(route.defaults[:controller], Regexp.last_match(1)) || (next ':') }
       path unless path.match?(/[:(*]/)
-    end.uniq
+    end.uniq + [admin_enrolls_path(list_type: 'module'), admin_notices_path(list_type: 'module'), admin_error_reports_path(list_type: 'module'), admin_locker_rentals_path(list_type: 'list'),
+                   *%w[courses lockers sports_wears products jobs visit_routes branches roles no_fcs counsel_edit_logs].map { |name| "/admin/#{name}?list_type=module" }]
   end
 
   def record_id(controller, param)

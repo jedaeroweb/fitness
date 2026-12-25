@@ -1,15 +1,18 @@
 class Admin::CounselEditLogsController < Admin::AdminController
+  include Admin::ListType
+
   before_action :set_counsel_edit_log, only: [:show, :destroy]
   helper_method :search_params
 
   # GET /counsel_edit_logs
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_list_type('list')
+    set_per_page
 
     logs = branch_logs.search(search_params)
     @counsel_edit_log_count = logs.count
     @counsel_edit_logs = logs.includes(:admin, :counsel_edit_log_fields, counsel: [:user, :temp_user])
-                             .order(id: :desc).page(params[:page]).per(params[:per_page])
+                             .order(id: :desc).page(params[:page]).per(@per_page)
   end
 
   # GET /counsel_edit_logs/1

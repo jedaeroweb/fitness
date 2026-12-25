@@ -1,4 +1,6 @@
 class Admin::BranchesController < Admin::AdminController
+  include Admin::ListType
+
   helper_method :own_branch?
 
   before_action :set_branch, only: [:show, :edit, :update, :use_group, :destroy]
@@ -6,10 +8,11 @@ class Admin::BranchesController < Admin::AdminController
   # GET /branches
   # GET /branches.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_list_type('list')
+    set_per_page
 
     @branch_count = company_branches.count
-    @branches = company_branches.includes(:branch_setting).page(params[:page]).per(params[:per_page]).order('id desc')
+    @branches = company_branches.includes(:branch_setting).page(params[:page]).per(@per_page).order('id desc')
   end
 
   # GET /branches/1

@@ -119,9 +119,9 @@ class AdminGroupMembersSystemTest < ApplicationSystemTestCase
     assert_no_current_path new_user_session_path
     style = ->(selector, name) { evaluate_script("getComputedStyle(document.querySelector('#{selector}'))['#{name}']") }
 
-    visit admin_branches_path
-    size = style.('.catalog-bar h2', 'fontSize')
-    [admin_enrolls_path, admin_orders_path, admin_accounts_path, admin_course_categories_path, admin_sports_wear_rentals_path, admin_counsel_edit_logs_path].each do |path|
+    visit admin_messages_path
+    size = style.('.list-title', 'fontSize')
+    [admin_branches_path, admin_roles_path, admin_notices_path, admin_permissions_path, admin_enrolls_path, admin_orders_path, admin_accounts_path, admin_course_categories_path, admin_sports_wear_rentals_path, admin_counsel_edit_logs_path].each do |path|
       visit path
       assert_equal size, style.('.list-title', 'fontSize'), path
     end

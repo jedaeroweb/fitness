@@ -1,15 +1,15 @@
-<section id="edit-company" class="catalog catalog-form">
-  <%= link_to admin_company_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t('admin_menu.company') %><% end %>
+<section id="edit-company">
+  <h2 class="di-title"><%= t('settings.edit_company') %></h2>
   <%= form_with(model: @company, scope: :company, url: admin_company_path, method: :patch) do |form| %>
     <%= render 'admin/sales/errors', sale: @company %>
-    <article class="card info-card">
-      <div class="card-header"><h2><i class="material-icons" aria-hidden="true">business</i><%= t('settings.edit_company') %></h2></div>
-      <div class="card-body">
-        <div class="mb-3">
-          <%= form.label :title, class: 'form-label' %>
+    <article class="mb-3">
+      <h3><%= t('settings.edit_company') %></h3>
+      <div class="card"><div class="card-body">
+        <div class="form-group">
+          <%= form.label :title %>
           <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
         </div>
-        <%= form.label :picture, class: 'form-label' %>
+        <%= form.label :picture %>
         <% if @company.company_picture %>
           <div class="d-flex align-items-center gap-3 mb-2">
             <%= image_tag @company.company_picture.picture.small_thumb.url, alt: '', class: 'company-picture' %>
@@ -21,10 +21,10 @@
         <% end %>
         <%= form.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif', 'aria-describedby': 'company_picture_hint' %>
         <p id="company_picture_hint" class="form-text mb-0"><%= t('settings.picture_hint') %></p>
-      </div>
+      </div></div>
     </article>
-    <div class="form-submit d-flex gap-2">
-      <%= form.submit t('catalog.save'), class: 'btn btn-primary btn-lg flex-grow-1' %>
+    <div class="form-submit mt-3">
+      <%= form.submit t(:edit), class: 'btn btn-primary btn-block btn-lg' %>
       <%= link_to t(:cancel), admin_company_path, class: 'btn btn-secondary btn-lg' %>
     </div>
   <% end %>

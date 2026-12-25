@@ -28,7 +28,7 @@
           <th class="text-center"><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></th>
           <th class="text-center"><%= t(:content, scope: [:activerecord, :attributes, :product_category_content]) %></th>
           <th class="text-center"><%= t(:created_at, scope: [:activerecord, :attributes, :product_category]) %></th>
-          <th class="text-center"><%= t(:manage) %></th>
+          <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
         </tr>
         </thead>
         <tbody>
@@ -41,7 +41,7 @@
               <td class="text-right"></td>
               <td class="text-right text-secondary"><%=get_dt_format facility_category.created_at.to_date %></td>
               <% if can?(:update, facility_category) or can?(:delete, facility_category) %>
-                <td class="text-center">
+                <td class="text-end text-nowrap">
                   <% if can? :update, facility_category %>
                     <%= link_to edit_admin_facility_category_path(facility_category), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>

@@ -1,20 +1,24 @@
 <%= form_with(model: [:admin, prepared_message]) do |form| %>
   <%= render 'admin/sales/errors', sale: prepared_message %>
-  <article class="card info-card">
-    <div class="card-header"><h2><i class="material-icons" aria-hidden="true">edit</i><%= heading %></h2></div>
-    <div class="card-body">
-      <div class="mb-3">
-        <%= form.label :title, class: 'form-label' %>
-        <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
-      </div>
-      <%= form.fields_for :prepared_message_content do |c| %>
-        <%= c.label :content, class: 'form-label' %>
-        <%= c.text_area :content, class: 'form-control', rows: 8, required: true %>
-      <% end %>
+  <article class="mb-3">
+    <h3><%= heading %></h3>
+    <div class="card">
+      <div class="card-body"><div class="row">
+        <div class="col-12 form-group">
+          <%= form.label :title %>
+          <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
+        </div>
+        <%= form.fields_for :prepared_message_content do |c| %>
+          <div class="col-12 form-group">
+            <%= c.label :content %>
+            <%= c.text_area :content, class: 'form-control', rows: 8, required: true %>
+          </div>
+        <% end %>
+      </div></div>
     </div>
   </article>
-  <div class="form-submit d-flex gap-2">
-    <%= form.submit prepared_message.new_record? ? t('catalog.save_new') : t('catalog.save'), class: 'btn btn-primary btn-lg flex-grow-1' %>
-    <%= link_to t(:cancel), prepared_message.new_record? ? admin_prepared_messages_path : admin_prepared_message_path(prepared_message), class: 'btn btn-secondary btn-lg' %>
+  <div class="form-submit mt-3">
+    <%= form.submit prepared_message.new_record? ? heading : t(:edit), class: 'btn btn-primary btn-block btn-lg' %>
+    <%= link_to t(:link_list), admin_prepared_messages_path, class: 'btn btn-secondary btn-lg' %>
   </div>
 <% end %>

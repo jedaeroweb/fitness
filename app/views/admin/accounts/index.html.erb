@@ -1,50 +1,42 @@
-<section id="accounts" class="container">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="list-title float-start"><%= t(:account_list) %></h2>
-      <div class="float-end">
-        <p class="summary">
-          <span id="list_count" style="display:none"><%= @account_count %></span>
-          <%= raw t(:there_are_n_accounts, count: @account_count) %>
-        </p>
-      </div>
+<section id="accounts">
+  <%= render layout: 'admin/accounts/search_form', locals: { url: admin_accounts_path } do %><% end %>
+  <article class="mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="list-title"><%= t('sales_report.total') %></h2>
+      <%= link_to t('counsels.export_excel'), admin_accounts_path(period_params.merge(format: :xlsx)), class: 'btn btn-secondary', data: { turbo: false } %>
     </div>
-    <div class="col-12">
-      <table class="table table-bordered table-hover">
+    <div class="table-responsive">
+      <table id="sales_total" class="table table-hover align-middle mb-0">
         <thead class="thead-default">
         <tr>
-          <th><%= t('sales.date') %></th>
-          <th><%= t('sales.category') %></th>
-          <th><%= t('sales.user') %></th>
-          <th><%= t('sales.product') %></th>
-          <th><%= t('sales.method') %></th>
-          <th><%= t('sales.amount') %></th>
+          <th><%= t('sales_report.product') %></th>
+          <% %w[requests count cash card total].each do |column| %><th class="text-end text-nowrap"><%= t(column, scope: :sales_report) %></th><% end %>
         </tr>
         </thead>
         <tbody>
-        <% if @accounts.empty? %>
+        <% if @report.rows.empty? %><tr><td colspan="6" class="text-center text-body-secondary py-4"><%= t(:no_data) %></td></tr><% end %>
+        <% @report.rows.each do |row| %>
+          <% path = admin_account_path(row.product, period_params) %>
           <tr>
-            <td colspan="6" class="text-center"><%= t(:no_data) %></td>
-          </tr>
-        <% end %>
-        <% @accounts.each do |account| %>
-          <tr>
-            <td><%= get_dt_format(account.transaction_date) %></td>
-            <td><%= account.account_category.title %></td>
-            <td><%= account.user&.name || t('counsels.deleted_user') %></td>
-            <td><%= account.products.map(&:title).join(', ') %></td>
-            <td><%= account.payments.map(&:title).join(', ') %></td>
-            <td><%= number_to_currency(account.income.zero? ? -account.account : account.account) %></td>
+            <td class="text-break"><%= link_to sales_product_title(row.product), path %></td>
+            <td class="text-end"><%= number_with_delimiter(row.requests) %></td>
+            <td class="text-end"><%= link_to number_with_delimiter(row.count), path %></td>
+            <% [row.cash, row.card, row.total].each do |amount| %><td class="text-end text-nowrap"><%= signed_currency(amount) %></td><% end %>
           </tr>
         <% end %>
         </tbody>
+        <% if @report.rows.any? %>
+          <tfoot>
+          <tr>
+            <th><%= t('sales_report.total') %></th>
+            <% %i[requests count].each do |name| %><th class="text-end"><%= number_with_delimiter(@report.sum(name)) %></th><% end %>
+            <% %i[cash card total].each do |name| %><th class="text-end text-nowrap"><%= signed_currency(@report.sum(name)) %></th><% end %>
+          </tr>
+          </tfoot>
+        <% end %>
       </table>
-      <%= paginate @accounts %>
     </div>
-    <% if can? :create, Account %>
-      <div class="col-12">
-        <%= link_to t(:add), new_admin_account_path, :class => "btn btn-primary" %>
-      </div>
-    <% end %>
-  </div>
+  </article>
+  <%= render 'money_table', title: t('sales_report.income'), rows: @report.rows, name: 'income', in_out: 'in' %>
+  <%= render 'money_table', title: t('sales_report.refund'), rows: @report.refunds, name: 'refund', in_out: 'out' %>
 </section>

@@ -3,14 +3,14 @@ class LockerRental < ApplicationRecord
 
   belongs_to :locker
 
-  # 종료하기 전까지는 종료일이 지나도 그 번호를 차지한다.
-  scope :active, -> { not_ended.joins(:order).where(enable: true, orders: { enable: true }) }
-  scope :overlapping, ->(from, to) { where(start_date: ..to, end_date: from..) }
+  # 직원이 종료하기 전까지는 종료일이 지나도 그 번호를 차지한다.
+  scope :active, -> { not_closed.joins(:order).where(enable: true, orders: { enable: true }) }
+  scope :overlapping, ->(from, to) { where(start_datetime: ..to.end_of_day, end_datetime: from.beginning_of_day..) }
 
   # 0 은 "미정"
   normalizes :no, with: ->(no) { no.zero? ? nil : no }
 
-  validate :no_is_available, if: -> { !ended? && (new_record? || locker_id_changed? || no_changed? || start_date_changed? || end_date_changed?) }
+  validate :no_is_available, if: -> { (new_record? || locker_id_changed? || no_changed? || start_datetime_changed? || end_datetime_changed?) && !(end_datetime && closed?) }
 
   validate -> { errors.add(:locker, :unused) if locker && !locker.enable }, if: -> { new_record? || locker_id_changed? }
 
@@ -18,6 +18,16 @@ class LockerRental < ApplicationRecord
 
   def self.for_branch(branch_id)
     active.where(orders: { branch_id: branch_id })
+  end
+
+  # 끝난 뒤 종료 기록이 없는 대여는 만료일 뿐이다. 종료한 뒤 기간을 다시 늘렸으면 그 기록은 보지 않는다.
+  def self.not_closed
+    finished = OrderEnd.where(OrderEnd.arel_table[:order_id].eq(arel_table[:order_id])).where(OrderEnd.arel_table[:change_end_datetime].gteq(arel_table[:end_datetime]))
+    not_ended.or(where.not(finished.arel.exists))
+  end
+
+  def closed?
+    ended? && order.present? && order.order_ends.any? { |record| record.change_end_datetime >= end_datetime }
   end
 
   def move(locker, no)

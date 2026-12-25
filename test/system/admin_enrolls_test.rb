@@ -64,6 +64,11 @@ class AdminEnrollsSystemTest < ApplicationSystemTestCase
     assert_selector '#enroll_list td', text: '2주'
     assert_text '50,000'
     shot 'enroll_list'
+    click_link '타일형'
+    assert_selector '.tile-card', count: 1, text: '필라테스'
+    shot 'enroll_tiles'
+    find('.tile-card').click_link '종료'
+    assert_selector '#myModal.show'
     assert_equal Date.current - 1, Account.last.transaction_date
   end
 

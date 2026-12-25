@@ -22,9 +22,9 @@ class FcMembers
 
   # 회원마다 이용중, 예정, 지난 수강 순서로 하나씩. { user_id => enroll }
   def self.enrolls_for(users)
-    list = enrolls.where(orders: { user_id: users.map(&:id) }).includes(order: :order_end).to_a
+    list = enrolls.where(orders: { user_id: users.map(&:id) }).includes(:order).to_a
     list.group_by { |enroll| enroll.order.user_id }.transform_values do |own|
-      own.max_by { |enroll| [%i[ended expired reserved using].index(enroll.status), enroll.id] }
+      own.max_by { |enroll| [%i[ended reserved using].index(enroll.status), enroll.id] }
     end
   end
 

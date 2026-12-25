@@ -33,7 +33,7 @@
                             <tr class="thead-default">
                               <th><%= t('memos.content') %></th>
                               <th><%= t(:created_at, scope: [:activerecord, :attributes, :message]) %></th>
-                              <th class="text-center"><%= t(:manage) %></th>
+                              <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
                             </tr>
                             </thead>
                             <tbody>
@@ -43,7 +43,7 @@
                                   <td><%= t('memos.content') %></td>
                                   <td><%= memo.created_at %></td>
                                   <% if can?(:update, memo) or can?(:delete, memo) %>
-                                    <td class="text-center">
+                                    <td class="text-end text-nowrap">
                                       <% if can? :update, memo %>
                                         <%= link_to edit_admin_user_content_path(memo), :class => "btn btn-secondary" do %>
                                           <%= t(:edit) %>

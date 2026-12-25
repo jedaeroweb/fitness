@@ -1,13 +1,7 @@
 <section id="orders">
   <div class="row">
     <div class="col-12">
-      <h2 class="list-title float-start"><%= t(:order_list) %></h2>
-      <div class="float-end">
-        <p class="summary">
-          <span id="list_count" style="display:none"><%= @order_count %></span>
-          <%= raw t(:there_are_n_orders, count: @order_count) %>
-        </p>
-      </div>
+      <%= render 'admin/shared/list_toolbar', title: t(:order_list), summary: raw(t(:there_are_n_orders, count: @order_count)) %>
     </div>
     <div class="col-12">
       <table class="table table-bordered table-hover">
@@ -37,7 +31,7 @@
         <% end %>
         </tbody>
       </table>
-      <%= paginate @orders %>
+      <%= paginate @orders, params: { list_type: nil, per_page: nil } %>
     </div>
     <% if can? :create, Order %>
       <div class="col-12">

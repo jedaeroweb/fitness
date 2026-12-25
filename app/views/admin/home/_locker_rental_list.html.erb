@@ -9,7 +9,7 @@
       <th><%= t('enrolls.status') %></th>
       <th class="text-end"><%= LockerRental.human_attribute_name(:price) %></th>
       <th class="text-center"><%= t(:memo) %></th>
-      <% if can?(:update, LockerRental) || can?(:destroy, LockerRental) %><th class="text-center"><%= t(:manage) %></th><% end %>
+      <% if can?(:update, LockerRental) || can?(:destroy, LockerRental) %><th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th><% end %>
     </tr>
     </thead>
     <tbody>
@@ -21,7 +21,7 @@
       <tr>
         <td><%= link_to_unless ended, rental.locker.title, admin_locker_rentals_path(rental_id: rental.id) %></td>
         <td><%= rental.no || t('locker_rentals.not_set') %></td>
-        <td class="text-nowrap"><%= t('locker_rentals.months', count: rental.quantity) %><br><small class="text-body-secondary"><%= rental.start_date %> ~ <%= rental.end_date %></small></td>
+        <td class="text-nowrap"><%= t('locker_rentals.months', count: rental.quantity) %><br><small class="text-body-secondary"><%= sale_period(rental) %></small></td>
         <td><span class="badge text-bg-<%= locker_status_color(rental.status) %>"><%= t("locker_rentals.statuses.#{rental.status}") %></span></td>
         <td class="text-end text-nowrap"><%= locker_price(rental.order.sell_price) %></td>
         <td class="text-center text-nowrap"><%= render 'admin/order_contents/button', order: rental.order %></td>

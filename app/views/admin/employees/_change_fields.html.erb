@@ -8,7 +8,7 @@
     <%= select_tag :change_fc_id, options_for_select(options), class: 'form-select', required: true %>
   </div>
   <div class="col-12 col-lg-7 form-group d-flex justify-content-lg-end align-items-center gap-3">
-    <% if @people_count > Admin::PeopleSelection::PER_PAGE %>
+    <% if @people_count > @people.limit_value %>
       <%= select_tag nil, options_for_select([[t('employees.pages.none'), ''], [t('employees.pages.odd'), 'odd'], [t('employees.pages.even'), 'even']]),
                      id: 'select_pages', class: 'form-select w-auto', autocomplete: 'off', 'aria-label': t('employees.pages.label'),
                      data: { people_select_target: 'pages', action: 'people-select#choosePages' } %>

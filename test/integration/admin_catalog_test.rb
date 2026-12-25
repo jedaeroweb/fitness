@@ -19,7 +19,7 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
       list = polymorphic_path([:admin, model])
       get list
       assert_response :success
-      assert_select '.catalog-bar .badge', '0개'
+      assert_select '.list-summary .mark', /\A0/
       get polymorphic_path([:new, :admin, type])
       assert_response :success
       assert_select '#product_memo_body[hidden]', 1
@@ -32,18 +32,18 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
       item = model.last
       assert_redirected_to polymorphic_path([:admin, item])
       follow_redirect!
-      assert_select '.info-card h2', /#{type} 1/
+      assert_select 'article h3', /#{type} 1/
       assert_select '.info-list dd', /헬스/
       assert_select '.info-list dd', /첫 줄/
-      assert_select '.catalog .translation_missing', 0
+      assert_select '#main-menu ~ * .translation_missing', 0
 
       %w[list module].each do |view|
         get list, params: { list_type: view }
-        assert_select ".catalog a.catalog-title[href='#{polymorphic_path([:admin, item])}']", { count: 1, text: "#{type} 1" }, "#{type} #{view}"
+        assert_select ".catalog a.item-title[href='#{polymorphic_path([:admin, item])}']", { count: 1, text: "#{type} 1" }, "#{type} #{view}"
         assert_select '.catalog', /40,000원/
-        assert_select '.catalog .translation_missing', 0
+        assert_select '#main-menu ~ * .translation_missing', 0
         get list
-        assert_select view == 'list' ? '.catalog-table' : '.catalog-cards', 1, '고른 모양을 기억한다'
+        assert_select view == 'list' ? '#item_list' : '#item_tiles', 1, '고른 모양을 기억한다'
       end
 
       get polymorphic_path([:edit, :admin, item])
@@ -56,7 +56,7 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
       assert_redirected_to list
       assert_equal [false, true], [item.product.reload.enable, item.reload.enable]
       get list
-      assert_select 'a.catalog-title', 0
+      assert_select 'a.item-title', 0
       get polymorphic_path([:admin, item])
       assert_response :not_found
     end
@@ -78,7 +78,7 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
-  test 'the list is searched, filtered by category, ordered and paged within the branch' do
+  test 'the list is filtered by category, ordered and paged within the branch' do
     pt = ProductCategory.create!(branch: @branch, title: 'PT')
     make = ->(title, branch: @branch, category: @category, order_no: 5) { Course.create!(order_no: order_no, product: Product.create!(branch: branch, title: title, price: 1, product_category: category)) }
     102.times { |i| make["정기권#{i}"] }
@@ -86,16 +86,15 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
     other = make['남의 정기권', branch: create_branch('b2'), category: nil]
 
     get admin_courses_path(list_type: 'list')
-    assert_equal 'PT 10회', css_select('a.catalog-title').first.text
-    assert_select 'a.catalog-title', 100
-    assert_equal ['전체 103', '헬스 102', 'PT 1'], css_select('.catalog-categories a').map { |a| a.text.squish }
+    assert_equal 'PT 10회', css_select('a.item-title').first.text
+    assert_select 'a.item-title', 12
+    assert_equal ['전체 103', '헬스 102', 'PT 1'], css_select('.nav-pills a').map { |a| a.text.squish }
     get admin_courses_path(category: pt.id)
-    assert_equal ['PT 10회'], css_select('a.catalog-title').map(&:text)
-    get admin_courses_path(category: @category.id, search_word: '정기권')
-    assert_select ".pagination a[href*='page=2'][href*='category=#{@category.id}'][href*='search_word']"
-    get admin_courses_path(search_word: '%')
-    assert_select 'a.catalog-title', 0
-    assert_select '.catalog a', '검색 지우기'
+    assert_equal ['PT 10회'], css_select('a.item-title').map(&:text)
+    get admin_courses_path(category: @category.id)
+    assert_select ".pagination a[href*='page=2'][href*='category=#{@category.id}']"
+    assert_select '[role=search], input[type=search]', 0
+    assert_select '#courses > a.btn-primary:last-child', '과목 등록'
     get admin_course_path(other)
     assert_response :not_found
     delete admin_course_path(other)
@@ -112,7 +111,7 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
                                                                 end_date: Date.current + 29, price: 10_000, payment_method: 'card', transaction_date: Date.current } }
     rental = LockerRental.last
     get admin_lockers_path(list_type: 'list')
-    assert_select '.catalog-table td', %r{1 / 5\s*고장 1}
+    assert_select '#item_list td', %r{1 / 5\s*고장 1}
     delete admin_locker_path(@locker)
     assert_redirected_to admin_locker_path(@locker)
     follow_redirect!
@@ -141,15 +140,15 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
     assert_select '.info-list dd', /500ml/
     %w[list module].each do |view|
       get admin_products_path(list_type: view)
-      links = css_select('a.catalog-title').to_h { |a| [a.text, a['href']] }
+      links = css_select('a.item-title').to_h { |a| [a.text, a['href']] }
       assert_equal({ '헬스 1달' => admin_course_path(course), '여자락커' => admin_locker_path(locker), '물' => admin_product_path(water) }, links)
-      assert_select '.catalog .translation_missing', 0
+      assert_select '#main-menu ~ * .translation_missing', 0
     end
     course.update!(order_no: 20)
     get admin_products_path(list_type: 'list')
-    assert_equal ['여자락커', '물', '헬스 1달'], css_select('.catalog-table a.catalog-title').map(&:text)
-    get admin_products_path(category: @category.id, search_word: '물')
-    assert_select 'a.catalog-title', 1
+    assert_equal ['여자락커', '물', '헬스 1달'], css_select('#item_list a.item-title').map(&:text)
+    get admin_products_path(category: @category.id)
+    assert_select 'a.item-title', 1
 
     get admin_product_path(course.product)
     assert_redirected_to admin_course_path(course)
@@ -172,7 +171,7 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
     assert_no_difference('Product.count') { delete admin_product_path(water) }
     assert_not water.reload.enable
     get admin_products_path
-    assert_select 'a.catalog-title', 2
+    assert_select 'a.item-title', 2
 
     # 직원은 상품을 볼 권한이 없어서 탭도 없다.
     delete destroy_user_session_path
@@ -192,7 +191,7 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
     other = Course.create!(product: Product.create!(branch: create_branch('b2'), title: 'other', price: 1), order_no: 7)
     titles = lambda do |path|
       get path
-      css_select('a.catalog-title').map(&:text)
+      css_select('a.item-title').map(&:text)
     end
 
     patch move_admin_course_path(c), params: { before: a.id }
@@ -315,8 +314,8 @@ class AdminCatalogTest < ActionDispatch::IntegrationTest
     delete destroy_user_session_path
     log_in create_admin(@branch, email: 'reader@example.com', role: 'reader')
     get admin_courses_path
-    assert_select 'a.catalog-title', 1
-    assert_select '.card-tools, .catalog-add, .sort-handle', 0
+    assert_select 'a.item-title', 1
+    assert_select '.catalog .btn, .sort-handle', 0
     assert_select '.enable-switch input[type=checkbox][disabled]', 1
     patch move_admin_course_path(course), params: { after: course.id }
     assert_response :forbidden

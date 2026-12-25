@@ -1,13 +1,7 @@
 <section id="course-categories" class="container">
   <div class="row">
     <div class="col-12">
-      <h2 class="list-title float-start"><%= t(:course_category_list) %></h2>
-      <div class="float-end">
-        <p class="summary">
-          <span id="list_count" style="display:none"><%= @course_category_count %></span>
-          <%= raw t(:there_are_n_course_categories, count: @course_category_count) %>
-        </p>
-      </div>
+      <%= render 'admin/shared/list_toolbar', title: t(:course_category_list), summary: raw(t(:there_are_n_course_categories, count: @course_category_count)) %>
     </div>
     <div class="col-12">
       <table class="table table-bordered table-hover">
@@ -28,7 +22,7 @@
           <th class="text-center"><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></th>
           <th class="text-center"><%= t(:content, scope: [:activerecord, :attributes, :product_category_content]) %></th>
           <th class="text-center"><%= t(:created_at, scope: [:activerecord, :attributes, :product_category]) %></th>
-          <th class="text-center"><%= t(:manage) %></th>
+          <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
         </tr>
         </thead>
         <tbody>
@@ -41,7 +35,7 @@
               <td class="text-right"></td>
               <td class="text-right text-secondary"><%=get_dt_format course_category.created_at.to_date %></td>
               <% if can?(:update, course_category) or can?(:delete, course_category) %>
-                <td class="text-center">
+                <td class="text-end text-nowrap">
                   <% if can? :update, course_category %>
                     <%= link_to edit_admin_course_category_path(course_category), :class => "btn btn-secondary" do %>
                       <%= t(:edit) %>
@@ -63,7 +57,7 @@
         <% end %>
         </tbody>
       </table>
-      <%= paginate @course_categories %>
+      <%= paginate @course_categories, params: { list_type: nil, per_page: nil } %>
     </div>
     <% if can? :create, CourseCategory %>
     <div class="col-12">

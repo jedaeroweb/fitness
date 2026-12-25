@@ -13,7 +13,7 @@
           <th class="ps-3"><%= UserWeight.human_attribute_name(:measured_on) %></th>
           <th class="text-end"><%= UserWeight.human_attribute_name(:weight) %></th>
           <% if can?(:destroy, UserWeight) %>
-            <th class="text-end pe-3"><%= t(:manage) %></th>
+            <th class="text-center text-nowrap pe-3" style="width:1%"><%= t(:manage) %></th>
           <% end %>
         </tr>
         </thead>
@@ -23,7 +23,7 @@
             <td class="ps-3 text-nowrap"><%= get_dt_format(weight.created_at) %></td>
             <td class="text-end text-nowrap"><%= body_number(weight.weight) %>kg</td>
             <% if can?(:destroy, weight) %>
-              <td class="text-end pe-3">
+              <td class="text-end text-nowrap pe-3">
                 <%= link_to t(:delete), admin_user_weight_path(weight), class: 'btn btn-sm btn-danger', data: { turbo_method: :delete, turbo_confirm: t('body.weight_delete_confirm', date: get_dt_format(weight.created_at), weight: body_number(weight.weight)) } %>
               </td>
             <% end %>

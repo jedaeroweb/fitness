@@ -1,7 +1,6 @@
 # 상품(Product)에 딸린 과목, 락커, 운동복. enable 은 사용/미사용이고, 삭제한 것은 상품의 enable 이 꺼진다.
 module CatalogItem
   extend ActiveSupport::Concern
-  include CatalogListing
 
   included do
     belongs_to :product

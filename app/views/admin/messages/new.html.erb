@@ -1,4 +1,4 @@
-<section id="new-message" class="catalog">
-  <%= link_to admin_messages_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:message_list) %><% end %>
+<section id="new-message">
+  <h2 class="di-title"><%= t('admin_messages.new') %></h2>
   <%= render 'form', message: @message %>
 </section>

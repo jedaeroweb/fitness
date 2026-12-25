@@ -1,4 +1,4 @@
-<section id="new-prepared-message" class="catalog catalog-form">
-  <%= link_to admin_prepared_messages_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:prepared_message_list) %><% end %>
+<section id="new-prepared-message">
+  <h2 class="di-title"><%= t(:new_prepared_message) %></h2>
   <%= render 'form', prepared_message: @prepared_message, heading: t(:new_prepared_message) %>
 </section>

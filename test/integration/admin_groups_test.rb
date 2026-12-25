@@ -14,7 +14,7 @@ class AdminGroupsTest < ActionDispatch::IntegrationTest
   end
 
   test 'the tab comes after the members unless the company is on the free level' do
-    { 1 => %w[회원 입출입 검색], 2 => %w[회원 그룹 입출입 검색], 3 => %w[회원 그룹 입출입 검색] }.each do |level, tabs|
+    { 1 => %w[회원 입출입], 2 => %w[회원 그룹 입출입 검색], 3 => %w[회원 그룹 입출입 검색] }.each do |level, tabs|
       @branch.company.update!(service_level_id: level)
       get admin_root_path
       assert_equal tabs, css_select('#admin-header .section-tab').map(&:text), level
@@ -231,6 +231,29 @@ class AdminGroupsTest < ActionDispatch::IntegrationTest
     @branch.update!(use_group: true)
     get admin_root_path(group_id: 'all')
     assert_equal 3, names.call.size
+  end
+
+  test 'the member list shows the group of each member only on the all tab' do
+    a, b = %w[김하나 김두리].map { |name| User.create!(branch: @branch, name: name) }
+    @group.add_users(User.where(id: a))
+    group_of = ->(user) { css_select("#user-list tr:has(#list_name_user_#{user.id}) td:last-child .badge").map(&:text) }
+
+    [admin_root_path, admin_user_path(b)].each do |path|
+      get path
+      assert_select '#user-list th:last-child', '그룹'
+      assert_equal [['VIP'], []], [group_of.call(a), group_of.call(b)], path
+    end
+    [@group.id, 'none'].each do |id|
+      get admin_root_path(group_id: id)
+      assert_select '#user-list th', { text: '그룹', count: 0 }
+      assert_select '#user-list .badge', 0
+    end
+    get admin_root_path(group_id: 'all')
+    assert_equal ['VIP'], group_of.call(a)
+    @branch.update!(use_group: false)
+    get admin_root_path
+    assert_select '#user-list th', { text: '그룹', count: 0 }
+    assert_select '#user-list .badge', 0
   end
 
   test 'groups show only when both the level and the branch allow them' do

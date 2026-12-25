@@ -1,5 +1,6 @@
 zh-CN:
   roles:
+    there_are_n: '共有 <strong class="mark">%{count}</strong> 个角色'
     new: "添加角色"
     edit: "编辑角色"
     save_new: "添加并设置权限"

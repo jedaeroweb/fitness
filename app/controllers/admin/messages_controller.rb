@@ -1,10 +1,13 @@
 class Admin::MessagesController < Admin::AdminController
+  include Admin::ListType
+
   before_action :set_message, only: [:show, :destroy]
   before_action :set_counsel_search, only: [:new, :create]
   # GET /facilities
   # GET /facilities.json
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_list_type('list')
+    set_per_page
 
     condition = { branch_id: session[:branch_id], enable: true }
 
@@ -12,7 +15,7 @@ class Admin::MessagesController < Admin::AdminController
     condition[:message_send_type_id] = Message::SEND_TYPE_IDS[@type] if @type
 
     @message_count = Message.where(condition).count
-    @messages = Message.where(condition).includes(:message_content, :users, :temp_users, :message_results).page(params[:page]).per(params[:per_page]).order('id desc')
+    @messages = Message.where(condition).includes(:message_content, :users, :temp_users, :message_results).page(params[:page]).per(@per_page).order('id desc')
   end
 
   # GET /facilities/1

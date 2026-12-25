@@ -21,7 +21,7 @@ class AdminCatalogSystemTest < ApplicationSystemTestCase
     assert_no_current_path new_user_session_path
 
     visit admin_courses_path
-    assert_selector '.catalog-table'
+    assert_selector '#item_list'
     shot 'cat_list'
     click_link '과목 등록'
     select 'PT', from: '분류'
@@ -31,18 +31,18 @@ class AdminCatalogSystemTest < ApplicationSystemTestCase
     find('#product_memo button').click
     find('#product_memo textarea').set('담당강사 지정')
     shot 'cat_form'
-    click_button '등록하기'
+    click_button '과목 등록'
     assert_text '담당강사 지정'
     shot 'cat_show'
-    click_link '과목 목록'
+    click_link '목록으로'
     execute_script("localStorage.setItem('theme', 'light')")
-    find('[aria-label="카드로 보기"]').click
-    assert_selector '.catalog-cards .card', count: 4
+    click_link '타일형'
+    assert_selector '.tile-card', count: 4
     visit admin_courses_path
-    assert_selector '.catalog-cards .card', count: 4
+    assert_selector '.tile-card', count: 4
     shot 'cat_cards'
-    within('.catalog-cards .card', text: 'PT 10회') { accept_confirm(/PT 10회/) { find('.danger').click } }
-    assert_selector '.catalog-cards .card', count: 3
+    within('.tile-card', text: 'PT 10회') { accept_confirm(/PT 10회/) { find('.btn-danger').click } }
+    assert_selector '.tile-card', count: 3
 
     visit admin_lockers_path
     shot 'cat_lockers'
@@ -52,10 +52,10 @@ class AdminCatalogSystemTest < ApplicationSystemTestCase
     fill_in '상품 이름', with: '생수'
     fill_in '가격', with: 1000
     shot 'cat_product_form'
-    click_button '등록하기'
+    click_button '상품 등록'
     assert_selector '.info-list', text: '일반 상품'
-    click_link '상품 목록'
-    assert_selector '.catalog-table tbody tr', count: 6
+    click_link '목록으로'
+    assert_selector '#item_list tbody tr', count: 6
     shot 'cat_products'
     visit new_admin_sports_wear_path
     shot 'cat_wear_form'

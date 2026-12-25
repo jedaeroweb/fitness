@@ -1,5 +1,6 @@
 class Admin::CounselsController < Admin::AdminController
   include Admin::MemberPicker
+  include Admin::ListType
 
   before_action :set_counsel, only: [:show, :edit, :update, :destroy, :change_manager]
   # 주소의 page 는 돌아갈 상담 목록의 쪽이라서 회원 목록은 항상 첫 쪽부터 보여준다.
@@ -8,13 +9,13 @@ class Admin::CounselsController < Admin::AdminController
 
   # GET /counsels
   def index
-    params[:per_page] = 10 unless params[:per_page].present?
+    set_per_page
 
     @counsel_count = searched_counsels.count
     list = searched_counsels.includes(:user, :temp_user, :admin, :manager, :counsel_content).order(id: :desc)
 
     respond_to do |format|
-      format.html { @counsels = list.page(params[:page]).per(params[:per_page]) }
+      format.html { @counsels = list.page(params[:page]).per(@per_page) }
       format.xlsx do
         send_data CounselExcel.new(list).to_s,
                   filename: "#{t(:counsel_list)}.xlsx", type: Mime[:xlsx]

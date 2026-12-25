@@ -7,7 +7,7 @@ module Admin::PeopleList
   DUTIES = { 'fc' => :is_fc, 'trainer' => :is_trainer }.freeze
 
   included do
-    helper_method :list_params, :list_search?, :my_users_available?, :my_users_only?, :my_users_cookie, :list_groups, :list_group, :list_ungrouped?
+    helper_method :list_params, :list_search?, :my_users_available?, :my_users_only?, :my_users_cookie, :list_groups, :list_group, :list_ungrouped?, :list_all_groups?
   end
 
   private
@@ -25,6 +25,7 @@ module Admin::PeopleList
     scope = scope.where(id: my_user_ids) if my_users_only?
     scope = scope.where(id: UserGroup.where(group: list_group).select(:user_id)) if list_group
     scope = scope.where.not(id: UserGroup.where(group: list_groups).select(:user_id)) if list_ungrouped?
+    scope = scope.preload(:user_group) if list_all_groups?
     @users = paginate_people(scope)
     @user_count = @users.total_count
   end
@@ -42,6 +43,11 @@ module Admin::PeopleList
   # 그룹이 없는 회원만 보는 "비소속"(group_id=none) 탭
   def list_ungrouped?
     list_group_id == 'none' && list_groups.any?
+  end
+
+  # "전체" 탭. 여러 그룹의 회원이 섞여 나오므로 목록에 그룹을 적는다.
+  def list_all_groups?
+    list_groups.any? && !list_group && !list_ungrouped?
   end
 
   def list_group_id

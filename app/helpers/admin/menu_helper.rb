@@ -16,6 +16,7 @@ module Admin::MenuHelper
       [model[:order], 'receipt_long', { Enroll => admin_enrolls_path, SportsWearRental => admin_sports_wear_rentals_path }, %w[enrolls orders sports_wear_rentals]],
       [model[:reservation], 'event', { Reservation => admin_reservations_path }, %w[reservations]],
       [model[:product], 'inventory_2', { Course => admin_courses_path, Locker => admin_lockers_path, SportsWear => admin_sports_wears_path, Product => admin_products_path }, %w[courses lockers sports_wears products]],
+      [t('sales_report.menu'), 'attach_money', { Account => admin_accounts_path }, %w[accounts account_employees order_days search_ys analysis]],
       [model[:message], 'chat', { Message => admin_messages_path }, %w[messages prepared_messages]],
       [model[:counsel], 'support_agent', { Counsel => admin_counsels_path }, %w[counsels]],
       [model[:employee], 'badge', { Admin => admin_employees_path }, %w[admins employees contacts faqs]]

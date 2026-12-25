@@ -13,6 +13,17 @@ class AdminSearchesTest < ActionDispatch::IntegrationTest
     @course = Course.create!(product: Product.create!(branch: @branch, title: '헬스', price: 10_000, product_category: ProductCategory.create!(branch: @branch, title: '운동')))
   end
 
+  test 'the free level has neither the tab nor the page' do
+    [[1, false], [2, true], [3, true]].each do |id, shown|
+      @branch.company.update!(service_level: ServiceLevel.create!(id: id, title: "level#{id}"))
+      get admin_root_path
+      assert_response :success
+      assert_select "#admin-header .section-tab[href='#{admin_searches_path}']", shown ? 1 : 0
+      get admin_searches_path
+      assert_response shown ? :success : :forbidden, id
+    end
+  end
+
   test 'lists every member of the branch with the main sale' do
     fc = Admin.create!(branch: @branch, name: '박상담', is_fc: true)
     UserFc.create!(user: @kim, admin: fc)
@@ -46,13 +57,13 @@ class AdminSearchesTest < ActionDispatch::IntegrationTest
 
   test 'pages the members without extra queries per member' do
     40.times { |i| User.create!(branch: @branch, name: "회원#{i}") }
-    few = count_queries { get admin_searches_path(page: 2) }
+    few = count_queries { get admin_searches_path(page: 2, per_page: 24) }
     User.where(branch: @branch).limit(25).each { |user| enroll(user, -5, 25, 1_000) }
-    get admin_searches_path
-    assert_equal 30, names.size
+    get admin_searches_path(per_page: 24)
+    assert_equal 24, names.size
     assert_operator count_queries { get admin_searches_path }, :<=, few + 10
     get admin_searches_path(page: 2)
-    assert_equal 11, names.size
+    assert_equal 17, names.size
   end
 
   test 'says that searching is not ready but keeps what was chosen' do

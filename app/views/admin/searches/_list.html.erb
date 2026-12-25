@@ -1,10 +1,13 @@
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
   <h3 class="h5 mb-0"><%= t('searches.all_users') %> <strong id="search_count" class="text-primary ms-1"><%= t('people.count', count: number_with_delimiter(@user_count)) %></strong></h3>
-  <% if can?(:create, Message) %>
-    <%= link_to new_admin_message_path, class: 'btn btn-sm btn-secondary d-inline-flex align-items-center gap-1' do %>
-      <i class="material-icons" style="font-size:1.1rem" aria-hidden="true">mail</i><%= t('searches.send_message') %>
+  <div class="d-flex align-items-center gap-2">
+    <%= render 'admin/shared/per_page' %>
+    <% if can?(:create, Message) %>
+      <%= link_to new_admin_message_path, class: 'btn btn-sm btn-secondary d-inline-flex align-items-center gap-1' do %>
+        <i class="material-icons" style="font-size:1.1rem" aria-hidden="true">mail</i><%= t('searches.send_message') %>
+      <% end %>
     <% end %>
-  <% end %>
+  </div>
 </div>
 <% if @users.empty? %>
   <div class="card">
@@ -70,5 +73,5 @@
       </table>
     </div>
   </div>
-  <div class="mt-3"><%= paginate @users %></div>
+  <div class="mt-3"><%= paginate @users, params: { list_type: nil, per_page: nil } %></div>
 <% end %>

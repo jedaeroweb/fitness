@@ -1,5 +1,6 @@
 <% section = { %w[home users groups check_ins searches] => 'home', %w[orders enrolls locker_rentals sports_wear_rentals] => 'orders',
-               %w[courses lockers sports_wears products] => 'products', %w[messages prepared_messages] => 'messages' }.find { |controllers, _| controllers.include?(controller_name) }&.last %>
+               %w[courses lockers sports_wears products] => 'products', %w[messages prepared_messages] => 'messages',
+               %w[accounts account_employees order_days search_ys analysis] => 'accounts' }.find { |controllers, _| controllers.include?(controller_name) }&.last %>
 <header id="admin-header">
   <button type="button" class="header-button d-xl-none" data-bs-toggle="offcanvas" data-bs-target="#main-menu" aria-controls="main-menu" aria-label="<%= t('admin_menu.open') %>">
     <i class="material-icons" aria-hidden="true">menu</i>

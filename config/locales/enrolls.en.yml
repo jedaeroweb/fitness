@@ -16,7 +16,6 @@ en:
       count: " sessions"
     statuses:
       using: Active
-      expired: Expired
       reserved: Reserved
       ended: Ended
     messages:

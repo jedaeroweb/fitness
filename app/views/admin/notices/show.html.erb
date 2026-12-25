@@ -1,13 +1,17 @@
-<section id="show-notice" class="catalog catalog-form">
-  <%= link_to admin_notices_path, class: 'catalog-back' do %><i class="material-icons" aria-hidden="true">arrow_back</i><%= t(:notice_list) %><% end %>
-  <article class="card info-card">
-    <div class="card-header">
-      <h2><i class="material-icons" aria-hidden="true">campaign</i><%= @notice.title %></h2>
-      <%= render 'tools', item: @notice %>
-    </div>
-    <div class="card-body">
-      <p class="message-text"><%= @notice.notice_content.content %></p>
-      <small class="text-body-secondary"><%= [@notice.admin&.name, get_dt_format(@notice.created_at)].compact.join(' · ') %></small>
+<section id="show-notice">
+  <h2 class="di-title"><%= t(:show_notice) %></h2>
+  <article class="mb-3">
+    <h3 class="text-break"><%= @notice.title %></h3>
+    <div class="card">
+      <div class="card-body">
+        <p class="text-body-secondary"><%= [@notice.admin&.name, get_dt_format(@notice.created_at)].compact.join(' · ') %></p>
+        <p class="message-text mb-0"><%= @notice.notice_content.content %></p>
+      </div>
     </div>
   </article>
+  <div class="form-submit mt-3">
+    <%= link_to t(:edit), edit_admin_notice_path(@notice), class: 'btn btn-primary btn-lg' if can?(:update, @notice) %>
+    <%= link_to t(:delete), admin_notice_path(@notice), class: 'btn btn-danger btn-lg', data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } if can?(:destroy, @notice) %>
+    <%= link_to t(:link_list), admin_notices_path, class: 'btn btn-secondary btn-lg' %>
+  </div>
 </section>

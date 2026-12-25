@@ -1,6 +1,7 @@
 class Admin::EnrollsController < Admin::AdminController
   include Admin::MemberPicker
   include Admin::SaleEnding
+  include Admin::ListType
 
   before_action :set_enroll, only: [:edit, :update]
   before_action :set_members, only: [:new, :create]
@@ -8,9 +9,11 @@ class Admin::EnrollsController < Admin::AdminController
 
   # GET /enrolls
   def index
+    set_list_type('list')
+    set_per_page
     set_categories
     scope = @category ? branch_enrolls.in_category(@category == 'none' ? nil : @category) : branch_enrolls
-    @enrolls = scope.preload(:enroll_trainer, order: [:user, :order_end, { order_products: :product }]).order(id: :desc).page(params[:page]).per(10)
+    @enrolls = scope.preload(:enroll_trainer, order: [:user, :order_ends, { order_products: :product }]).order(id: :desc).page(params[:page]).per(@per_page)
     @enroll_count = @enrolls.total_count
   end
 

@@ -22,7 +22,7 @@ class AdminPermissionsSystemTest < ApplicationSystemTestCase
     fill_in 'role_title', with: '인포데스크'
     select '직원', from: 'role_role'
     click_button '추가하고 권한 정하기'
-    assert_selector '.catalog-categories a.active', text: '인포데스크'
+    assert_selector '.sub-nav a.active', text: '인포데스크'
     find('#permission_account_read').click
     assert_no_checked_field 'permission_account_create'
     find('#permission_product_create').click

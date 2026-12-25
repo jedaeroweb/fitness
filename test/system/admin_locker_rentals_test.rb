@@ -75,6 +75,23 @@ class AdminLockerRentalsSystemTest < ApplicationSystemTestCase
     shot 'locker_board'
     assert page.evaluate_script('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
 
+    # 목록형은 목록만 나오고, 줄마다 있는 버튼으로 같은 일을 한다.
+    click_link '목록형'
+    assert_selector '#locker_list #locker-2', text: '김회원'
+    assert_no_selector '#selected_locker'
+    shot 'locker_list'
+    within('#locker-5') { click_link '고장등록' }
+    in_modal do
+      fill_in '설명', with: '손잡이'
+      find('.modal-footer [type=submit]').click
+    end
+    assert_selector '#locker_list #locker-5[data-status=breakdown]', text: '손잡이'
+    within('#locker-5') { click_button '고장해제' }
+    assert_selector '#locker_list #locker-5[data-status=await]'
+    click_link '타일형'
+    find('#locker-2 a').click
+    assert_selector '#selected_locker', text: '27,000'
+
     within('#locker_buttons') { click_link '이동' }
     in_modal do
       select '남자락커', from: 'move_locker_id'
@@ -144,6 +161,45 @@ class AdminLockerRentalsSystemTest < ApplicationSystemTestCase
     click_button '락커번호 다시 선택'
     select '4', from: 'locker_rental_no'
     assert_equal ['여자락커'], all('article:not(#order_account) .picked-text').map(&:text)
+  end
+
+  test 'choosing how many to see reloads the board and keeps the picked locker in view' do
+    branch = create_branch('b1')
+    user = create_admin(branch)
+    create_locker(branch, quantity: 30)
+    visit new_user_session_path
+    fill_in 'user[email]', with: user.email
+    fill_in 'user[password]', with: PASSWORD
+    find('[type=submit]').click
+    assert_no_current_path new_user_session_path
+
+    visit admin_locker_rentals_path
+    assert_selector '.locker-board article', count: 30
+    assert_no_selector '#per_page'
+    shot 'per_page_tiles'
+    find('#locker-20 a').click
+    assert_selector '#selected_locker .badge', text: '20'
+    click_link '목록형'
+    assert_selector '#locker_list tbody tr', count: 12
+    assert_selector '#locker-20'
+    select '6개씩 보기', from: 'per_page'
+    assert_selector '#locker_list tbody tr', count: 6
+    assert_selector '#locker-20'
+    find('.pagination a', text: '1', exact_text: true).click
+    assert_selector '#locker-1'
+    select '24개씩 보기', from: 'per_page'
+    assert_selector '#locker_list tbody tr', count: 24
+    shot 'per_page_list'
+    { admin_counsels_path => 'counsels', admin_searches_path => 'searches', admin_orders_path => 'orders', admin_courses_path => 'courses', admin_roles_path => 'roles' }.each do |path, name|
+      visit path
+      assert_selector '#per_page'
+      shot "pp_#{name}"
+    end
+    current_window.resize_to(420, 900)
+    visit admin_locker_rentals_path(list_type: 'list')
+    assert_equal true, evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')
+    assert_selector '#locker_list tbody tr', count: 24
+    shot 'per_page_mobile'
   end
 
   private

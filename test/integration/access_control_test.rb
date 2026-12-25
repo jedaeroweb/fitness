@@ -66,6 +66,18 @@ class AccessControlTest < ActionDispatch::IntegrationTest
     assert_equal ymd(Date.current - 1), valid_until
   end
 
+  test 'a paused member cannot enter until the pause is over' do
+    perform_enqueued_jobs do
+      sale = enroll(@member)
+      UserStop.create!(user: @member, orders: [sale.order], stop_start_date: Date.current, stop_end_date: Date.current + 2)
+      assert_equal ymd(Date.current - 1), valid_until
+    end
+    travel 3.days do
+      perform_enqueued_jobs { UserStopDailyJob.new.perform }
+      assert_equal ymd(Date.current + 29), valid_until
+    end
+  end
+
   test 'a deleted member, a future enrollment and PT sessions do not open the door' do
     perform_enqueued_jobs do
       enroll(@member)

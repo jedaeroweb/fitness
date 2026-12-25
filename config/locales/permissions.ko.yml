@@ -1,5 +1,6 @@
 ko:
   roles:
+    there_are_n: '역할이 <strong class="mark">%{count}개</strong> 있습니다'
     new: "역할 추가"
     edit: "역할 수정"
     save_new: "추가하고 권한 정하기"

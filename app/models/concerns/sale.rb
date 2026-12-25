@@ -1,15 +1,16 @@
 # 상품을 팔면서 주문, 정산을 함께 저장하는 모델(락커 대여, 수강)의 공통 기능
-# 쓰는 쪽은 order, quantity, start_date, end_date 와 sold_product 가 있어야 한다.
-# 종료일이 지났거나(expired) 직원이 종료해서 order_ends 에 기록이 있으면(ended) 끝난 것이다.
+# 쓰는 쪽은 order, quantity, start_datetime, end_datetime 과 sold_product 가 있어야 한다.
+# 끝났는지는 end_datetime 으로만 판단한다. order_ends 는 직원이 종료한 기록이다.
 module Sale
   extend ActiveSupport::Concern
+  include DatePeriod
 
   PAYMENT_METHODS = %w[card cash mix].freeze
 
   included do
-    scope :not_ended, -> { where.not(order_id: OrderEnd.select(:order_id)) }
+    scope :not_ended, -> { where(arel_table[:end_datetime].gt(Time.current)) }
     # 그날 하루가 끝날 때까지 쓸 수 있는(쓸 수 있었던) 것. 시작일은 보지 않는다.
-    scope :open_on, ->(date) { where(end_date: date..).where.not(order_id: OrderEnd.where(created_at: ..date.end_of_day).select(:order_id)) }
+    scope :open_on, ->(date) { where(end_datetime: end_of(date)..) }
 
     belongs_to :order
     has_many :order_products, through: :order
@@ -37,6 +38,11 @@ module Sale
   end
 
   class_methods do
+    # 직원이 더 할 일이 남은 것. 락커 대여는 끝났어도 종료하기 전이면 남는다.
+    def not_closed
+      not_ended
+    end
+
     def payment_amounts(method, amount, mix_cash, mix_card)
       case method
       when 'cash' then { Payment::CASH => amount.to_i }
@@ -46,38 +52,37 @@ module Sale
     end
   end
 
-  # 직원이 종료했다.
   def ended?
-    order&.order_end.present?
+    end_datetime <= Time.current
   end
 
-  # 종료했거나 종료일이 지났다.
-  def over?
-    status.in?(%i[ended expired])
+  # 끝났고 더 처리할 것이 없다. 고치거나 다시 종료할 수 없다.
+  def closed?
+    ended?
   end
 
   def status
-    return :ended if ended?
-    return :expired if end_date < Date.current
+    return closed? ? :ended : :expired if ended?
 
-    start_date > Date.current ? :reserved : :using
+    start_datetime > Time.current ? :reserved : :using
   end
 
-  # 종료 처리. 아직 시작하지 않은 예약은 기간을 그대로 두고 취소한다. end_on 이 미래면 order_ends 에 남기지 않고 종료일만 바꾼다.
+  # 종료 처리. 오늘 종료하거나 아직 시작하지 않은 예약을 취소하면 지금 끝나고, 다른 날을 고르면 그날이 끝날 때 끝난다.
   # refund: { Payment::CASH => 1000 }
   def finish(end_on:, refund: nil)
     order.with_lock do
       reserved = status == :reserved
       errors.clear
-      next errors.add(:base, :already_ended) && false if ended?
+      next errors.add(:base, :already_ended) && false if closed?
 
       errors.add(:end_date, :invalid) if !reserved && (end_on.nil? || !(start_date..end_date).cover?(end_on))
       errors.add(:base, :invalid_refund) if refund && !valid_refund?(refund)
       next false if errors.any?
 
-      order.create_order_end!(origin_end_date: end_date, change_end_date: reserved ? end_date : end_on) if reserved || end_on <= Date.current
+      ended_at = reserved || end_on == Date.current ? Time.current : self.class.end_of(end_on)
+      order.order_ends.create!(origin_end_datetime: end_datetime, change_end_datetime: ended_at)
       # 줄이기만 하므로 락커 번호가 비었는지 같은 검사는 하지 않는다.
-      self.end_date = end_on unless reserved
+      self.end_datetime = ended_at
       save!(validate: false)
       if refund
         Account.record!(order: order, product: sold_product, category: Account::REFUND, amounts: refund, date: Date.current)
@@ -107,7 +112,7 @@ module Sale
 
   # 끝난 것을 주문과 함께 지운다. 받은 돈의 기록(정산)은 남긴다. 아직 끝나지 않았으면 false
   def remove
-    return false unless over?
+    return false unless ended?
 
     transaction do
       alone = [order.enrolls, order.locker_rentals, order.sports_wear_rentals].sum(&:count) == 1
@@ -147,9 +152,11 @@ module Sale
 
   private
 
-  # [전체, 남은 것]. 기간으로 판 것은 날짜로 센다.
+  # [전체, 남은 것]. 기간으로 판 것은 휴회한 날을 빼고 날짜로 센다.
   def refund_units
-    [(end_date - start_date).to_i, (end_date - Date.current).to_i]
+    stops = order.user_stop_orders.includes(:user_stop).where.not(stop_day_count: 0).reject(&:start_moved?)
+    ahead = stops.sum { |row| [row.stop_day_count, row.user_stop.days_ahead].min }
+    [(end_date - start_date).to_i - stops.sum(&:stop_day_count), (end_date - Date.current).to_i - ahead]
   end
 
   def valid_refund?(refund)

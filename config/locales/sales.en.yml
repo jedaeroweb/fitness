@@ -1,7 +1,14 @@
 en:
   sales:
+    list_types:
+      label: 'View'
+      list: 'List'
+      module: 'Tiles'
+    per_page: '%{count} per page'
+    per_page_label: 'Items per page'
     pick_again: Select again
     end_date_changed: 'The end date has been changed to %{date}'
+    origin_end_date: 'Original end date'
     date: Transaction date
     category: Category
     user: Member

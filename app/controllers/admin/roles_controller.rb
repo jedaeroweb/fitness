@@ -1,12 +1,16 @@
 # 관리자메뉴의 "역할관리". 기본 역할은 보기만 하고, 회사가 만든 역할은 고치고 지울 수 있다.
 class Admin::RolesController < Admin::AdminController
+  include Admin::ListType
+
   skip_load_and_authorize_resource
   before_action -> { authorize! :manage, Role }
   before_action :set_role, only: %i[edit update destroy]
 
   # GET /admin/roles
   def index
-    @roles = Role.ranked(company_id)
+    set_list_type('list')
+    set_per_page
+    @roles = Kaminari.paginate_array(Role.ranked(company_id)).page(params[:page]).per(@per_page)
     @people = RoleAdmin.joins(admin: :branch).where(admins: { enable: true }, branches: { company_id: company_id, enable: true }).group(:role_id).count
   end
 

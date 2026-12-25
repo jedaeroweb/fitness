@@ -4,8 +4,8 @@ class MemberSales
 
   def initialize(branch_id, users)
     ids = users.map(&:id)
-    @enrolls = by_user(Enroll.for_branch(branch_id).where(orders: { user_id: ids }).preload(order: [:order_end, { order_products: :product }]))
-    @rentals = by_user(LockerRental.for_branch(branch_id).where(orders: { user_id: ids }).preload(locker: :product, order: :order_end))
+    @enrolls = by_user(Enroll.for_branch(branch_id).where(orders: { user_id: ids }).preload(order: { order_products: :product }))
+    @rentals = by_user(LockerRental.for_branch(branch_id).where(orders: { user_id: ids }).preload(locker: :product, order: :order_ends))
   end
 
   # 이용 중인 것, 예약한 것, 지난 것 순서. 수강이 하나도 없을 때만 락커

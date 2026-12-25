@@ -6,7 +6,8 @@
       <%= raw t(:there_are_n_counsels, count: @counsel_count) %>
     </p>
   </div>
-  <div class="col-12 col-lg-6 text-end mb-2">
+  <div class="col-12 col-lg-6 d-flex justify-content-end align-items-center gap-2 mb-2">
+    <%= render 'admin/shared/per_page' %>
     <%= link_to t('counsels.export_excel'), admin_counsels_path(search_params.merge(format: :xlsx)), class: 'btn btn-secondary', data: { turbo: false } %>
   </div>
   <div class="col-12 table-responsive">
@@ -17,7 +18,7 @@
           <th class="text-nowrap"><%= t("counsels.columns.#{column}") %></th>
         <% end %>
         <% if editable %>
-          <th class="text-center"><%= t(:manage) %></th>
+          <th class="text-center text-nowrap" style="width:1%"><%= t(:manage) %></th>
         <% end %>
       </tr>
       </thead>
@@ -60,7 +61,7 @@
             <% end %>
           </td>
           <% if editable %>
-            <td class="text-center text-nowrap">
+            <td class="text-end text-nowrap">
               <%= link_to t(:edit), edit_admin_counsel_path(counsel, page: params[:page].presence), class: 'btn btn-sm btn-secondary' %>
               <%= link_to t(:delete), admin_counsel_path(counsel), data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) }, class: 'btn btn-sm btn-danger' %>
             </td>
@@ -71,7 +72,7 @@
     </table>
   </div>
   <div class="col-12">
-    <%= paginate @counsels %>
+    <%= paginate @counsels, params: { list_type: nil, per_page: nil } %>
   </div>
   <div class="col-12 col-lg-6">
     <% if can?(:create, Counsel) %>
